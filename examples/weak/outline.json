@@ -1,0 +1,9 @@
+{
+  "mainline": "少年寻访九国遗迹",
+  "chapters": [
+    { "no": 1, "title": "雾起", "summary": "少年在山中醒来，看到雾。", "hookKind": "suspense", "plantForeshadowIds": [], "payoffForeshadowIds": [], "castIds": [] },
+    { "no": 2, "title": "旧书", "summary": "他翻开一本旧书，书上写着九国的历史。", "hookKind": "suspense", "plantForeshadowIds": [], "payoffForeshadowIds": [], "castIds": [] },
+    { "no": 3, "title": "远行", "summary": "他决定出发。", "hookKind": "suspense", "plantForeshadowIds": [], "payoffForeshadowIds": [], "castIds": [] },
+    { "no": 4, "title": "路口", "summary": "路口有个老人。", "hookKind": "suspense", "plantForeshadowIds": [], "payoffForeshadowIds": [], "castIds": [] }
+  ]
+}

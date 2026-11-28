@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "书梦 · 世界书（worldbook.json）",
+  "type": "object",
+  "required": [
+    "modules"
+  ],
+  "properties": {
+    "modules": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "八大模块，键名见 worldbook-prompt"
+    },
+    "hasPowerSystem": {
+      "type": "boolean"
+    },
+    "powerSystem": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "keyScenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "prose": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

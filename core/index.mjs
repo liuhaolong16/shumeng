@@ -1,0 +1,194 @@
+/**
+ * 书梦 · 核心出口（barrel）
+ * ============================================================
+ * 对外只暴露这一层：宿主（CLI / 插件 / 别的语言移植）都从这里拿能力，
+ * 不要直接 import 内部文件，否则改目录结构就是破坏性变更。
+ *
+ * 纪律：本文件**只做 re-export，不写实现**。
+ * 命名冲突的地方显式别名（例如 platforms 与 prose-meter 都有 RULES）。
+ */
+
+export const CORE_VERSION = '0.1.0'
+
+/* ── 阶段机 / 字段注册表 ── */
+export {
+  NOVEL_STAGES,
+  NOVEL_RULES,
+  NOVEL_DELIVERABLES,
+  STAGE_NEXT,
+  STAGE_PIPELINE,
+  pipelineStages,
+  pauseStages,
+  CHAPTER_FIELDS,
+  CHAPTER_FIELDS_ORDERED,
+  CHAPTER_GATE_FIELDS,
+  CHAPTER_KEY_ALIAS,
+  CHAPTER_LEN_PRESETS,
+  CHAPTER_OPTIONAL_KEYS,
+  CHAPTER_REQUIRED_KEYS,
+  FIELD_LEVELS,
+  HOOK_KIND_ALIASES,
+  PACING_KINDS,
+  chapterLenPreset,
+  normalizeHookKind,
+  novelSpecSummary,
+  renderChapterFields,
+  validateNovelSpec,
+} from './stages.mjs'
+
+/* ── 钩子：规范 5 型 + 选型 ── */
+export {
+  END_HOOK_TYPES,
+  HOOK_TYPES,
+  PLATFORM_HOOKS,
+  checkHookPlan,
+  listHookTypes,
+  pickHookTypes,
+} from './hooks.mjs'
+
+/* ── 钩子库 / 金手指库 ── */
+export {
+  ENDING_HOOKS,
+  GOLDFINGERS,
+  GOLDFINGER_ELEMENTS,
+  OPENING_HOOKS,
+  buildGoldfingerBlock,
+  buildHookBlock,
+  checkGoldfinger,
+} from './hook-library.mjs'
+
+/* ── 网文平台参数（创作口径的唯一真源） ── */
+export {
+  NOVEL_PLATFORMS,
+  OPENINGS,
+  PLATFORM_IDS,
+  RULES as PLATFORM_RULES,
+  buildNovelPlatformBlock,
+  checkNovelPlatform,
+  detectOpening,
+  pickOpening,
+} from './platforms.mjs'
+
+/* ── AI 味指数（0–10，十二项） ── */
+export { AI_METRICS, aiIndex, measureAiMetrics } from './metrics/ai-index.mjs'
+
+/* ── 文面质检（必删词 / 句式 / 分级） ── */
+export {
+  HUMAN_REVIEW,
+  PROSE_RULES,
+  X_NEVER_CHANGE,
+  ZERO_FREQ,
+  checkProse,
+  checkProseWithStyle,
+  isInDialogue,
+  listProseRules,
+} from './metrics/prose-qc.mjs'
+
+/* ── 爽点节拍 ── */
+export { ARC_SIGNALS, BEAT_SIGNALS, checkPleasureBeats, shouldHavePayoff } from './beats.mjs'
+
+/* ── 词句与段落度量 ── */
+export {
+  COURSE_THRESHOLDS,
+  RULES as METER_RULES,
+  THRESHOLDS,
+  buildProseMeterBlock,
+  matchEmotionNarration,
+  meterChapterFile,
+  meterProblems,
+  meterProse,
+  splitParagraphs,
+  splitSentences,
+  stripChapterMeta,
+} from './prose-meter.mjs'
+
+/* ── 立项命中率（15 维 / 否决与天花板 / 势能） ── */
+export {
+  loadHitrateModel,
+  validateModel,
+  assessApplicability,
+  scoreHitrate,
+  checkMomentum,
+} from './hitrate.mjs'
+
+/* ── 开篇验收（四窗口 / 100 分卡 / 12 类低留存） ── */
+export {
+  stripMeta,
+  head,
+  checkWindows,
+  detectLowRetention,
+  LOW_RETENTION,
+  OPENING_MODULES,
+  scoreOpening,
+} from './opening.mjs'
+
+/* ── 派生索引库（不是第二真相；删掉不丢信息） ── */
+export {
+  INDEX_DIR,
+  JSON_FILE,
+  SQLITE_FILE,
+  probeSqlite,
+  buildIndex,
+  serializeIndex,
+  queryIndex,
+  indexStats,
+  collectBooks,
+  rebuildIndex,
+  readIndex,
+  isStale,
+  sqlQuery,
+} from './db.mjs'
+
+/* ── 数据诊断（只出建议，不判红） ── */
+export {
+  loadDiagnosisConfig,
+  ALIASES,
+  parseNumber,
+  normalizeMetrics,
+  stageOf,
+  tierOf,
+  diagnose,
+} from './diagnose.mjs'
+
+/* ── 赛道雷达（男 14 / 女 9） ── */
+export {
+  loadTracks,
+  STATES,
+  STATE_LABEL,
+  CHANNEL_LABEL,
+  freshness,
+  listTracks,
+  getTrack,
+  pickTrack,
+  renderTrack,
+  distribution,
+} from './tracks.mjs'
+
+/* ── 门引擎（四态 + 负控 + 一票否决） ── */
+export {
+  GATE_STATES,
+  VETO_RULES,
+  normalizeResult,
+  defineGate,
+  createGateSet,
+  runGates,
+  auditFalsifiable,
+  checkVetoes,
+} from './gate.mjs'
+
+/* ── 内置门集合（结构性判据，随包发布） ── */
+export { SHUMENG_GATES, buildShumengGateSet, runShumengGates } from './gates.mjs'
+
+/* ── 2026-11-27 吸收 fiction-polish-distill 的三项方法（只吸收思想，未收录原文） ── */
+export { loadTraceLayers, splitDialogue, traceLayers, topFixes } from './trace-layers.mjs'
+export { REVIEW_KINDS, runReview, reviewSummary } from './review-arena.mjs'
+export { trackEntities, breakLines } from './entities.mjs'
+
+/* ── 2026-11-29 工业化：技能体检量表（确定性 JSON，判不了的显式 null） ── */
+export { measureSkill, measureFile, parseDescription, stableStringify } from './measure.mjs'
+
+/* ── 2026-11-29 文体门：把「Skill 越写越蠢」的判据做成可失败检查 ── */
+export { lintSkill, LINT_LIMITS, TEXTBOOK_WORDS } from './skill-lint.mjs'
+
+/* ── 2026-11-29 商店档位（只解析与显示，不联网不硬锁） ── */
+export { loadTiers, resolveTier, describeTier, TIERS_FILE, STORE_MARKER } from './license.mjs'

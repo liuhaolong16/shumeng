@@ -1,0 +1,20 @@
+{
+  "platform": "fanqie",
+  "audience": "m",
+  "names": ["长夜当铺"],
+  "mainline": "一卷一换，换到最后换回自己",
+  "chapters": [
+    { "no": 1, "hookKind": "twist", "summary": "第一笔当，收三年记忆" },
+    { "no": 2, "hookKind": "suspense", "summary": "纸条上的三个字" },
+    { "no": 3, "hookKind": "teaser", "summary": "后墙的门" },
+    { "no": 4, "hookKind": "emotion", "summary": "老客回来赎" },
+    { "no": 5, "hookKind": "interactive", "summary": "换掉七年" },
+    { "no": 6, "hookKind": "twist", "summary": "当铺易主" },
+    { "no": 7, "hookKind": "suspense", "summary": "第六年的雨" },
+    { "no": 8, "hookKind": "teaser", "summary": "第七个瓶子" },
+    { "no": 9, "hookKind": "emotion", "summary": "母亲的记忆" },
+    { "no": 10, "hookKind": "interactive", "summary": "谁来赎他" },
+    { "no": 11, "hookKind": "twist", "summary": "账本第一页" },
+    { "no": 12, "hookKind": "suspense", "summary": "门开着" }
+  ]
+}

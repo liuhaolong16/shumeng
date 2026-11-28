@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "书梦 · 立项卡（hitrate.json）",
+  "type": "object",
+  "required": [
+    "dims"
+  ],
+  "properties": {
+    "dims": {
+      "type": "object",
+      "required": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15"
+      ],
+      "properties": {
+        "D1": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D2": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D3": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D4": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D5": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D6": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D7": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D8": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D9": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D10": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D11": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D12": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D13": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D14": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D15": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string",
+              "description": "扣分理由（纪律要求写一句）"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "assessedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,350 @@
+{
+  "caseRatio": {
+    "worst": [
+      {
+        "file": "CONTRIBUTING.md",
+        "ratio": 9.5
+      },
+      {
+        "file": "modules/13-standalone.md",
+        "ratio": 7
+      },
+      {
+        "file": "vendor/novel-engine/references/09-quantitative-gates.md",
+        "ratio": 6.6
+      },
+      {
+        "file": "vendor/novel-engine/references/08-dialogue-craft.md",
+        "ratio": 6.3
+      },
+      {
+        "file": "vendor/novel-engine/references/04-plot-structures.md",
+        "ratio": 6.2
+      }
+    ]
+  },
+  "description": {
+    "chars": 156,
+    "hasTrigger": true,
+    "text": "中文小说与长篇网文的全流程引擎。动笔前先算立项命中率，开篇按四窗口与评分卡验收，连载期用六台账防吃书，上线后按数据诊断定位病灶；自带知识库、索引数据库、可失败判据与 CLI。零依赖，可独立安装运行，也可被 AIGC 插件深度联动。适合开新书"
+  },
+  "dirs": [
+    {
+      "bytes": 919666,
+      "dir": "data",
+      "files": 71,
+      "kb": 898.1,
+      "lines": 20153
+    },
+    {
+      "bytes": 373616,
+      "dir": "vendor",
+      "files": 56,
+      "kb": 364.9,
+      "lines": 8309
+    },
+    {
+      "bytes": 261166,
+      "dir": "core",
+      "files": 23,
+      "kb": 255,
+      "lines": 5427
+    },
+    {
+      "bytes": 55185,
+      "dir": "test",
+      "files": 16,
+      "kb": 53.9,
+      "lines": 1276
+    },
+    {
+      "bytes": 49738,
+      "dir": "knowledge",
+      "files": 21,
+      "kb": 48.6,
+      "lines": 912
+    },
+    {
+      "bytes": 34521,
+      "dir": "modules",
+      "files": 14,
+      "kb": 33.7,
+      "lines": 544
+    },
+    {
+      "bytes": 19054,
+      "dir": "(root)",
+      "files": 7,
+      "kb": 18.6,
+      "lines": 406
+    },
+    {
+      "bytes": 18587,
+      "dir": "bin",
+      "files": 1,
+      "kb": 18.2,
+      "lines": 440
+    },
+    {
+      "bytes": 18279,
+      "dir": "references",
+      "files": 5,
+      "kb": 17.9,
+      "lines": 244
+    },
+    {
+      "bytes": 17894,
+      "dir": "contracts",
+      "files": 8,
+      "kb": 17.5,
+      "lines": 771
+    },
+    {
+      "bytes": 11292,
+      "dir": "examples",
+      "files": 12,
+      "kb": 11,
+      "lines": 212
+    },
+    {
+      "bytes": 11101,
+      "dir": "chains",
+      "files": 5,
+      "kb": 10.8,
+      "lines": 141
+    },
+    {
+      "bytes": 6818,
+      "dir": "agents",
+      "files": 6,
+      "kb": 6.7,
+      "lines": 137
+    },
+    {
+      "bytes": 4821,
+      "dir": "adapters",
+      "files": 1,
+      "kb": 4.7,
+      "lines": 130
+    }
+  ],
+  "longFiles": {
+    "over300": [
+      {
+        "file": "data/style-corpus/17-小说ai行文规范1.1.md",
+        "lines": 1570
+      },
+      {
+        "file": "data/style-corpus/18-小说ai行文规范1.1-无示例版.md",
+        "lines": 1196
+      },
+      {
+        "file": "data/style-corpus/46-轻小说-地错-第一人称自嘲.md",
+        "lines": 442
+      },
+      {
+        "file": "data/style-corpus/47-轻小说-败犬女主-败北感开场.md",
+        "lines": 504
+      },
+      {
+        "file": "data/style-corpus/48-轻小说-史莱姆-大叔自嘲转生.md",
+        "lines": 526
+      },
+      {
+        "file": "data/style-corpus/49-轻小说-游戏人生-都市传说体.md",
+        "lines": 520
+      },
+      {
+        "file": "data/style-corpus/50-轻小说-俄语遮羞-旁人视角冷面.md",
+        "lines": 462
+      },
+      {
+        "file": "data/style-corpus/51-轻小说-魔女之旅-旅人视角.md",
+        "lines": 555
+      },
+      {
+        "file": "data/style-corpus/52-轻小说-春物-愤世独白.md",
+        "lines": 444
+      },
+      {
+        "file": "data/style-corpus/53-轻小说-理学部笔记-先给观点.md",
+        "lines": 316
+      },
+      {
+        "file": "data/style-corpus/54-轻小说-龙王的工作-双关误导.md",
+        "lines": 506
+      },
+      {
+        "file": "data/style-corpus/55-轻小说-拖油瓶-议论开场暖桌.md",
+        "lines": 414
+      },
+      {
+        "file": "data/style-corpus/56-轻小说-路人女主-吐槽对话密度.md",
+        "lines": 480
+      },
+      {
+        "file": "data/style-corpus/57-轻小说-电玩咖-先立反面.md",
+        "lines": 322
+      },
+      {
+        "file": "data/style-corpus/58-轻小说-友少-回忆插叙.md",
+        "lines": 576
+      },
+      {
+        "file": "data/style-corpus/59-轻小说-如果有妹妹-戏中戏.md",
+        "lines": 348
+      },
+      {
+        "file": "data/style-corpus/61-年代现实-第1章节选.md",
+        "lines": 332
+      },
+      {
+        "file": "vendor/novel-engine/references/08-dialogue-craft.md",
+        "lines": 317
+      },
+      {
+        "file": "vendor/novel-engine/references/19-writing-standards.md",
+        "lines": 332
+      }
+    ],
+    "over500": [
+      {
+        "file": "data/style-corpus/17-小说ai行文规范1.1.md",
+        "lines": 1570
+      },
+      {
+        "file": "data/style-corpus/18-小说ai行文规范1.1-无示例版.md",
+        "lines": 1196
+      },
+      {
+        "file": "data/style-corpus/47-轻小说-败犬女主-败北感开场.md",
+        "lines": 504
+      },
+      {
+        "file": "data/style-corpus/48-轻小说-史莱姆-大叔自嘲转生.md",
+        "lines": 526
+      },
+      {
+        "file": "data/style-corpus/49-轻小说-游戏人生-都市传说体.md",
+        "lines": 520
+      },
+      {
+        "file": "data/style-corpus/51-轻小说-魔女之旅-旅人视角.md",
+        "lines": 555
+      },
+      {
+        "file": "data/style-corpus/54-轻小说-龙王的工作-双关误导.md",
+        "lines": 506
+      },
+      {
+        "file": "data/style-corpus/58-轻小说-友少-回忆插叙.md",
+        "lines": 576
+      }
+    ]
+  },
+  "negative": {
+    "cjk": 272747,
+    "hits": 428,
+    "per1k": 1.57,
+    "worst": [
+      {
+        "file": "agents/reviewer.md",
+        "per1k": 13.45
+      },
+      {
+        "file": "knowledge/06-章末钩子与断章.md",
+        "per1k": 13.1
+      },
+      {
+        "file": "knowledge/09-情绪温度与张弛.md",
+        "per1k": 11.26
+      },
+      {
+        "file": "vendor/novel-engine/references/30-reader-emotion.md",
+        "per1k": 8.79
+      },
+      {
+        "file": "vendor/novel-engine/references/37-prompt-library.md",
+        "per1k": 8.45
+      }
+    ]
+  },
+  "notJudgeable": [
+    "写得好不好",
+    "案例贴不贴切",
+    "模型是否已知道该内容"
+  ],
+  "publish": {
+    "dirs": [
+      {
+        "dir": "(root)",
+        "shipped": false
+      },
+      {
+        "dir": "adapters",
+        "shipped": true
+      },
+      {
+        "dir": "agents",
+        "shipped": true
+      },
+      {
+        "dir": "bin",
+        "shipped": true
+      },
+      {
+        "dir": "chains",
+        "shipped": true
+      },
+      {
+        "dir": "contracts",
+        "shipped": true
+      },
+      {
+        "dir": "core",
+        "shipped": true
+      },
+      {
+        "dir": "data",
+        "shipped": true
+      },
+      {
+        "dir": "examples",
+        "shipped": true
+      },
+      {
+        "dir": "knowledge",
+        "shipped": true
+      },
+      {
+        "dir": "modules",
+        "shipped": true
+      },
+      {
+        "dir": "references",
+        "shipped": true
+      },
+      {
+        "dir": "test",
+        "shipped": true
+      },
+      {
+        "dir": "vendor",
+        "shipped": true
+      }
+    ],
+    "patterns": 23
+  },
+  "root": ".",
+  "skillMd": {
+    "bytes": 8790,
+    "cjk": 1549,
+    "lines": 166,
+    "withinOfficialLineCap": true
+  },
+  "totals": {
+    "bytes": 1801738,
+    "files": 246,
+    "kb": 1759.5
+  }
+}

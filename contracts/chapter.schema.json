@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "书梦 · 正文（chapters/chNNN.md）",
+  "type": "object",
+  "required": [
+    "no",
+    "title",
+    "body"
+  ],
+  "properties": {
+    "no": {
+      "type": "integer"
+    },
+    "title": {
+      "type": "string"
+    },
+    "anchoredTo": {
+      "type": "integer",
+      "description": "章首 <!-- anchoredTo: N -->，与大纲章号对齐"
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "name": "小说创作引擎（全能力整合版）",
+  "installedAt": 1795765896083,
+  "source": "marketplace",
+  "version": "3.0.4",
+  "skillId": "skill_2102999605199261696",
+  "pay_mode": 0,
+  "description_zh": "小说创作引擎 v3.0.4 —— 把中文长篇网文从立项、连载到改编做成一条可复用流水线。【立项】15 维爆款命中率、六链基因、势能曲线、赛道与标签、书名简介封面。【创作】叙事结构、人物弧光与声线、场景节点、章节技法、对话、钩子与黄金三章、24 组提示词。【质控】10 步量化门禁、开篇 100 分卡、朱雀五维祛AI味、跨章配额、七遍改稿、16 维审核、合规红线。【长篇防吃书】六台账（人物/战力/伏笔/时间线/关系/情绪）与 20 条致命毒点。【运营】11 项数据诊断、断流急救 7 天、书测 A–E、切书决策、短剧改编 10 维。适用番茄、起点、七猫、晋江、飞卢、纵横、豆瓣、知乎盐选；长篇、短篇、单场景。不适用纯文案、广告、新闻稿、学术报告。",
+  "description_en": "Novel Engine v3.0.4 — end-to-end Chinese web-novel pipeline from project scoring to serialization to adaptation. Planning: 15-dimension hit-rate model, gene chains, momentum curve, track and tag selection, title/blurb/cover. Craft: narrative structures, character arc and voice, scene nodes, chapter craft, dialogue, hooks, golden first three chapters, 24-prompt library. QC: 10-step quantitative gates, 100-point opening scorecard, Zhuque de-AI scrubbing, seven-pass revision, 16-dimension review, compliance red lines. Continuity: six ledgers (characters, power tiers, foreshadowing, timeline, relationships, emotion) plus 20 fatal pitfalls. Operations: 11-metric data diagnosis, traffic-drop rescue, book tests, abandon decisions, short-drama scoring. Platforms: Tomato, Qidian, Qimao, Jinjiang, Feilu, Zongheng, Douban, Zhihu Yanxuan. Formats: long-form, short stories, single-scene. Not for: ad copy, marketing, news, academic writing.",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/5563dec4-0d7b-4f97-9a60-0d1ecc6deffd/7eb5fbf8-93b4-4928-b978-751b3d3cfd1e.png",
+  "iconLocalPath": "C:\\Users\\ASUS\\.workbuddy\\skills\\novel-engine\\_icon.png",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/5563dec4-0d7b-4f97-9a60-0d1ecc6deffd/7eb5fbf8-93b4-4928-b978-751b3d3cfd1e.png"
+}

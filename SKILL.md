@@ -1,0 +1,165 @@
+---
+name: shumeng
+display_name: 书梦
+display_name_en: ShuMeng
+description: 中文小说与长篇网文的全流程引擎。动笔前先算立项命中率，开篇按四窗口与评分卡验收，连载期用六台账防吃书，上线后按数据诊断定位病灶；自带知识库、索引数据库、可失败判据与 CLI。零依赖，可独立安装运行，也可被 AIGC 插件深度联动。适合开新书、选题评估、写章节、改稿、救盘；不负责短剧分镜与出片（那是绘梦的范围）。
+version: 0.1.0
+license: MIT
+---
+
+# 书梦 · 中文小说全流程引擎
+
+> 一句话：**动笔前先算，开篇先验收，连载先记账，掉量先定位。**
+> 主文件只留决策骨架；数值与判据正文在 `data/` 与 `core/`，读完这里再按需下钻。
+
+## 1. Scope
+
+**触发（这些才进书梦）**
+
+- 开新书 / 选题 / 评估「这个题材值不值得写」/ 起书名、简介、标签。
+- 大纲、分卷、细纲、章节 spec、人物卡、世界观、伏笔台账。
+- 写正文、续写、卡文、批量连写、扩写插章、重编号。
+- 改稿、润色、去 AI 味、审稿、投稿前自检。
+- 上线后的数据诊断、断流急救、书测、切书决策。
+- 短篇 / 单场景 / 知乎盐选。
+
+**不触发（转别的技能/工具）**
+
+- 短剧分镜、机位运镜、出图出片 → 绘梦（huimeng）与短剧线。
+- 纯排版、封面作图、PPT/文档生成 → 设计与办公类技能。
+- 学术写作、新闻稿、广告文案 → 通用写作。
+
+**可澄清（先问再动，别默认）**
+
+- 平台不明（番茄 / 起点 / 七猫 / 晋江 / 飞卢 / 纵横 / 豆瓣 / 知乎盐选）→ 先问，平台决定字数与节奏。
+- 频道不明（男频 / 女频 / 不分）→ 问；开局类型由「平台 × 频道」共同决定。
+- 形态不明（长篇 / 短篇 / 单场景）→ 问；短篇的分卷与阶梯规则整段作废。
+
+## 2. 三种用法
+
+```bash
+# ① 独立 CLI（零依赖，任意目录可跑）
+node bin/shumeng.mjs doctor
+node bin/shumeng.mjs hitrate --root <书目录>
+node bin/shumeng.mjs opening --root <书目录>
+node bin/shumeng.mjs check   --root <书目录>
+
+# ② 作为技能被 agent 读：本文件 + modules/ + knowledge/
+# ③ 作为库被 import（宿主集成）
+import { stages, nextStage, gateCheck, hitrate } from './core/index.mjs'
+```
+
+## 3. 输入契约
+
+书目录（只认这一套结构；缺项按 `skipped` 显形，不猜）：
+
+```
+<书>/
+├── form.json            创作设定（类型 / 字数 / 平台 / 频道 / 书名候选）
+├── hitrate.json         立项命中率卡（阶段 pitch 的产物）
+├── worldbook.json       世界书（八大模块）
+├── characters/*.json    角色卡
+├── relation_graph.json  关系图
+├── clues_foreshadow.json 伏笔清单
+├── outline.json         大纲（chapters[] 承载细纲字段）
+├── chapters/chNNN.md    正文
+├── story-ledger.json    状态账本
+└── metrics.json         数据诊断输入（可选）
+```
+
+**缺省假设**（每条都必须在产出里标「默认假设，需人确认」）
+
+- 平台未填 → 不按任何平台判字数，只给通用档，并在回执写「平台未定」。
+- 频道未填 → 不猜男频/女频，情绪刚需维记 `pendingHuman`。
+- 章节字数未填 → 用 `form.chapterChars`，再退到类型默认；两者都没有才用通用档。
+
+## 4. 阶段机（十步，顺序不可跳）
+
+| # | 阶段 | 产物 | 这一步只回答一个问题 |
+|---|---|---|---|
+| 0 | `pitch` 立项 | `hitrate.json` | 这个题材值不值得写？ |
+| 1 | `form` 设定 | `form.json` | 写给谁、多长、哪个平台？ |
+| 2 | `worldbook` 世界书 | `worldbook.json` | 规则能不能自洽地约束主角？ |
+| 3 | `characters` 角色 | `characters/*.json` | 主角要什么、谁挡着？ |
+| 4 | `relations` 关系 | `relation_graph.json` | 冲突从哪条边上长出来？ |
+| 5 | `foreshadow` 伏笔 | `clues_foreshadow.json` | 埋了什么、打算在哪收？ |
+| 6 | `outline` 大纲 | `outline.json` | 每一章推进了什么？ |
+| 7 | `detail` 细纲 | `outline.json(chapters[])` | 这一章的强度、时空、钩子、边界？ |
+| 8 | `chapter` 正文 | `chapters/chNNN.md` | 这一章写出来有没有兑现？ |
+| 9 | `deliver` 交付 | `exports/` | 能不能直接发？ |
+
+> 前一步没过，下一步的产出按 `blocked` 处理，**不按「通过」处理**。阶段定义的真源是 `core/stages.mjs`，本表只是人读镜像。
+
+## 5. 准出：一票否决
+
+任一成立 → 不许交付，并写清是哪条：
+
+1. **没立项卡就开写**（新书缺 `hitrate.json`）。
+2. **开篇没过验收就往下写**（`opening` < 线且未修）。
+3. **自评当通过**（写的人自己判「可以了」；内容门只能由人确认）。
+4. **判不了却说通过**（`skipped` / `manual` 被当成绿——它们只是「没判」）。
+
+## 6. 主干路由
+
+| 你说的是 | 从这里进 |
+|---|---|
+| 这个题材能不能写 / 有没有爆款相 | `modules/01-pitch.md` → `hitrate` |
+| 起书名 / 写简介 / 配标签 | `modules/02-form.md` → `packaging` |
+| 写世界书 / 人物 / 关系 / 伏笔 | `modules/03`–`06` |
+| 大纲 / 分卷 / 细纲 | `modules/07` `08` |
+| 写这一章 / 续写 / 卡文 | `modules/09-chapter.md` |
+| 改稿 / 去 AI 味 / 审稿 | `modules/10-qa-gates.md` |
+| 投稿前自检 / 发出去 | `modules/11-deliver.md` |
+| 上线后掉量 / 要不要切书 | `modules/12-platform.md` → `diagnose` |
+| 想把一整套流程跑一遍 | `chains/new-book.md` |
+| 只想让它自己判一遍 | `bin/shumeng.mjs check --root <书>` |
+
+## 7. 常用命令
+
+```bash
+node bin/shumeng.mjs doctor                         # 自检：能力分级 / 数据新鲜度 / 适配器
+node bin/shumeng.mjs stages                         # 阶段机与当前缺口
+node bin/shumeng.mjs hitrate  --root <书>           # 15 维命中率 + 势能
+node bin/shumeng.mjs opening  --root <书>           # 四窗口 + 100 分卡 + 12 类低留存
+node bin/shumeng.mjs check    --root <书>           # 跑全部门，输出四态
+node bin/shumeng.mjs diagnose --root <书>           # 数据诊断（只出建议）
+node bin/shumeng.mjs db rebuild --root <书库>       # 重建派生索引
+node bin/shumeng.mjs knowledge --q 卡文             # 知识层检索（单轮 ≤3 篇）
+```
+
+## 8. 判据总览
+
+<!-- gates:begin -->
+合计 **10** 条判据 / 1 个 core 文件；有测试 4 条，无测试 **6** 条；有文档锚点 0 条。
+逐条明细见 `references/gates-index.md`（生成物，`node tools/gen-shumeng-gates.mjs --check` 守一致）。
+<!-- gates:end -->
+
+## 9. 能力分级
+
+每条能力标一档，缺依赖时**显式报 `blocked` 并给替代路径**，不静默降级：
+
+| 档 | 含义 | 例子 |
+|---|---|---|
+| `standalone` | 只靠本包就能跑 | 命中率、开篇卡、台账检查、文面度量、索引库 |
+| `plugin-only` | 需要宿主提供文本生成 / 面板 / 连接器 | 调用模型写正文、把结果写进面板 |
+
+## 10. 知识层读取纪律
+
+- `knowledge/` 只放**经验与判据**，不放引擎代码。
+- **单轮最多读 3 篇，命中即停**；先看 `knowledge/README.md` 的「解决什么」列定位。
+- 蒸馏篇头部必须写 `source / evidence(A|B) / chars`，篇末写 `## 机检对应`；缺了就是没验证。
+
+## 11. 与 AIGC 插件的关系
+
+- 书梦是**独立包**：插件不在时，`standalone` 档能力全部可用。
+- 插件在时，通过 `adapters/aigc.mjs` 注入书目录、产物写入、面板与文本通道，`plugin-only` 档能力才可用。
+- 依赖方向单向：**插件依赖书梦，书梦不依赖插件**；插件侧同名模块只是 re-export，实现唯一在本书梦。
+- 与绘梦的**跨线分工**（番茄方法论「两边都留」）：真源在绘梦 `references/cross-line-tomato-split.md`，书梦侧履行说明见 `references/cross-line.md`；门 id 用 `sm-`，不碰绘梦前缀。
+
+## 12. 出典（vendor/）
+
+- `vendor/novel-engine/` 是第三方技能 **novel-engine v3.0.4（MIT）** 的逐字节副本，2026-11-27 由绘梦迁入，书梦自此为唯一持有方。
+- 许可与来源写在 `vendor/novel-engine/ATTRIBUTION.md`；`LICENSE.novel-engine` 是**依上游元数据补录**的 MIT 文本（上游包内未附 LICENSE）。
+- 它**不是**书梦的运行时依赖：`core/` 不 import 它、`bin/` 不调它。9 个 `.py` 只留在仓库、不进 npm 包。
+- 想让副本不随包分发：删掉 `package.json.files` 里 `vendor/**` 那几条即可，代码与判据不受影响。
+- 「哪条判据出自它的哪一页」见 `references/source-map.md`（采用 / 改造 / 弃用 三张表）。

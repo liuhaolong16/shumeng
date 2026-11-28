@@ -1,0 +1,40 @@
+{
+  "schema": "shumeng/license-tiers@1",
+  "asOf": "2026-11-29",
+  "note": "书梦的收费方式是**上架技能商店由平台代收**，本地不做硬锁、不联网校验。这张表只描述「免费档能干什么、商店档多了什么」，供 CLI/doctor 显示与文档引用。",
+  "tiers": {
+    "free": {
+      "name": "免费档",
+      "how": "npm i shumeng 或直接 clone",
+      "price": "0",
+      "covers": [
+        "全部文本侧判据（立项命中率 / 开篇验收 / 钩子轮换 / 六台账 / 伏笔 / 节拍）",
+        "正文质检三件套（trace 分层 / review 红蓝对抗 / entities 实体追踪）",
+        "CLI 全部命令与库 API",
+        "知识层 21 篇 + 8 份 contracts schema",
+        "4 篇公有领域文风样本"
+      ],
+      "limits": ["批量与团队功能不提供", "跨书索引一次只建一本", "无官方更新支持"]
+    },
+    "store": {
+      "name": "商店档",
+      "how": "在 WorkBuddy 技能商店购买（平台计费），拿到含 store 标记的包",
+      "price": "按次或买断，由商店后台配置",
+      "covers": [
+        "免费档全部能力",
+        "批量：多书批处理与断点续跑",
+        "团队：审计留痕 + 多人协作标记",
+        "深度数据诊断：11 指标全量 + 根因树 + 修复七步",
+        "官方模板与案例库（自有版权）",
+        "版本更新与问题响应"
+      ],
+      "limits": ["不含第三方语料（那批本来就不能分发）"]
+    }
+  },
+  "resolution": {
+    "order": ["env:SHUMENG_TIER", "file:<root>/LICENSE-STORE", "default:free"],
+    "network": "none",
+    "hardLock": false,
+    "note": "缺标记一律按 free 处理，且 free 档不阉割判据；不做联网校验、不写注册表、不查授权服务器。"
+  }
+}

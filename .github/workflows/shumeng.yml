@@ -1,0 +1,59 @@
+name: shumeng
+
+# 书梦独立包的 CI。
+# 为什么单独一套：书梦要能被别人 clone 出来单独跑（不装 AIGC 插件）。
+# 三件事必须在这条流水线里成立：①测试；②CLI 自检；③被打出来的 tarball 能在干净目录里立起来。
+
+on:
+  push:
+    paths:
+      - 'skills/shumeng/**'
+      - '.github/workflows/shumeng.yml'
+  pull_request:
+    paths:
+      - 'skills/shumeng/**'
+
+defaults:
+  run:
+    working-directory: skills/shumeng
+
+jobs:
+  test:
+    name: node ${{ matrix.node }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['20.11', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: 自测（零依赖，不 npm install）
+        run: node --test test/
+
+      - name: CLI 自检
+        run: node bin/shumeng.mjs doctor
+
+      - name: 体检量表（确定性；两次跑必须逐字节一致）
+        shell: bash
+        run: |
+          node bin/shumeng.mjs measure > /tmp/m1.json
+          node bin/shumeng.mjs measure > /tmp/m2.json
+          cmp /tmp/m1.json /tmp/m2.json && echo "deterministic: ok"
+
+      - name: 打包
+        run: npm pack
+
+      - name: 干净目录里装起来（tarball → 解包 → import + doctor）
+        shell: bash
+        run: |
+          mkdir -p /tmp/pkg && tar -xzf shumeng-*.tgz -C /tmp/pkg
+          cd /tmp/pkg/package
+          test -f SKILL.md
+          test -f core/index.mjs
+          node -e "import('./core/index.mjs').then(m => { const need = ['measureSkill','traceLayers','runReview','trackEntities','runShumengGates']; const miss = need.filter(k => typeof m[k] !== 'function'); if (miss.length) { console.error('missing exports: ' + miss.join(',')); process.exit(1) } console.log('exports ok: ' + need.length) })"
+          node bin/shumeng.mjs doctor > /dev/null

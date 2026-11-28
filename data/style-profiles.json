@@ -1,0 +1,1879 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-19T05:20:36.484Z",
+  "note": "文风档案（6 类）。与 style-corpus.json 的分工：corpus 存**逐字样本 + 实测特征**（可逐字对比），profiles 存**从实读归纳出的目标区间 + 可执行手法**（覆盖没有原文样本的类别）。区间来自 docs/文风-五类样本.md §三 与 docs/文风对照-四本书.md §六 的人工归纳，**不是逐字测量**，所以只作写作目标、不作判据红绿。 2026-11-07：有逐字样本的三个档案（fast-web/slow-web/light-novel）已按实测校准区间，并新增 calibratedBy 说明；其余三类仍是人工归纳。 2026-11-07：文风库现有 4 个逐字样本（含红楼梦第一回，公版）；classical 档案按实测校准，并移除两类不适用的量化口径（对话行占比/阿拉伯数字密度）。 2026-11-07：文风库现有 4 个逐字样本（含红楼梦第一回，公版）；classical 档案按实测校准，并移除两类不适用的量化口径（对话行占比/阿拉伯数字密度）。 2026-11-07：文学简/繁两个档案补齐逐字样本（孔乙己 / 沉沦，公版），区间按实测校准；literary-plain 移除不适用的「对话行占比」。文风库 6 类档案全部有样本。 2026-11-07：新增 externalChecks（外部验证，不存正文）——《领主：我在苦痛世界，养成少女》验证 fast-web，暴露口语/数字密度过拟合，已放宽为上限护栏。 2026-11-07：classical 增加第二篇样本（红楼梦第三回）做交叉验证，段均 415.5 超出原区间 → 区间放宽到 90–450 并写明段长受排版影响。 2026-11-07（17K 免费频道实读）：新增 female-web（女频：现言/古言/仙缘）与 history-web（历史/权谋/种田）两类档案，各配 2 个逐字样本；fast-web 补《修罗武神》、slow-web 补《未确认影像档案》做交叉验证。classical 不再靠「题材=古代/架空」路由（古言是今人写古装，不是明清白话），改为只由写作风格 classical 命中。同时补全 26 个此前没有路由的题材/调性/叙事/写作风格 id（chouxiang / diyirencheng / screenplay 仍显式不路由，理由见 lib/style-corpus.mjs NO_STYLE_ROUTE）。 2026-11-08：新增 female-shortform（女频短段快切，一句一段/对白连打），按《夫人，你马甲又掉了》5 个窗口实测校准；单本单样本，measureNote 已标待交叉验证。 2026-11-08：撤销尚未有样本的 female-shortform（WAF 导致拿不到正文）；4 本宅斗/宫斗/虐恋/重生书以 externalChecks 记实测值。 2026-11-08：换源四月天女生（4yt.net，公开免费页）补 4 个校园/青春/日常/搞笑/穿书样本，female-web 样本数 6。 2026-11-08：新增 female-ancient（女频古言：宫斗/宅斗/权谋/女尊），4 个四月天样本按实测校准；gudai 同时保留在 female-web（现代古言短句派），两档按「文风」显式选。 2026-11-08：novel-form 新增 richang（日常）→ female-web。 2026-11-08：新增 cyberpunk（赛博朋克）与 cthulhu（克苏鲁/怪谈）两档；saibo→cyberpunk，kesulu/guize→cthulhu，slow-web 只保留 zhengqi（蒸汽朋克）。 2026-11-08：新增 cthulhu-classic（洛夫克拉夫特式译著腔）；与 cthulhu（中文网文怪谈）并存，显式选档。 2026-11-08：新增 male-web（男频爽文）与 male-slice（男频日常）；校园/搞笑/穿书/日常四个类型现在男女频都有样本。 2026-11-08：male-web 合并了「男频日常（短句厚段）」；不另立 male-slice（只有 1 本可得，样本不足 2 个）。｜2026-11-16 增补 reverse-cyberpunk（实测自《无名者之日》24 章）",
+  "profiles": [
+    {
+      "id": "fast-web",
+      "name": "网文·快",
+      "label": "节奏快、信息密、一句一段",
+      "readerState": "被砸醒 / 被带进一个具体的地方",
+      "genreIds": [
+        "qihuan",
+        "mohuan",
+        "xianxia",
+        "wuxia",
+        "youxi",
+        "wuxianliu",
+        "chuanyue",
+        "mogai",
+        "shuangwen",
+        "rexue",
+        "zhandou",
+        "xitong",
+        "yishijie",
+        "lingzhu"
+      ],
+      "styleIds": [
+        "cnweb",
+        "krweb",
+        "colloquial"
+      ],
+      "ranges": {
+        "avgSentenceLen": [
+          18,
+          36
+        ],
+        "p90SentenceLen": [
+          30,
+          55
+        ],
+        "avgParaChars": [
+          15,
+          60
+        ],
+        "dialogueLineRatio": [
+          0.15,
+          0.55
+        ],
+        "colloquialPer1k": [
+          0,
+          20
+        ],
+        "aiWordPer1k": [
+          0,
+          3
+        ],
+        "digitDensity": [
+          0,
+          10
+        ],
+        "dialogueCharRatio": [
+          0.2,
+          0.6
+        ]
+      },
+      "techniques": [
+        "第一句用动作/声音/身体感受/地点开场，不用「他想」「她觉得」",
+        "每章至少一个小人物（差役、伙计、守卒、村汉）说一句人话",
+        "每 500 字至少一个专名或数字（人名、地名、器物、钱数、年份）",
+        "把「缺什么」写具体：不写「简陋」，写「一个缺糖、一个少盐」",
+        "黑色幽默：让规则本身变成笑点，越正经越好笑",
+        "情绪写身体：不写「她很伤心」，写「她偏过头，避开了视线」"
+      ],
+      "avoid": [
+        "全篇书面语",
+        "内心是一个人冷静分析",
+        "环境只写「雾、灯、城图」这类空词"
+      ],
+      "source": "docs/文风对照-四本书.md（看见血条 / 大奉打更人 / 诡秘之主 / 世界混乱）§六 12 条 + docs/文风-五类样本.md §三",
+      "evidence": "docs 实读归纳；样本 01 为逐字样本，可实测对照",
+      "calibratedBy": "样本 1（看见血条）实测：句均 31.6 / p90 44 / 段均 31.7 / 对话行 19% / 引号字 28%",
+      "measureNote": "口语与数字密度在同一类内波动极大：样本1 15.3‰/6‰，《领主》2.7‰/0.9‰。这两项只作**上限护栏**，下限不设（0 也合法）；不要把「口语少」当成「不像网文快」。",
+      "externalChecks": [
+        {
+          "name": "领主：我在苦痛世界，养成少女",
+          "genreGuess": "西幻领主 / 养成 / 轻喜吐槽",
+          "source": "用户提供本机 TXT（11.1 MB / 4.13M 字符 / 2.85M 汉字 / 1681 章）；正文未入包，只记录实测值",
+          "sample": "中段约 60,000 字符连续文本（41,713 汉字）",
+          "features": {
+            "avgSentenceLen": 25.8,
+            "p90SentenceLen": 44,
+            "avgParaChars": 25.5,
+            "dialogueLineRatio": 0.44,
+            "dialogueCharRatio": 0.41,
+            "colloquialPer1k": 2.7,
+            "aiWordPer1k": 1.6,
+            "digitDensity": 0.9
+          },
+          "verdict": "fast-web 匹配；口语/数字密度低于原区间 → 原区间只按单一样本校准、过拟合，已改为上限护栏"
+        }
+      ],
+      "narrationRanges": {
+        "avgSentenceLen": [
+          15.9,
+          42.7
+        ],
+        "p90SentenceLen": [
+          26.4,
+          51.7
+        ],
+        "avgParaChars": [
+          13.9,
+          42.2
+        ],
+        "shortRatio": [
+          0,
+          0.27
+        ]
+      },
+      "dialogueRanges": {
+        "avgSentenceLen": [
+          13.8,
+          20.8
+        ],
+        "p90SentenceLen": [
+          24,
+          36
+        ],
+        "avgLineChars": [
+          12.7,
+          19.1
+        ],
+        "charRatio": [
+          0.14,
+          0.42
+        ]
+      },
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 2,
+          "dialogue": 1
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "slow-web",
+      "name": "网文·慢",
+      "label": "贴主角、长句、内心两个声音",
+      "readerState": "沉进去 / 保持紧张",
+      "genreIds": [
+        "xuanyi",
+        "kongbu",
+        "anhei",
+        "xianshi",
+        "dushi",
+        "moshi",
+        "zhichang",
+        "fengci",
+        "kehuan",
+        "xifang",
+        "zhengqi",
+        "xingji",
+        "lingyi",
+        "jingsong",
+        "guiyi",
+        "qunxiang",
+        "danyuanju",
+        "xunhuan",
+        "shuangxian",
+        "duoshijiao",
+        "yingxiong",
+        "beizhuang",
+        "fengdian",
+        "tuili",
+        "yinyue",
+        "meishi"
+      ],
+      "styleIds": [],
+      "ranges": {
+        "avgSentenceLen": [
+          22,
+          38
+        ],
+        "p90SentenceLen": [
+          35,
+          62
+        ],
+        "avgParaChars": [
+          22,
+          65
+        ],
+        "dialogueLineRatio": [
+          0.18,
+          0.55
+        ],
+        "colloquialPer1k": [
+          0,
+          6
+        ],
+        "aiWordPer1k": [
+          0,
+          3
+        ],
+        "digitDensity": [
+          0,
+          14
+        ],
+        "dialogueCharRatio": [
+          0.25,
+          0.78
+        ]
+      },
+      "techniques": [
+        "内心独白是「两个声音吵架」：一个说去，一个说别去",
+        "比喻先给一个，再否定，换更准的（「仿佛被棒子抡了一下，不，更像……」）",
+        "环境描写有空间顺序：书桌 → 左侧 → 墙上 → 斜下方 → 右侧",
+        "每件物件 2-3 个精确修饰，但允许「大概七八本的样子」这种模糊",
+        "开头用身体感受或感官（痛 / 潮湿的腐臭味），不用「他想」"
+      ],
+      "avoid": [
+        "内心是一个人冷静分析",
+        "形容词堆叠没有落点",
+        "环境描写没有镜头顺序"
+      ],
+      "source": "docs/文风对照-四本书.md §一（诡秘之主）+ docs/文风-五类样本.md §三",
+      "evidence": "docs 实读归纳；样本 02 为逐字样本，可实测对照",
+      "calibratedBy": "样本 2（世界混乱）实测：句均 31.1 / p90 51 / 段均 34.3 / 对话行 32% / 引号字 62% ｜ 2026-11-08：digitDensity 下界 4 → 0（56 个真实网文样本实测：中位数 1.1 / p75 2.3 / max 15，只有 6/56 落在 [4,14]，即原下界会否掉 89% 的真实网文；上界 14 保留，仍能挡住\"数字堆砌\"）。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          23.6,
+          37.4
+        ],
+        "p90SentenceLen": [
+          37.4,
+          57.5
+        ],
+        "avgParaChars": [
+          27.3,
+          49
+        ],
+        "shortRatio": [
+          0.02,
+          0.17
+        ]
+      },
+      "dialogueRanges": {
+        "avgSentenceLen": [
+          15.4,
+          26.4
+        ],
+        "p90SentenceLen": [
+          28.8,
+          58.8
+        ],
+        "avgLineChars": [
+          16.2,
+          64.8
+        ],
+        "charRatio": [
+          0.11,
+          0.52
+        ]
+      },
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 2,
+          "dialogue": 2
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "literary-dense",
+      "name": "文学·繁",
+      "label": "长句、比喻、议论、时间跳跃",
+      "readerState": "沉进去（醉）",
+      "genreIds": [
+        "qingchun",
+        "lianai",
+        "qunxiang",
+        "danyuanju",
+        "xunhuan",
+        "daoxu",
+        "huanxing"
+      ],
+      "styleIds": [
+        "literary"
+      ],
+      "ranges": {
+        "avgSentenceLen": [
+          30,
+          46
+        ],
+        "p90SentenceLen": [
+          70,
+          105
+        ],
+        "avgParaChars": [
+          50,
+          160
+        ],
+        "dialogueLineRatio": [
+          0,
+          0.25
+        ],
+        "dialogueCharRatio": [
+          0.05,
+          0.35
+        ],
+        "digitDensity": [
+          0,
+          6
+        ],
+        "colloquialPer1k": [
+          0,
+          4
+        ],
+        "aiWordPer1k": [
+          0,
+          2
+        ]
+      },
+      "techniques": [
+        "长句铺陈，从句里带判断与议论",
+        "比喻用「华丽物」，且允许比喻本身承载情绪",
+        "叙述者可以评价、可以回忆，不必装作摄像机",
+        "一段可以写 5-10 句，段落本身就是节奏单位"
+      ],
+      "avoid": [
+        "通篇短句碎切（那是网文快）",
+        "把议论写成总结全文"
+      ],
+      "source": "docs/文风-五类样本.md §三（盖茨比）+ §四",
+      "evidence": "docs 实读归纳（无逐字样本；区间是人工归纳，不作判据）",
+      "calibratedBy": "样本 6（沉沦）实测：句均 36.5 / p90 87 / 段均 74.2 / 对话行 9% / 引号字 15%",
+      "measureNote": "长句+比喻+抒情议论是主要判据；样本 6 节选较短（816 汉字），区间按此样本与类型经验，不做过度精确。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          38.8,
+          52.6
+        ],
+        "p90SentenceLen": [
+          73.1,
+          98.9
+        ],
+        "avgParaChars": [
+          59.6,
+          80.6
+        ],
+        "shortRatio": [
+          0.02,
+          0.06
+        ]
+      },
+      "dialogueRanges": {},
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 1,
+          "dialogue": 0
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "literary-plain",
+      "name": "文学·简",
+      "label": "短句、事实、不解释、对话留白",
+      "readerState": "保持冷静",
+      "genreIds": [
+        "xianshi",
+        "qingchun"
+      ],
+      "styleIds": [
+        "usweb"
+      ],
+      "ranges": {
+        "avgSentenceLen": [
+          22,
+          34
+        ],
+        "p90SentenceLen": [
+          40,
+          58
+        ],
+        "avgParaChars": [
+          90,
+          230
+        ],
+        "dialogueCharRatio": [
+          0.05,
+          0.4
+        ],
+        "digitDensity": [
+          0,
+          6
+        ],
+        "colloquialPer1k": [
+          0,
+          6
+        ],
+        "aiWordPer1k": [
+          0,
+          2
+        ]
+      },
+      "techniques": [
+        "短句陈述事实，不解释动机",
+        "对话极多、极短，答非所问也可以",
+        "几乎不用比喻；情绪只给动作与对白",
+        "删掉「他感到」「他知道」这类解释句"
+      ],
+      "avoid": [
+        "替读者总结感受",
+        "用形容词替代事实"
+      ],
+      "source": "docs/文风-五类样本.md §三（海明威《太阳照常升起》）",
+      "evidence": "docs 实读归纳（无逐字样本；区间是人工归纳，不作判据）",
+      "calibratedBy": "样本 5（孔乙己）实测：句均 27.1 / p90 49 / 段均 160.4 / 引号字 12%",
+      "measureNote": "对话内联在叙述段里（不是整行以引号开头），所以「对话行占比」对该类不适用、已移除；看引号字占比与句长。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          23,
+          31.2
+        ],
+        "p90SentenceLen": [
+          41.7,
+          56.4
+        ],
+        "avgParaChars": [
+          136.3,
+          184.5
+        ],
+        "shortRatio": [
+          0.03,
+          0.09
+        ]
+      },
+      "dialogueRanges": {},
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 1,
+          "dialogue": 0
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "light-novel",
+      "name": "轻小说",
+      "label": "第一人称、连环自我吐槽、破折号",
+      "readerState": "觉得尴尬 / 会心一笑",
+      "genreIds": [
+        "xiaoyuan",
+        "lianai",
+        "tianchong",
+        "zhiyu",
+        "gaoxiao",
+        "shadia",
+        "band"
+      ],
+      "styleIds": [
+        "jplight"
+      ],
+      "ranges": {
+        "avgSentenceLen": [
+          12,
+          34
+        ],
+        "p90SentenceLen": [
+          24,
+          66
+        ],
+        "avgParaChars": [
+          14,
+          110
+        ],
+        "dialogueLineRatio": [
+          0,
+          0.75
+        ],
+        "colloquialPer1k": [
+          0,
+          40
+        ],
+        "aiWordPer1k": [
+          0,
+          8
+        ],
+        "digitDensity": [
+          0,
+          6
+        ],
+        "dialogueCharRatio": [
+          0,
+          0.7
+        ]
+      },
+      "techniques": [
+        "（叙事人称由项目设定决定，不是文风特征：本项目写第三人称就用第三人称，内心活动改写成间接内心——「她心里那句话又冒出来了」；写第一人称时才用「我」全程直播。下方其余手法两种人称都适用。）",
+        "自我吐槽且往坏处想，一句接一句越说越糟",
+        "用破折号「——」引导补充、转折、补救",
+        "夸张到自嘲（「我要热泪盈眶了」），不用书面形容词",
+        "章末可以用括号跳出（作者/角色吐槽），但别每章都用成套路"
+      ],
+      "avoid": [
+        "（不要与项目设定的叙事人称冲突：项目定第三人称时，不许整章改成「我」）",
+        "内心只写一句就收"
+      ],
+      "source": "docs/文风-五类样本.md §二（我的便携式游戏女友）",
+      "evidence": "wenku8 2024 榜单 6 篇短节选（1 篇旧 + 5 篇新增）实测；样本见 lib/style-corpus/03、08–12",
+      "calibratedBy": "6 篇单章样本 + 6 本按卷多章均值（首/中/末卷各 1 章）：书级句均 16.2–23.5｜p90 30–45｜段均 18.9–29.7｜对话行 0.32–0.47；2026 TOP10 一章抽样另见 docs/文风样本-轻小说-2026Top10-20261107.md",
+      "measureNote": "区间按 6 篇单章放宽（句均 15–34 / 段均 14–110 / 对话行 0–0.6），但**书级多章均值明显更窄**（句均 16.2–23.5 / 段均 18.9–29.7 / 对话行 0.32–0.47）：单章极端值（段均 104.3、对话 0）是**章节类型噪声**（纯叙述章、短段快切章），不是作品常态。判「像不像轻小说」应以多章/整本均值为准。口语 12‰ 出现在《影之强者》——中二口癖密集，不是错。 对话行上限放到 75%：2026 榜单第 6《终局停滞委员会》实测 70%（纯对话喜剧）。 AI 词上限放到 4.5‰：2026 榜单抽样里两本达 3.2–3.3‰。 2026-11-08 起纳入 wenku8 地错 1508 / 败犬女主 3057 两个逐字样本（前者口语 35.9‰、后者 AI 词 5.5‰），区间按实测扩到 40 / 6。 2026-11-08 二次扩样（8 本）后句均下探到 14.5，下界改 14。 2026-11-08 扩到 14 本后按实测再标：AI 词→8、P90→66、引号内字占比→0.7。 2026-11-08 起 4 个样本换成整章（3000 字级），句均再降到 12.8、P90 26，按实测扩到 [12,34]/[24,66]。",
+      "povNote": "2026-11-12 修：原先 techniques[0] 硬写「第一人称「我」，全程直播内心」、avoid[0] 硬写「第三人称冷静叙述」，导致只要选日本轻小说就不许写第三人称，与「群像 + 多视角」的设定正面冲突。人称是**项目级**选择（form.json 的 pov），不是文风特征，已从档案里摘出。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          11.9,
+          34
+        ],
+        "p90SentenceLen": [
+          22.1,
+          65.6
+        ],
+        "avgParaChars": [
+          12.2,
+          119.9
+        ],
+        "shortRatio": [
+          0.01,
+          0.54
+        ]
+      },
+      "dialogueRanges": {
+        "avgSentenceLen": [
+          6.5,
+          24.7
+        ],
+        "p90SentenceLen": [
+          14.4,
+          50.4
+        ],
+        "avgLineChars": [
+          7.9,
+          48.4
+        ],
+        "charRatio": [
+          0.04,
+          0.8
+        ]
+      },
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 24,
+          "dialogue": 21
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "classical",
+      "name": "中文古典",
+      "label": "骈散结合、作者可跳出、诗词典故",
+      "readerState": "感到「这一切都是空的」/ 被带入旧世界",
+      "genreIds": [],
+      "styleIds": [
+        "classical"
+      ],
+      "ranges": {
+        "avgSentenceLen": [
+          26,
+          44
+        ],
+        "p90SentenceLen": [
+          52,
+          82
+        ],
+        "avgParaChars": [
+          90,
+          450
+        ],
+        "dialogueCharRatio": [
+          0.25,
+          0.68
+        ],
+        "colloquialPer1k": [
+          0,
+          8
+        ],
+        "aiWordPer1k": [
+          0,
+          2
+        ]
+      },
+      "techniques": [
+        "作者可以跳出来说话（「列位看官」「待在下」），不必守现代视角一致",
+        "数字可以精确到「零一」，让例外扎眼",
+        "一段话里允许三种声音：人物说 → 人物评 → 作者评",
+        "用诗词/对句收束，但必须与叙事咬合，不单独炫技"
+      ],
+      "avoid": [
+        "用现代白话硬套（会两头不靠）",
+        "把「作者跳出」当每段都跳"
+      ],
+      "source": "docs/文风-五类样本.md §一（红楼梦第一回 7875 字实读）",
+      "evidence": "docs 实读归纳（无逐字样本；区间是人工归纳，不作判据）",
+      "calibratedBy": "样本 4（第一回，作者议论）句均 31 / p90 54 / 段均 140.8；样本 7（第三回，人物出场与对话）句均 28.1 / p90 53 / 段均 415.5",
+      "measureNote": "古典对话内联在段落里（行占比不适用），段落长度受版本排版影响极大：第一回 140.8、第三回 415.5，故段长区间放宽到 90–450；不要用段长单项判\"像不像古典\"。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          23.9,
+          35.7
+        ],
+        "p90SentenceLen": [
+          45.1,
+          62.1
+        ],
+        "avgParaChars": [
+          119.7,
+          477.8
+        ],
+        "shortRatio": [
+          0.02,
+          0.17
+        ]
+      },
+      "dialogueRanges": {},
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 2,
+          "dialogue": 0
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "female-web",
+      "name": "女频网文",
+      "label": "贴女主、情绪写身体、对白推关系",
+      "readerState": "代入她 / 替她憋一口气",
+      "genreIds": [
+        "gudai",
+        "lianai",
+        "tianchong",
+        "nuelian",
+        "wenxin",
+        "yangcheng",
+        "zhongtian",
+        "zhiyu",
+        "richang",
+        "yanqing",
+        "tongren"
+      ],
+      "styleIds": [],
+      "ranges": {
+        "avgSentenceLen": [
+          16,
+          32
+        ],
+        "p90SentenceLen": [
+          30,
+          58
+        ],
+        "avgParaChars": [
+          15,
+          55
+        ],
+        "dialogueLineRatio": [
+          0.1,
+          0.7
+        ],
+        "dialogueCharRatio": [
+          0.18,
+          0.7
+        ],
+        "colloquialPer1k": [
+          0,
+          20
+        ],
+        "aiWordPer1k": [
+          0,
+          4
+        ],
+        "digitDensity": [
+          0,
+          8
+        ]
+      },
+      "techniques": [
+        "贴着女主写：她的判断可以错，但读者必须知道她此刻在权衡什么",
+        "情绪写身体：耳根热、手心出汗、指节发白；不写「她很生气」",
+        "每场戏先摆一个身份差（嫡庶 / 主仆 / 门第 / 合约），用它来压人",
+        "对白推进关系：拒绝—追问—松口，一次只让一步",
+        "反派要有具体的社会资源（傅家、江家、侯府），不写抽象的「坏人」",
+        "章末留一句没说完的话，或一个刚被点破的秘密",
+        "校园：把「关系」放进具体物件里——课桌、被子、耳机、校服袖口；不写「他喜欢她」，写他把被子放她手里",
+        "日常：允许一件事从头做到尾（脱鞋→试水温→下水→裤子湿），不急着给冲突；轻喜靠「自我妥协」（一咬牙一狠心，湿就湿了吧）",
+        "搞笑：让角色知道自己在演（穿书梗「马上就要见到原文里的女神」），靠信息差与自我吐槽，不靠形容词堆笑点",
+        "青春：心理用「第一…第二…」列出来，越一本正经越好笑；结尾收在一个小动作上（别过脑袋：「知道啦」）"
+      ],
+      "avoid": [
+        "通篇内心独白，没有一场真对手戏",
+        "男主只负责救场，没有自己的算计",
+        "用形容词代替礼数与称谓"
+      ],
+      "source": "17K 免费频道实读（2026-11-07）：《烧心吧？拿到大结果假千金她包变脸的》《说好流放边关啃树皮？她搂着将军顿顿吃肉》逐字样本；《青蛇三生劫》《爱意沉寂了一千年》外部实测",
+      "evidence": "2 个逐字样本 + 2 个外部实测（不存正文）；区间按实测校准",
+      "calibratedBy": "样本 22：句均 23.4 / p90 41 / 段均 26.1 / 对话行 0.13 / 引号字 0.25；样本 23：22.8 / 39 / 24.2 / 0.20 / 0.29；外部《青蛇》28.3 / 55 / 34.9 / 0.35 / 0.30，《爱意》24.4 / 46 / 25.3 / 0.63 / 0.64；2026-11-08 换源补 4 本（四月天女生·免费）：校园恋爱句均 21.7 / 对话行 0.69、校园搞笑 29.1 / 0.40、日常轻喜 19.9 / 0.47、穿书搞笑 25.2 / 0.31，全部落在本区间内",
+      "measureNote": "女频单章波动极大：对话行 0.13（内心戏章）到 0.63（纯对手戏章）。判「像不像女频」看引号字占比 + 身体/称谓密度，不要用对话行单项。 2026-11-08 增补：宅斗/宫斗/虐恋/重生复仇 4 本只取到实测值（正文被 17K WAF 拦下，405），已记 externalChecks；它们共同验证「女频不靠对话行单项判定」。 2026-11-08：新增 4 个中文校园/日常/穿书样本后，本档案同时覆盖「女频关系戏」与「女频日常轻喜」两种；对话行上限 0.70 仍够用（实测最高 0.69），但纯对白章（0.81）不入样，别为它放宽。",
+      "externalChecks": [
+        {
+          "name": "青蛇三生劫",
+          "genreGuess": "女频古典仙缘",
+          "source": "17K 免费频道第 30 章（正文未入包，只记实测）",
+          "features": {
+            "avgSentenceLen": 28.3,
+            "p90SentenceLen": 55,
+            "avgParaChars": 34.9,
+            "dialogueLineRatio": 0.35,
+            "dialogueCharRatio": 0.3,
+            "colloquialPer1k": 0,
+            "aiWordPer1k": 2.4,
+            "digitDensity": 0
+          },
+          "verdict": "落在 female-web 区间内；句均接近上限，属「仙缘设定说明多」的写法"
+        },
+        {
+          "name": "爱意沉寂了一千年",
+          "genreGuess": "女频神话情缘 / 古言言情",
+          "source": "17K 免费频道第 14 章（正文未入包，只记实测）",
+          "features": {
+            "avgSentenceLen": 24.4,
+            "p90SentenceLen": 46,
+            "avgParaChars": 25.3,
+            "dialogueLineRatio": 0.63,
+            "dialogueCharRatio": 0.64,
+            "colloquialPer1k": 3.5,
+            "aiWordPer1k": 1.4,
+            "digitDensity": 0
+          },
+          "verdict": "落在 female-web 区间内；纯对手戏章，验证对话行上限 0.70 不是拍脑袋"
+        },
+        {
+          "name": "拜堂日撕婚书，我拒做夫家垫脚石",
+          "genreGuess": "女频古代重生 / 宅斗",
+          "source": "17K 免费频道第 69 章（正文未取到，只记实测）",
+          "features": {
+            "avgSentenceLen": 26.3,
+            "p90SentenceLen": 46,
+            "avgParaChars": 40,
+            "dialogueLineRatio": 0.21,
+            "dialogueCharRatio": 0.42
+          },
+          "verdict": "落在 female-web 区间内：宅斗的「对白置气」写法与现言同档"
+        },
+        {
+          "name": "渡尘劫:重启江山替君安",
+          "genreGuess": "女频宫斗权谋",
+          "source": "17K 免费频道第 43 章（正文未取到，只记实测）",
+          "features": {
+            "avgSentenceLen": 26.5,
+            "p90SentenceLen": 51,
+            "avgParaChars": 26,
+            "dialogueLineRatio": 0.18,
+            "dialogueCharRatio": 0.43
+          },
+          "verdict": "落在 female-web 区间内；同书第 30 章对话行只有 0.09，说明宫斗章型波动大，判它不能只看对话行"
+        },
+        {
+          "name": "舔你五年还出轨，我提离婚你又后悔",
+          "genreGuess": "女频总裁豪门 / 虐恋",
+          "source": "17K 免费频道第 44 章（正文未取到，只记实测）",
+          "features": {
+            "avgSentenceLen": 24.2,
+            "p90SentenceLen": 47,
+            "avgParaChars": 23.7,
+            "dialogueLineRatio": 0.23,
+            "dialogueCharRatio": 0.45
+          },
+          "verdict": "落在 female-web 区间内：虐恋靠对白拉扯，引号字占比 0.45"
+        },
+        {
+          "name": "既然做不了好人，主母重生灭你满门",
+          "genreGuess": "女频古言 / 重生复仇",
+          "source": "17K 免费频道第 52 章（正文未取到，只记实测）",
+          "features": {
+            "avgSentenceLen": 24.9,
+            "p90SentenceLen": 45,
+            "avgParaChars": 33,
+            "dialogueLineRatio": 0.13,
+            "dialogueCharRatio": 0.44
+          },
+          "verdict": "落在 female-web 区间内：复仇线内心戏多，对话行 0.13 但引号字仍有 0.44"
+        }
+      ],
+      "narrationRanges": {
+        "avgSentenceLen": [
+          18.7,
+          41.2
+        ],
+        "p90SentenceLen": [
+          28.1,
+          81.6
+        ],
+        "avgParaChars": [
+          20.2,
+          49.6
+        ],
+        "shortRatio": [
+          0,
+          0.24
+        ]
+      },
+      "dialogueRanges": {
+        "avgSentenceLen": [
+          13.8,
+          26.9
+        ],
+        "p90SentenceLen": [
+          24.8,
+          51.6
+        ],
+        "avgLineChars": [
+          17.2,
+          49.3
+        ],
+        "charRatio": [
+          0.14,
+          0.96
+        ]
+      },
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 6,
+          "dialogue": 4
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "history-web",
+      "name": "历史 / 权谋",
+      "label": "账目推动、称谓分尊卑、交易式对白",
+      "readerState": "看一场算得清的博弈 / 替主角捏把汗",
+      "genreIds": [
+        "jiakong",
+        "quanmou"
+      ],
+      "styleIds": [],
+      "ranges": {
+        "avgSentenceLen": [
+          12,
+          30
+        ],
+        "p90SentenceLen": [
+          22,
+          60
+        ],
+        "avgParaChars": [
+          20,
+          60
+        ],
+        "dialogueLineRatio": [
+          0.04,
+          0.72
+        ],
+        "dialogueCharRatio": [
+          0.03,
+          0.72
+        ],
+        "colloquialPer1k": [
+          0,
+          12
+        ],
+        "aiWordPer1k": [
+          0,
+          3
+        ],
+        "digitDensity": [
+          0,
+          10
+        ]
+      },
+      "techniques": [
+        "把权力写成可数的东西：多少石粮、多少斤铁、几天、几个人",
+        "对白即谈判：每句都在试探底线，允许极短句「说。」「行。」",
+        "称谓先行：老爷 / 四爷 / 东家 / 军师大人——称呼一变，关系就变",
+        "用一个小道具控节奏：一碟花生米、一碗酒、一包桂花糕",
+        "账本 / 公文 / 圣旨要能当证据用：日子、数量、经手人写清",
+        "章末收在一句短话上（「慢慢来。」），不解释"
+      ],
+      "avoid": [
+        "现代词直接穿帮（穿越轻喜除外，且要有人当场吐槽）",
+        "只有权谋没有生活细节",
+        "人物说话不分尊卑"
+      ],
+      "source": "17K 免费频道实读（2026-11-07）：《乱世粮商》《大明憨将：崇祯我姐夫》逐字样本",
+      "evidence": "2 个逐字样本；区间按实测校准",
+      "calibratedBy": "样本 24：句均 15.4 / p90 28 / 段均 34.4 / 对话行 0.54 / 引号字 0.65；样本 25：24.3 / 54 / 39.6 / 0.39 / 0.36 ｜ 2026-11-08：按同题材标签样本（data/sample-profiles.json）重标——dialogueLineRatio [0.3,0.72] → [0.04,0.45]（n=10 实测 min0.05/p50 0.16/p75 0.223/max 0.30，原下界 0.3 正好压在最大值上 → 命中 1/10） ｜ 2026-11-08：按同题材标签样本（data/sample-profiles.json）重标——dialogueCharRatio [0.3,0.72] → [0.03,0.55]（n=10 实测 min0.04/p50 0.19/p75 0.287/max 0.43，原下界 0.3 高于 p75 → 命中 3/10） ｜ 2026-11-08 二次修正 dialogueLineRatio [0.04,0.45] → [0.04,0.72]（下界 0.3→0.04（原下界压在实测最大值上，否掉 9/10）；上界保留 0.72 以覆盖文风库样本 0.54） ｜ 2026-11-08 二次修正 dialogueCharRatio [0.03,0.55] → [0.03,0.72]（下界 0.3→0.03（否掉 7/10）；上界保留 0.72 以覆盖文风库样本 0.65）",
+      "measureNote": "两样本写法差得远：《乱世粮商》几乎全对白、句子极短；《大明憨将》长句多、带现代段子。区间取并集，**不要用句均单项判「像不像历史」**，看称谓、数量与对白占比。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          13.4,
+          33.2
+        ],
+        "p90SentenceLen": [
+          23.8,
+          65.6
+        ],
+        "avgParaChars": [
+          36.3,
+          51.5
+        ],
+        "shortRatio": [
+          0.1,
+          0.33
+        ]
+      },
+      "dialogueRanges": {
+        "avgSentenceLen": [
+          10.6,
+          19.9
+        ],
+        "p90SentenceLen": [
+          20,
+          48
+        ],
+        "avgLineChars": [
+          21.9,
+          37.9
+        ],
+        "charRatio": [
+          0.16,
+          0.65
+        ]
+      },
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 2,
+          "dialogue": 2
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "female-ancient",
+      "name": "女频古言",
+      "label": "宫斗/宅斗/权谋：长句叙述、对白克制、称谓见尊卑",
+      "readerState": "看她怎么在规矩里翻盘 / 替她捏着礼数",
+      "genreIds": [
+        "gongdou"
+      ],
+      "styleIds": [],
+      "ranges": {
+        "avgSentenceLen": [
+          24,
+          40
+        ],
+        "p90SentenceLen": [
+          36,
+          75
+        ],
+        "avgParaChars": [
+          26,
+          50
+        ],
+        "dialogueLineRatio": [
+          0.05,
+          0.4
+        ],
+        "dialogueCharRatio": [
+          0.18,
+          0.4
+        ],
+        "colloquialPer1k": [
+          0,
+          8
+        ],
+        "aiWordPer1k": [
+          0,
+          2.5
+        ],
+        "digitDensity": [
+          0,
+          3
+        ]
+      },
+      "techniques": [
+        "称谓先行：娘娘/小主/臣妾/奴婢，称呼一变，权力关系就变；别用现代称呼",
+        "礼数是武器：请安、跪拜、赏赐、传话的次序本身就是戏；把「不合规矩」写成冲突",
+        "对白克制：宫斗的话不说透，靠停顿、转述、留半句；引号字占比 0.2 上下就够",
+        "长句叙述压住节奏：一段里先给场面/众人反应，再落一句关键台词",
+        "宅斗靠账与物：月例、嫁妆、药、炭火、库房钥匙——争的是资源不是口号",
+        "章末收在一句「还没落定」的话上（谁被抬举、谁被禁足），不急着解释"
+      ],
+      "avoid": [
+        "现代词与网络梗直接入古言（除非是穿越轻喜，且有人吐槽）",
+        "所有角色用同一种语气说话",
+        "把宫斗写成打架"
+      ],
+      "source": "四月天女生（4yt.net）公开免费页实读（2026-11-08）：《宫心之一世皇妃》《一品医妃》《重生之惹事招妃》《无良小萌妃》",
+      "evidence": "4 个逐字样本；区间按实测校准（古言单章波动大，对话行 0.05–0.34）",
+      "calibratedBy": "样本 30–33：36.2/70/45.8/0.34/0.22；30.8/61/38.5/0.24/0.21；33.7/64/36.6/0.19/0.25；26.1/39/28.7/0.09/0.28",
+      "measureNote": "古言不是「写得慢」而是「对白少、叙述承担信息」：对话行可以低到 0.05，引号字仍有 0.2+。不要用 female-web 的对话区间判它。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          23.1,
+          50.6
+        ],
+        "p90SentenceLen": [
+          39.9,
+          101.2
+        ],
+        "avgParaChars": [
+          23,
+          53.7
+        ],
+        "shortRatio": [
+          0,
+          0.12
+        ]
+      },
+      "dialogueRanges": {},
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 4,
+          "dialogue": 0
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "cyberpunk",
+      "name": "赛博朋克",
+      "label": "义体/霓虹/大公司：术语即世界、冷硬短句、技术有代价",
+      "readerState": "跟着一个被系统碾过的人，看他还剩什么",
+      "genreIds": [
+        "saibo"
+      ],
+      "styleIds": [],
+      "ranges": {
+        "avgSentenceLen": [
+          13,
+          50
+        ],
+        "p90SentenceLen": [
+          24,
+          80
+        ],
+        "avgParaChars": [
+          14,
+          38
+        ],
+        "dialogueLineRatio": [
+          0.18,
+          0.36
+        ],
+        "dialogueCharRatio": [
+          0.1,
+          0.5
+        ],
+        "colloquialPer1k": [
+          0,
+          3
+        ],
+        "aiWordPer1k": [
+          0,
+          3.5
+        ],
+        "digitDensity": [
+          0,
+          12
+        ]
+      },
+      "techniques": [
+        "勘察式推进：手电、接口、备用电源、数据线——每个动作落在设备上，不写「他们很紧张」",
+        "术语不解释，靠动作：休眠舱、数据终端、主机端口，下一句动作替它解释",
+        "废墟质感：焦糊味、白灰、钢化玻璃咯吱、金属板卷边——环境靠感官残渣，不靠形容词",
+        "编号即冷感：第 0122 号、编号、型号——比「高科技」三个字有效",
+        "对白短而功能性（「别看了，走。」），情绪藏在删掉的话里",
+        "代价落在身体与设备上：接口烧掉、排异、欠费、被追踪"
+      ],
+      "avoid": [
+        "把赛博朋克写成普通都市+霓虹灯",
+        "术语堆砌到读者不知道人物在干什么",
+        "主角一拳打爆公司"
+      ],
+      "source": "17K 公开免费页实读（2026-11-08）：《黑盒：第0122号实验品》《极速：机械共鸣》《静默区》",
+      "evidence": "3 个逐字样本；区间按实测（数字密度 0–8.3‰ 是这批书的共同点）",
+      "calibratedBy": "样本 34–36：27.8/45/37/0.19/0.22；23.8/45/35.5/0.35/0.12；13.6/25/14.9/0.32/0.25 ｜ 2026-11-08：按同题材标签样本（data/sample-profiles.json）重标——avgSentenceLen [13,29] → [13,50]（n=7 实测 min15.4/p50 29.9/max 47.1，原上界 29 压在中位数上 → 命中 2/7） ｜ 2026-11-08：按同题材标签样本（data/sample-profiles.json）重标——p90SentenceLen [24,48] → [24,80]（n=7 实测 min29/p50 56/p75 69/max 105，原上界 48 低于中位数 → 命中 2/7） ｜ 2026-11-08：按同题材标签样本（data/sample-profiles.json）重标——dialogueCharRatio [0.12,0.26] → [0.1,0.5]（n=7 实测 min0.15/p50 0.30/max 0.44，原上界 0.26 低于中位数 → 命中 2/7）",
+      "measureNote": "这批 17K 赛博/近未来样本的「冷」在数据上是：句子不长（13–28）、对白不密（0.18–0.36）、数字/型号密度高（0–8.3‰）；不要用 fast-web 的对话区间套它。注意《黑盒》更像「科幻废土勘察」，不是霓虹街头赛博——样本只提供可复用的句法与设备细节。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          12.1,
+          31.7
+        ],
+        "p90SentenceLen": [
+          24.7,
+          51.7
+        ],
+        "avgParaChars": [
+          13.9,
+          58.5
+        ],
+        "shortRatio": [
+          0.03,
+          0.57
+        ]
+      },
+      "dialogueRanges": {
+        "avgSentenceLen": [
+          7.4,
+          11.2
+        ],
+        "p90SentenceLen": [
+          16,
+          24
+        ],
+        "avgLineChars": [
+          9.2,
+          13.8
+        ],
+        "charRatio": [
+          0.13,
+          0.38
+        ]
+      },
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 3,
+          "dialogue": 1
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "cthulhu",
+      "name": "克苏鲁/怪谈",
+      "label": "规则清单、不可名状、理智崩坏：档案体叙述、对白极少",
+      "readerState": "在规则里找活路，同时怀疑记录者已经不正常",
+      "genreIds": [
+        "kesulu",
+        "guize",
+        "shenhua"
+      ],
+      "styleIds": [],
+      "ranges": {
+        "avgSentenceLen": [
+          6,
+          28
+        ],
+        "p90SentenceLen": [
+          10,
+          46
+        ],
+        "avgParaChars": [
+          20,
+          26
+        ],
+        "dialogueLineRatio": [
+          0.05,
+          0.5
+        ],
+        "dialogueCharRatio": [
+          0.03,
+          0.45
+        ],
+        "colloquialPer1k": [
+          0,
+          2
+        ],
+        "aiWordPer1k": [
+          0,
+          3.5
+        ],
+        "digitDensity": [
+          0,
+          8
+        ]
+      },
+      "techniques": [
+        "规则当正文：明规则与「隐藏规则」并列摆出，让矛盾自己说话",
+        "短句独立成段：「矛盾。」——断行就是节拍器",
+        "不可名状：不写它长什么样，写「我无法描述」「记录到此中断」「笔迹变了」",
+        "理智崩坏写成推理：主角用「绝缘层」「唯一真实」说服自己，读者看出他在自欺",
+        "恐怖来自「读懂了也躲不掉」：规则越清楚，越显得人无力",
+        "档案/清单体：编号、加粗条、值班表、录音转写，让读者自己拼"
+      ],
+      "avoid": [
+        "把克苏鲁写成打怪升级",
+        "直接描写怪物全貌（一写具体就不恐怖了）",
+        "所有角色都能冷静分析"
+      ],
+      "source": "17K 公开免费页实读（2026-11-08）：《规则审记员》《诡规：我看见了代价》《规则怪谈：抄错一个字就死》",
+      "evidence": "3 个逐字样本；短句（6–27）+ 低对白（0.05–0.49）+ 段落短（20–26 字）是共同点",
+      "calibratedBy": "样本 37–39：26.7/44/24.2/0.07/0.19；7.5/12/21.4/0.10/0.05；18/35/23.1/0.49/0.43",
+      "measureNote": "怪谈的「恐怖」不靠长句：句子可以极短（7.5），段也短（20–26 字）；引号字可以低到 0.05（几乎没对白）——这正是它区别于 female-web/slow-web 的地方。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          6.4,
+          32.7
+        ],
+        "p90SentenceLen": [
+          10.2,
+          50.6
+        ],
+        "avgParaChars": [
+          18.9,
+          29.6
+        ],
+        "shortRatio": [
+          0.05,
+          0.99
+        ]
+      },
+      "dialogueRanges": {
+        "avgSentenceLen": [
+          11.4,
+          17
+        ],
+        "p90SentenceLen": [
+          23.2,
+          34.8
+        ],
+        "avgLineChars": [
+          16.3,
+          24.5
+        ],
+        "charRatio": [
+          0.22,
+          0.65
+        ]
+      },
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 3,
+          "dialogue": 1
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "cthulhu-classic",
+      "name": "克苏鲁原著腔",
+      "label": "洛夫克拉夫特式译著：长句长段、几乎无对白、第一人称证词",
+      "readerState": "跟着一个记录者，看他的理性一寸寸失效",
+      "genreIds": [],
+      "styleIds": [],
+      "ranges": {
+        "avgSentenceLen": [
+          32,
+          50
+        ],
+        "p90SentenceLen": [
+          48,
+          82
+        ],
+        "avgParaChars": [
+          130,
+          175
+        ],
+        "dialogueLineRatio": [
+          0,
+          0.05
+        ],
+        "dialogueCharRatio": [
+          0,
+          0.03
+        ],
+        "colloquialPer1k": [
+          0,
+          1
+        ],
+        "aiWordPer1k": [
+          0,
+          5.5
+        ],
+        "digitDensity": [
+          0,
+          12
+        ]
+      },
+      "techniques": [
+        "第一人称证词：叙述者是在「整理材料」——日记、剪报、手稿、他人转述，读者跟他一起拼",
+        "长句套从句：一个句子里同时放观察+推断+迟疑（「我起初以为……但后来……」），句子本身就是犹豫",
+        "几乎无对白：引号字趋近 0，人物的话靠转述（「他说，那东西……」）",
+        "长段落堆叠：一段 130–170 字，靠逗号与分号推进，不靠断行制造节奏",
+        "恐怖靠比例与无法计算：年代跨度、尺寸对比、数量级（「比鲸鱼更大」「一亿年」），不写怪物长相",
+        "理性解释失败：先给一个科学解释，再让它崩掉；结尾是「我不能再写下去」而不是决战"
+      ],
+      "avoid": [
+        "用中文网文的短句断行节奏写原著腔",
+        "给怪物一个清晰全貌",
+        "让主角打赢或逃掉就结束"
+      ],
+      "source": "创世中文网公开页实读（2026-11-08）：《克苏鲁神话Ⅰ：克苏鲁的呼唤》译者竹子，第2章《克苏鲁的呼唤》、第3章《大衮》、第4章《神殿》",
+      "evidence": "3 个逐字样本；译著的句均 38–47、段均 155–160、对话行 0–0.01 —— 与中文网文怪谈（`cthulhu` 档）是两种东西",
+      "calibratedBy": "样本 40–42：45.1/75/159.2/0/0；32.1/49/147.1/0/0（AI 词 4.8‰，译著常用「似乎/仿佛」，是档内特征不是缺陷）；38.3/61/159.8/0/0.01",
+      "measureNote": "这一档测的是「译著腔」：长句长段、对白趋零。它跟 `cthulhu`（规则怪谈/网文怪谈，句均 7–27、对话行 0.05–0.49）不是同一档，不要互相套区间。选档时：写中文网文怪谈用 cthulhu，写洛夫克拉夫特式证词用 cthulhu-classic。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          27.3,
+          51.7
+        ],
+        "p90SentenceLen": [
+          40.8,
+          86.3
+        ],
+        "avgParaChars": [
+          125,
+          183.8
+        ],
+        "shortRatio": [
+          0,
+          0.05
+        ]
+      },
+      "dialogueRanges": {},
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 3,
+          "dialogue": 0
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "male-web",
+      "name": "男频网文",
+      "label": "男频网文：爽点推进、对话占比高；也有「短句厚段」的日常流",
+      "readerState": "跟着他一路升级打脸，爽点要密",
+      "genreIds": [
+        "tiyu",
+        "shangzhan",
+        "junshi"
+      ],
+      "styleIds": [],
+      "ranges": {
+        "avgSentenceLen": [
+          8,
+          34
+        ],
+        "p90SentenceLen": [
+          12,
+          64
+        ],
+        "avgParaChars": [
+          13,
+          80
+        ],
+        "dialogueLineRatio": [
+          0,
+          0.46
+        ],
+        "dialogueCharRatio": [
+          0.1,
+          0.45
+        ],
+        "colloquialPer1k": [
+          0,
+          6
+        ],
+        "aiWordPer1k": [
+          0,
+          1.5
+        ],
+        "digitDensity": [
+          0,
+          2
+        ]
+      },
+      "techniques": [
+        "金手指明码标价：系统给的数值/次数/冷却写清楚，读者要能算",
+        "对话推进任务：一段对白里同时给目标、代价、倒计时",
+        "打脸要有回执：先给对手的轻视，再给结果，再给旁观者的一句反应",
+        "爽点密度：每 300–500 字一个「兑现」（升级/打脸/奖励），不憋大高潮",
+        "心理活动短而功能化：一句半的自我吐槽，不展开抒情",
+        "章节收在「下一个坑」上：新任务/新敌人/新限制，不总结",
+        "短句厚段变体：一段 70–80 字全是短句，对白内嵌在叙述里，靠句号切节拍（校园日常/生活流常见）"
+      ],
+      "avoid": [
+        "金手指没有代价也没有上限",
+        "打脸靠旁白说「众人震惊」",
+        "主角没有具体目标，只会「变强」"
+      ],
+      "source": "17K 公开免费页实读（2026-11-08）：《刚被校花拒绝，中年系统提前觉醒》《爆笑修仙：反派师兄不好当》《反派：把高冷嫂子养成女主》",
+      "evidence": "3 个逐字样本：系统流/穿书（句均 17–33、段均 13–33、对话行 0.33–0.41）与校园日常流（句均 8.4、段均 76.6、对白内嵌）",
+      "calibratedBy": "样本 43–45：31.3/60/28.4/0.41/0.43（系统校园）；32.7/62/32.5/0.38/0.24（搞笑修仙）；8.4/13/76.6/0.35/0.12（校园日常，短句厚段）",
+      "measureNote": "男频有两种排版：①对话推进（段均 13–33、对话行 0.32–0.45）；②短句厚段（段均 70–80、句均 8–23、对话内嵌）。区间放宽到 8–34 / 13–80 是为了让两种都能用；如果要更细，按 `measureNote` 里的两组数手调，不要新增档。",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          7.4,
+          49.4
+        ],
+        "p90SentenceLen": [
+          11.9,
+          82.8
+        ],
+        "avgParaChars": [
+          12.1,
+          109.8
+        ],
+        "shortRatio": [
+          0,
+          0.87
+        ]
+      },
+      "dialogueRanges": {
+        "avgSentenceLen": [
+          5.5,
+          20.4
+        ],
+        "p90SentenceLen": [
+          8.8,
+          46.8
+        ],
+        "avgLineChars": [
+          9.3,
+          50.4
+        ],
+        "charRatio": [
+          0.1,
+          0.42
+        ]
+      },
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 3,
+          "dialogue": 3
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "reverse-cyberpunk",
+      "name": "逆赛博朋克",
+      "label": "善意系统 / 无反派 / 意义真空：一句一段、不解释、用制度与器物说话、情绪不外放",
+      "readerState": "跟着一个被妥善安置的人，看他的位置怎么一点点消失，而城市照旧",
+      "genreIds": [
+        "saibo"
+      ],
+      "styleIds": [
+        "kehuan",
+        "anhei",
+        "fengci",
+        "beizhuang"
+      ],
+      "ranges": {
+        "avgSentenceLen": [
+          12,
+          17
+        ],
+        "p90SentenceLen": [
+          23,
+          29
+        ],
+        "avgParaChars": [
+          13,
+          28
+        ],
+        "dialogueLineRatio": [
+          0.2,
+          0.5
+        ],
+        "dialogueCharRatio": [
+          0.1,
+          0.35
+        ],
+        "colloquialPer1k": [
+          0,
+          1.1
+        ],
+        "aiWordPer1k": [
+          0,
+          0.55
+        ],
+        "digitDensity": [
+          0,
+          0.5
+        ]
+      },
+      "techniques": [
+        "制度代替情绪：额度、配给周期、签字流程、评估次数——压抑由流程承载，不写「他很难受」",
+        "一句一段的呼吸：段均 13–28 字，长段只在「记录体/通告/名册」出现，正文明细永远碎",
+        "不解释术语：位置档、耐受、编目、试读比例，全当读者已懂，下一句动作替它解释",
+        "物件承担心理：木胎盏、木牌、工牌、秒表、窗口的雾——心理描写一律折算成物的状态",
+        "反派缺位：没有一个加害者，只有「照流程办事的人」，最刺的话由旁观者无恶意地说出",
+        "处置去人格化：先拘束、后评估、最后手段、四道签字，写流程不写暴力",
+        "收场不升华：结局必须「没造成一点影响」，城市修复、通告撤下、没人抬头",
+        "情绪只走身体：手心汗、指节、呼吸、视线落点；不写「他明白了」「他终于」"
+      ],
+      "avoid": [
+        "义体/霓虹/大公司/黑客英雄的赛博朋克标记（本类恰好反着来）",
+        "解释型内省句：不是 X，而是 Y；后来他才想明白；以前他从来不这样",
+        "呼号式控诉与反派台词：一旦有坏人，世界观就塌了",
+        "章末问句、金句、钩子：本书 24 章章末全部落在物或动作上",
+        "均匀节拍：连续同一种章拍（日常→刺痛→内省）超过 2 章就算失手"
+      ],
+      "source": "实测量：《无名者之日》24 章 / 46764 字（2026-11-16），用 lib/style-corpus.mjs 的 analyzeTextFeatures 逐章测算后取 p10–p90；世界观底稿见 <工作区>/题材设定库/逆赛博朋克世界观设定库.docx（29 章 / 33362 字）",
+      "evidence": "book:无名者之日（24 章）",
+      "calibratedBy": "model",
+      "measureNote": "区间来自同一本书的 24 章实测（p10–p90 向外取整），不是人工归纳；与 cyberpunk 的区别在内容规则而非句法——两者句法区间大面积重合",
+      "narrationRanges": {
+        "avgSentenceLen": [
+          12.6,
+          17
+        ],
+        "p90SentenceLen": [
+          21.3,
+          28.7
+        ],
+        "avgParaChars": [
+          17.2,
+          23.2
+        ],
+        "shortRatio": [
+          0.12,
+          0.35
+        ]
+      },
+      "dialogueRanges": {
+        "avgSentenceLen": [
+          7.3,
+          10.9
+        ],
+        "p90SentenceLen": [
+          12.8,
+          19.2
+        ],
+        "avgLineChars": [
+          9.4,
+          14
+        ],
+        "charRatio": [
+          0.08,
+          0.24
+        ]
+      },
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 1,
+          "dialogue": 1
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      }
+    },
+    {
+      "id": "campus-short",
+      "name": "校园·短段",
+      "label": "一句一段、短句、叙述者贴着主角走，情绪压在动作里",
+      "readerState": "被拉回某个具体的下午 / 认出一个自己也有过的瞬间",
+      "genreIds": [
+        "校园",
+        "青春",
+        "恋爱"
+      ],
+      "styleIds": [
+        "cnweb",
+        "colloquial",
+        "diyirencheng"
+      ],
+      "ranges": {
+        "avgSentenceLen": [
+          14,
+          24
+        ],
+        "p90SentenceLen": [
+          34,
+          52
+        ],
+        "avgParaChars": [
+          12,
+          28
+        ],
+        "dialogueLineRatio": [
+          0.15,
+          0.32
+        ],
+        "dialogueCharRatio": [
+          0.08,
+          0.2
+        ],
+        "colloquialPer1k": [
+          0,
+          4
+        ],
+        "aiWordPer1k": [
+          0,
+          2
+        ],
+        "digitDensity": [
+          0,
+          6
+        ]
+      },
+      "techniques": [
+        "一句一段：凡\"看得见的东西\"都单独成段，一段只推一个动作或一个画面（实测段均 19.5 字）",
+        "章首用时间词承接，不复述上一章：「十一月上旬的某一天」「十二月上旬的某个周三」——一句话把读者送回轨道",
+        "章末断在动作或一句短话上，不给总结、不给心理活动（如「空空荡荡。」「他先向前走去。」）",
+        "小物件反复回照：一个带牙印的笔，第 1 章出现，第 3、14、15、61、63、64、74 章各回照一次——回照时不解释，只让它在场",
+        "情绪写身体和动作，不写形容词：不写「他很紧张」，写「他把手从灯绳上放下来」",
+        "对话只写必要信息，平均一句十来字；谁在说话靠上下文，不靠「某某说道」",
+        "把\"大事\"降级成日常：中考、分流、离别都先落在一张成绩单、一条围巾、一碗面上",
+        "同一场戏里只跟一个人的眼睛，不切到旁观者心里",
+        "章与章之间允许留白（42.5% 是冷开场）：换场就换场，别为了\"接住\"硬补一句回顾",
+        "不要用「不是A，而是B」的翻案句做强调（他们的正文里这类 33 次，是我们判据里的 B 级项）"
+      ],
+      "doNotCopy": [
+        "翻译腔（「一个……的人」「对于……来说」「当……的时候」）——他们正文里 37 处，是这篇最大的文面毛病",
+        "把章纲标题当章标题：他们第 3 章章纲写《落地就化的雪》、成稿标题是「罚站」，标题与内容漂移",
+        "长句里用逗号连缀七八个动作（p90 达 42 字，中文阅读在这种句子上会掉速）"
+      ],
+      "source": "MZX 交付《雪落下的速度》74 章实测 + 精读（2026-11-19）；蒸馏过程见 docs/MZX写法蒸馏-20261119.md，条目见 skills/ksr-prompt/references/campus-short-voice.md"
+    },
+    {
+      "id": "realism-cn-1990s",
+      "name": "现实向·年代长篇",
+      "label": "年代现实（1990s—2020s 中国）",
+      "readerState": "读者要认出「这就是我那几年」：钱要对得上、物件有年头、决定都能算账；不要抒情总结，不要替读者下判断。",
+      "genreIds": [
+        "xianshi",
+        "era",
+        "shidai",
+        "slice"
+      ],
+      "styleIds": [
+        "xianshi",
+        "literary"
+      ],
+      "narrationRanges": {
+        "avgSentenceLen": [
+          16.7,
+          22.5
+        ],
+        "p90SentenceLen": [
+          27.2,
+          36.8
+        ],
+        "avgParaChars": [
+          31.8,
+          43
+        ],
+        "shortRatio": [
+          0.06,
+          0.18
+        ]
+      },
+      "dialogueRanges": {
+        "avgSentenceLen": [
+          5.9,
+          8.9
+        ],
+        "p90SentenceLen": [
+          11.2,
+          16.8
+        ],
+        "avgLineChars": [
+          6.3,
+          9.5
+        ],
+        "charRatio": [
+          0.08,
+          0.24
+        ]
+      },
+      "ranges": {
+        "avgSentenceLen": [
+          14.5,
+          19.7
+        ],
+        "p90SentenceLen": [
+          26.4,
+          35.7
+        ],
+        "avgParaChars": [
+          20.1,
+          27.3
+        ],
+        "dialogueLineRatio": [
+          0.24,
+          0.71
+        ],
+        "dialogueCharRatio": [
+          0.09,
+          0.26
+        ],
+        "digitDensity": [
+          0.7,
+          2
+        ],
+        "colloquialPer1k": [
+          0,
+          8
+        ],
+        "aiWordPer1k": [
+          0,
+          3
+        ]
+      },
+      "layeredRangesMeta": {
+        "derivedFrom": "samples@v2",
+        "samples": {
+          "narration": 1,
+          "dialogue": 1
+        },
+        "minSentences": 20,
+        "method": "min×0.85 ~ max×1.15（ratio 类 ×0.6~×1.4）；由样本反推的报警区间，不是判决线",
+        "reviewRequired": true
+      },
+      "techniques": [
+        "账目与数字自己说话：首付/月供/工资/房租逐项列出，结论让读者自己得出",
+        "社会变化靠具体物落地：BBS 关闭、按键机换成智能机、家属院拆迁通知",
+        "限制视角只写主角看得见的：别人心里不写，只写停了多久、手放哪、灯亮着没",
+        "两代人对同一件事的账本对照（父亲有名单/名额，儿子没有）",
+        "章末落在不可逆的那一刻：第一声、第一次、最后一个"
+      ],
+      "avoid": [
+        "不写「他很苦/他心里明白/他终于懂了」这类判断句",
+        "不写「一代人有一代人的阵痛」这种主题句，让结构自己说",
+        "对话不写成审讯记录（一问一答、句句等长）",
+        "不用文艺的名字与意象给主角加寓意"
+      ],
+      "source": "由作者认可的章（年代阵痛第 1 章）实测归纳；n=1，reviewRequired",
+      "tiers": {
+        "defaultTier": "platform",
+        "toleranceRule": "max(1, bound*0.05)",
+        "reviewRequired": false,
+        "derivedFrom": "webnovel-n20 + pure-lit-n4 + manual-floor",
+        "samples": {
+          "platform": 20,
+          "literary": 4
+        },
+        "platform": {
+          "source": "webnovel-n20",
+          "note": "20 本文风库网文样本在 v2 分层口径下的后 25%（线性插值 h=(n-1)p；唯一实现见 lib/style-quantiles.mjs。2026-11-20 前此处记的是 v[n*0.25-1] 约定，p25 会算成 17.60，已统一为 18.43；阈值未动）",
+          "narration": {
+            "avgSentenceLen": [
+              17,
+              26
+            ],
+            "p90SentenceLen": [
+              29,
+              43
+            ],
+            "avgParaChars": [
+              21,
+              72
+            ],
+            "shortRatio": [
+              0.03,
+              0.19
+            ]
+          },
+          "dialogue": {
+            "avgSentenceLen": [
+              5,
+              14
+            ],
+            "charRatio": [
+              0.12,
+              0.4
+            ]
+          }
+        },
+        "literary": {
+          "source": "pure-lit-n4",
+          "note": "四本纯文学外部节选（中国作家网公开授权页）的参考档；只在改投刊物/出版时启用",
+          "narration": {
+            "avgSentenceLen": [
+              20,
+              28
+            ],
+            "p90SentenceLen": [
+              36,
+              46
+            ],
+            "avgParaChars": [
+              40,
+              80
+            ],
+            "shortRatio": [
+              0.05,
+              0.2
+            ]
+          },
+          "dialogue": {
+            "avgSentenceLen": [
+              5,
+              14
+            ],
+            "charRatio": [
+              0.1,
+              0.3
+            ]
+          }
+        },
+        "floor": {
+          "source": "manual-floor",
+          "note": "作者声明的安全线，不是风格主张；破线即阻断交付（unverified 档案也照样能红）",
+          "narration": {
+            "avgSentenceLen": [
+              15,
+              99
+            ],
+            "p90SentenceLen": [
+              26,
+              999
+            ],
+            "avgParaChars": [
+              18,
+              9999
+            ],
+            "shortRatio": [
+              0,
+              0.3
+            ]
+          },
+          "dialogue": {
+            "avgSentenceLen": [
+              3,
+              16
+            ],
+            "charRatio": [
+              0.08,
+              0.45
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "rangesV2": {
+    "metricVersion": 2,
+    "generatedFrom": "lib/style-corpus.json",
+    "generatedAt": "2026-11-20T03:00:19.825Z",
+    "note": "narrationRanges / dialogueRanges 由样本实测反推；旧 ranges 保留给老调用，判定优先用分层区间。"
+  }
+}

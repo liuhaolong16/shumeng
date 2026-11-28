@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "书梦 · 创作设定（form.json）",
+  "type": "object",
+  "required": [
+    "typeId"
+  ],
+  "properties": {
+    "typeId": {
+      "type": "string"
+    },
+    "chars": {
+      "type": "string"
+    },
+    "styleIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "platform": {
+      "type": "string",
+      "description": "番茄 fanqie / 起点 qidian / 七猫 qimao / 晋江 jinjiang 等；空=未定"
+    },
+    "audience": {
+      "type": "string",
+      "enum": [
+        "m",
+        "f",
+        "any",
+        ""
+      ]
+    },
+    "names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 3
+    },
+    "idea": {
+      "type": "string"
+    },
+    "chapterChars": {
+      "type": "integer"
+    },
+    "savedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

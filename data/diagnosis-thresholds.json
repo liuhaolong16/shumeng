@@ -1,0 +1,54 @@
+{
+  "asOf": "2026-11-27",
+  "reviewAfter": "2027-05-27",
+  "source": "novel-engine/vendor/novel-engine/references/32-data-diagnosis.md（11 项指标、阶段判定、根因树、修复七步）；tomato-viral-novel/references/data-diagnosis-rescue.md（6 项诊断、救盘三级）",
+  "note": "两包把「书架比」写成比值（6:1）与百分比（≥35%）两种口径，**数学上不等价**。本表两个字段并列，不互相换算；同时给出时若矛盾只 warn。阈值来自包内自述，未独立核验，故诊断只出建议、不判红。",
+  "metrics": [
+    { "id": "clickRate", "name": "点击率", "unit": "%", "lowerIsBetter": false, "note": "曝光→点击；门面问题先看它" },
+    { "id": "read10", "name": "前 10 章完读率", "unit": "%", "lowerIsBetter": false, "note": "开篇问题先看它" },
+    { "id": "read100k", "name": "10 万字完读率", "unit": "%", "lowerIsBetter": false, "note": "长线结构问题看它" },
+    { "id": "shelfRatio", "name": "书架比（阅读:加架）", "unit": ":1", "lowerIsBetter": true, "note": "与 shelfConvert 是不同指标，不换算" },
+    { "id": "shelfConvert", "name": "书架转化率", "unit": "%", "lowerIsBetter": false },
+    { "id": "chaseRatio", "name": "追更比（阅读:追更）", "unit": ":1", "lowerIsBetter": true },
+    { "id": "chaseConvert", "name": "追更转化率", "unit": "%", "lowerIsBetter": false },
+    { "id": "days7Chase", "name": "7 日追更率", "unit": "%", "lowerIsBetter": false },
+    { "id": "dailyUpdate", "name": "日更字数", "unit": "字", "lowerIsBetter": false },
+    { "id": "score", "name": "读者评分", "unit": "分", "lowerIsBetter": false },
+    { "id": "gapDays", "name": "断更天数", "unit": "天", "lowerIsBetter": true }
+  ],
+  "stages": [
+    { "id": "L1", "name": "冷启", "maxWords": 80000 },
+    { "id": "L2", "name": "验证期", "maxWords": 100000 },
+    { "id": "L3", "name": "成长期", "maxWords": 500000 },
+    { "id": "L4", "name": "稳定期", "maxWords": 800000 },
+    { "id": "L5", "name": "头部", "maxWords": 1000000 },
+    { "id": "L6", "name": "长销", "maxWords": null }
+  ],
+  "thresholds": {
+    "shelfRatio": { "good": 6, "ok": 10, "watch": 18, "unit": ":1" },
+    "chaseRatio": { "good": 20, "ok": 50, "watch": 100, "unit": ":1" },
+    "read10": { "good": 25, "ok": 15, "watch": 8, "unit": "%" },
+    "read100k": { "good": 15, "ok": 8, "watch": 5, "unit": "%" },
+    "days7Chase": { "good": 12, "ok": 8, "watch": 5, "unit": "%" }
+  },
+  "rootCause": [
+    { "symptom": "clickRate", "cause": "门面：书名/简介/封面不吸", "fix": "换书名与简介，做 A/B（同时只测一项）" },
+    { "symptom": "read10", "cause": "前 300 字没出事 / 开篇是设定倾倒", "fix": "手术四刀：前置冲突 → 前移爽点 → 加密钩子 → 最后去味" },
+    { "symptom": "shelfRatio", "cause": "主线不清 / 没有可记忆的点", "fix": "一句话说清「他想要什么、谁挡着」；主线写进简介前三行" },
+    { "symptom": "chaseRatio", "cause": "章末平收 / 爽点间隔太大", "fix": "章末按钩型轮换；爽点与微钩子密度按 data 表补" },
+    { "symptom": "read100k", "cause": "长线结构：打转 / 阶梯断 / 重复套路", "fix": "查势能三跃升与原地打转三反模式，换矛盾不换地图" }
+  ],
+  "fixOrder": ["止血（断更/大改已发章节）", "门面（书名/简介/封面）", "前 300 字", "第一章", "前三章", "10 万字完读", "长线结构"],
+  "killBook": [
+    "三次书测全败 + 两次书测无效",
+    "20 万字后仍在及格线以下且改稿两轮无回升",
+    "设定写死（后续无法展开）",
+    "赛道整体衰退",
+    "无法维持更新"
+  ],
+  "zeroDataAdvice": [
+    "把前 300 字重写一遍：第一句必须有异常/损失/具体处境",
+    "章末按钩型轮换，连续两章不同型",
+    "每章补一处「器物/动作/感官」细节，删一段纯说明"
+  ]
+}

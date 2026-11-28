@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-11-27",
+  "reviewAfter": "2027-05-27",
+  "source": "tomato-viral-novel/references/genre-atlas-2026.md（男频 14 / 女频 9 赛道卡、热度三态、新人适配、蓝色红利）",
+  "note": "热度是快照数据，不是常量：过期（reviewAfter）后渲染会打「未核验」，且不参与判红。state 三态：hot=过热（新人慎入）/ balanced=均衡 / blue=蓝海（红利但小）。",
+  "cards": [
+    { "id": "m-urban-high-martial", "channel": "m", "name": "都市高武", "state": "hot", "sell": "低起点逆袭 + 力量体系可量化", "newbie": 2, "avoid": "同质化严重，开篇必须有反常设定", "formula": ["处境极低", "金手指可升阶", "势力层层压上"] },
+    { "id": "m-xuanhuan-classic", "channel": "m", "name": "传统玄幻", "state": "hot", "sell": "打怪升级 + 宗门体系", "newbie": 1, "avoid": "开篇五分钟看不出爽点就流失", "formula": ["废材", "奇遇", "打脸"] },
+    { "id": "m-urban-daily", "channel": "m", "name": "都市日常", "state": "balanced", "sell": "生活质感 + 轻冲突", "newbie": 4, "avoid": "没有主线会写成流水账", "formula": ["小人物", "一件麻烦事", "体面解决"] },
+    { "id": "m-xuanhuan-brainhole", "channel": "m", "name": "玄幻脑洞", "state": "balanced", "sell": "设定反差 + 规则自洽", "newbie": 4, "avoid": "设定太复杂读者看不懂", "formula": ["一个反常识规则", "主角钻规则空子", "规则升级"] },
+    { "id": "m-xianxia-east", "channel": "m", "name": "东方仙侠", "state": "balanced", "sell": "道法体系 + 长线格局", "newbie": 3, "avoid": "开篇堆设定必死", "formula": ["凡人", "入道", "争道"] },
+    { "id": "m-suspense-supernatural", "channel": "m", "name": "悬疑灵异", "state": "balanced", "sell": "信息差 + 未知恐惧", "newbie": 4, "avoid": "解谜不能靠作者临时加规则", "formula": ["一件怪事", "一条线索", "一个更大的怪事"] },
+    { "id": "m-history-ancient", "channel": "m", "name": "历史古代", "state": "balanced", "sell": "权谋 + 时代质感", "newbie": 2, "avoid": "史实硬伤会被读者抓", "formula": ["低位身份", "一次站队", "权力上移"] },
+    { "id": "m-scifi-apocalypse", "channel": "m", "name": "科幻末世", "state": "balanced", "sell": "生存压力 + 资源交易", "newbie": 4, "avoid": "设定先行、人物工具化", "formula": ["灾难", "稀缺资源", "规则重建"] },
+    { "id": "m-game-sports", "channel": "m", "name": "游戏体育", "state": "balanced", "sell": "竞技成长 + 团队", "newbie": 3, "avoid": "比赛过程写成流水账", "formula": ["被低估", "组队", "夺冠"] },
+    { "id": "m-urban-farming", "channel": "m", "name": "都市种田", "state": "balanced", "sell": "慢生活 + 小确幸", "newbie": 5, "avoid": "无冲突会掉追更", "formula": ["回乡", "一件手艺", "日子变好"] },
+    { "id": "m-western-fantasy", "channel": "m", "name": "西方奇幻", "state": "balanced", "sell": "异世界体系 + 冒险", "newbie": 3, "avoid": "译名过多读者记不住", "formula": ["穿越", "职业", "冒险团"] },
+    { "id": "m-urban-power", "channel": "m", "name": "都市异能", "state": "balanced", "sell": "隐藏世界 + 双重身份", "newbie": 3, "avoid": "异能没有代价就没有紧张感", "formula": ["普通人", "觉醒", "隐藏身份"] },
+    { "id": "m-son-in-law", "channel": "m", "name": "赘婿逆袭", "state": "balanced", "sell": "身份反转 + 当场打脸", "newbie": 3, "avoid": "打脸节奏拖三章就废", "formula": ["被看不起", "亮身份", "全场塌台"] },
+    { "id": "m-infinite-flow", "channel": "m", "name": "无限流", "state": "balanced", "sell": "副本规则 + 生存博弈", "newbie": 3, "avoid": "规则不自洽会被逐条挑错", "formula": ["进副本", "找规则", "破规则"] },
+    { "id": "f-ceo-romance", "channel": "f", "name": "豪门总裁", "state": "balanced", "sell": "强情绪 + 极限推拉", "newbie": 3, "avoid": "男主只会说狠话会腻", "formula": ["误会", "拉扯", "偏爱"] },
+    { "id": "f-palace", "channel": "f", "name": "宫斗宅斗", "state": "balanced", "sell": "步步为营 + 反击", "newbie": 3, "avoid": "反派智商下线就没爽感", "formula": ["入局", "被算计", "反杀"] },
+    { "id": "f-sweet-youth", "channel": "f", "name": "青春甜宠", "state": "balanced", "sell": "心动细节 + 轻误会", "newbie": 4, "avoid": "只甜不虐会平", "formula": ["相遇", "靠近", "心动确认"] },
+    { "id": "f-modern-brainhole", "channel": "f", "name": "现言脑洞", "state": "blue", "sell": "兽世/奇幻设定 + 情感", "newbie": 5, "avoid": "设定太飘、情感不落地", "formula": ["异世界", "绑定关系", "共同生存"] },
+    { "id": "f-xuanhuan-romance", "channel": "f", "name": "玄幻言情", "state": "balanced", "sell": "修仙 + 双强", "newbie": 3, "avoid": "女主只会被救", "formula": ["双强相遇", "并肩", "共渡大劫"] },
+    { "id": "f-starlight", "channel": "f", "name": "星光璀璨", "state": "balanced", "sell": "娱乐圈 + 成长", "newbie": 3, "avoid": "行业细节假会被挑", "formula": ["小透明", "一次机会", "翻红"] },
+    { "id": "f-era", "channel": "f", "name": "年代文", "state": "balanced", "sell": "时代质感 + 家庭", "newbie": 4, "avoid": "只写苦不写甜", "formula": ["穷家", "一件手艺", "日子翻身"] },
+    { "id": "f-workplace", "channel": "f", "name": "职场婚恋", "state": "balanced", "sell": "现实压力 + 情感选择", "newbie": 3, "avoid": "职场线写成背景板", "formula": ["困境", "选择", "代价"] },
+    { "id": "f-ancient-romance", "channel": "f", "name": "古风世情", "state": "balanced", "sell": "古典氛围 + 家族纠葛", "newbie": 3, "avoid": "辞藻堆砌、情节不动", "formula": ["闺阁", "婚约", "破局"] }
+  ]
+}

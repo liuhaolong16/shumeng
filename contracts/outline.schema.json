@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "书梦 · 大纲（outline.json）",
+  "type": "object",
+  "required": [
+    "chapters"
+  ],
+  "properties": {
+    "mainline": {
+      "type": "string"
+    },
+    "acts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "from": {
+            "type": "integer"
+          },
+          "to": {
+            "type": "integer"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "climax": {
+            "type": "string"
+          },
+          "hook": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "no",
+          "title",
+          "summary"
+        ],
+        "properties": {
+          "goal": {
+            "type": "string",
+            "description": "这一章主角要办成什么（一个具体结果）"
+          },
+          "conflict": {
+            "type": "string",
+            "description": "谁挡着他、挡的方式"
+          },
+          "turn": {
+            "type": "string",
+            "description": "在哪里翻了一次"
+          },
+          "hook": {
+            "type": "string",
+            "description": "章末把什么留到下一章"
+          },
+          "thread": {
+            "type": "string",
+            "description": "这一章推进哪条线"
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "本章场景名（数组/顿号分隔），供场景一致性门用"
+          },
+          "actId": {
+            "type": "string",
+            "description": "所属卷 id"
+          },
+          "hookId": {
+            "type": "string",
+            "description": "钩子链 id（hook-chain 维护）"
+          },
+          "hookKind": {
+            "type": "string",
+            "description": "章末钩子类型（suspense/twist/emotion/interactive/teaser；中文亦可）"
+          },
+          "hookPays": {
+            "type": "string",
+            "description": "本章接住前面哪一章的钩子"
+          },
+          "hookSetsUp": {
+            "type": "string",
+            "description": "本章埋给后面哪一章"
+          },
+          "beats": {
+            "type": "string",
+            "description": "场景节拍（动作链）"
+          },
+          "hookAuto": {
+            "type": "boolean",
+            "description": "钩子是从 summary 末句猜的（猜的不拿来判自己）"
+          },
+          "hookFrom": {
+            "type": "string",
+            "description": "钩子取自哪里"
+          },
+          "spaceTime": {
+            "type": "string",
+            "description": "时间，天气，地点；第二场景 —— 如「十月第二个周五，阴天，教室后墙光荣栏；傍晚走廊窗角」"
+          },
+          "intensity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "爽感/张力打分 1–10（数字，可做分布统计）"
+          },
+          "words": {
+            "type": "integer",
+            "minimum": 800,
+            "maximum": 8000,
+            "description": "本章目标字数（变长章节奏用；不填则用全书的 wordsPerChapter）"
+          },
+          "tension": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "三条对峙线，每条写「谁要什么 / 谁挡 / 代价」"
+          },
+          "emotionArc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "情绪三段箭头，如「屈辱麻木→剧痛清醒→狂傲冷厉」"
+          },
+          "boundary": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "本章**不写什么**（负面清单，防跑题）"
+          },
+          "pacing": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              }
+            },
+            "description": "本章定位 {kind: 升级|喘息|递进|回落|收束, next: 下一章应做什么}"
+          },
+          "readerPayoff": {
+            "type": "string",
+            "description": "读者视角的收获 + 未答问题（含问句，供钩子核对）"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

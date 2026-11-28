@@ -1,0 +1,123 @@
+{
+  "asOf": "2026-11-27",
+  "reviewAfter": "2027-05-27",
+  "source": "core/platforms.mjs（NOVEL_PLATFORMS）+ core/stages.mjs（CHAPTER_LEN_PRESETS）；packClaim 来自 novel-engine references/01、36 与 tomato SKILL §五",
+  "note": "creation 层是本仓现行口径（唯一真源）；packClaim 是参考包自述，**不参与判红**。三套字数并存时以 chapterLenPresets 为准。",
+  "chapterLenPresets": [
+    {
+      "id": "tomato-long",
+      "label": "番茄长篇·短章",
+      "per": [
+        2500,
+        3600
+      ],
+      "fallback": 3000,
+      "platform": "fanqie"
+    },
+    {
+      "id": "general-long",
+      "label": "通用长篇",
+      "per": [
+        4000,
+        6000
+      ],
+      "fallback": 5000,
+      "platform": ""
+    },
+    {
+      "id": "short-story",
+      "label": "短故事",
+      "per": [
+        1200,
+        2000
+      ],
+      "fallback": 1500,
+      "platform": ""
+    }
+  ],
+  "platforms": {
+    "fanqie": {
+      "id": "fanqie",
+      "name": "番茄",
+      "pace": "极快",
+      "slowBurn": false,
+      "titleMax": 15,
+      "firstHookByChars": 1000,
+      "openingByAudience": {
+        "m": "conflict",
+        "f": "conflict",
+        "any": "conflict"
+      },
+      "note": "强情绪、噱头、爽感直给；**需要慢热铺垫的题材不适配**；第 1 章就立钩子",
+      "packClaim": {
+        "perChapter": [
+          2200,
+          2800
+        ],
+        "tomato": [
+          2000,
+          3000
+        ],
+        "firstChapter": [
+          1500,
+          2000
+        ]
+      }
+    },
+    "qimao": {
+      "id": "qimao",
+      "name": "七猫",
+      "pace": "快",
+      "slowBurn": false,
+      "titleMax": 15,
+      "firstHookByChars": 1000,
+      "openingByAudience": {
+        "m": "conflict",
+        "f": "conflict",
+        "any": "conflict"
+      },
+      "note": "免费阅读；男频先按番茄写法起步；女频甜虐交替、极限推拉，章末情绪钩子密",
+      "packClaim": {
+        "perChapter": [
+          2200,
+          2800
+        ]
+      }
+    },
+    "qidian": {
+      "id": "qidian",
+      "name": "起点",
+      "pace": "中",
+      "slowBurn": true,
+      "titleMax": 30,
+      "firstHookByChars": 3000,
+      "openingByAudience": {
+        "m": "scene",
+        "f": "character",
+        "any": "scene"
+      },
+      "note": "代入感优先于节奏：可以先铺人物、慢热，但不能散；读者更耐心",
+      "packClaim": {
+        "perChapter": [
+          3000,
+          4500
+        ]
+      }
+    },
+    "jj": {
+      "id": "jj",
+      "name": "晋江",
+      "pace": "中慢",
+      "slowBurn": true,
+      "titleMax": 40,
+      "firstHookByChars": 2500,
+      "openingByAudience": {
+        "m": "character",
+        "f": "character",
+        "any": "character"
+      },
+      "note": "人设优先于情节：角色魅力先立；节奏细但不能水；对女主主体性要求最高",
+      "packClaim": null
+    }
+  }
+}

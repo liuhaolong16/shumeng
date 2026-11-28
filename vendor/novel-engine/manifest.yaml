@@ -1,0 +1,50 @@
+name: novel-engine
+version: 3.0.4
+display_name: 小说创作引擎（全能力整合版）
+display_name_en: Novel Engine
+description: "中文网文与长篇小说全流程引擎。用于写小说/写网文/开新书/选题立项/爆款命中率评估；起书名/写简介/配标签/封面；大纲/分卷/细纲/章节spec/人物卡/世界观/伏笔台账；章节生成/续写/卡文/批量连写/扩写插章/重编号；改稿/润色/精修/审稿/去AI味/降AI率/过朱雀检测/过审合规；黄金三章/章末钩子/爽点密度/追读完读书架比诊断/书测/断流急救/切书；短剧漫剧改编评估；短篇/知乎盐选/单场景。覆盖番茄/起点/七猫/晋江/飞卢/纵横/豆瓣 8 平台字数与节奏。"
+description_zh: "小说创作引擎 v3.0.4 —— 把中文长篇网文从立项、连载到改编做成一条可复用流水线。【立项】15 维爆款命中率、六链基因、势能曲线、赛道与标签、书名简介封面。【创作】叙事结构、人物弧光与声线、场景节点、章节技法、对话、钩子与黄金三章、24 组提示词。【质控】10 步量化门禁、开篇 100 分卡、朱雀五维祛AI味、跨章配额、七遍改稿、16 维审核、合规红线。【长篇防吃书】六台账（人物/战力/伏笔/时间线/关系/情绪）与 20 条致命毒点。【运营】11 项数据诊断、断流急救 7 天、书测 A–E、切书决策、短剧改编 10 维。适用番茄、起点、七猫、晋江、飞卢、纵横、豆瓣、知乎盐选；长篇、短篇、单场景。不适用纯文案、广告、新闻稿、学术报告。"
+description_en: "Novel Engine v3.0.4 — end-to-end Chinese web-novel pipeline from project scoring to serialization to adaptation. Planning: 15-dimension hit-rate model, gene chains, momentum curve, track and tag selection, title/blurb/cover. Craft: narrative structures, character arc and voice, scene nodes, chapter craft, dialogue, hooks, golden first three chapters, 24-prompt library. QC: 10-step quantitative gates, 100-point opening scorecard, Zhuque de-AI scrubbing, seven-pass revision, 16-dimension review, compliance red lines. Continuity: six ledgers (characters, power tiers, foreshadowing, timeline, relationships, emotion) plus 20 fatal pitfalls. Operations: 11-metric data diagnosis, traffic-drop rescue, book tests, abandon decisions, short-drama scoring. Platforms: Tomato, Qidian, Qimao, Jinjiang, Feilu, Zongheng, Douban, Zhihu Yanxuan. Formats: long-form, short stories, single-scene. Not for: ad copy, marketing, news, academic writing."
+category: creative
+tags:
+  - 小说
+  - 网文
+  - 写小说
+  - 长篇
+  - 短篇
+  - 番茄小说
+  - 起点
+  - 七猫
+  - 晋江
+  - 飞卢
+  - 大纲
+  - 章节
+  - 续写
+  - 卡文
+  - 去AI味
+  - 朱雀
+  - 过审
+  - 黄金三章
+  - 章末钩子
+  - 爽点
+  - 追读
+  - 完读率
+  - 书测
+  - 数据诊断
+  - 断流
+  - 短剧改编
+  - 人物卡
+  - 世界观
+  - 伏笔
+  - 台账
+  - novel
+  - web-novel
+  - de-AI
+  - quality-gate
+license: MIT
+permissions:
+  - Read
+  - Write
+  - Edit
+  - Bash
+homepage: ""

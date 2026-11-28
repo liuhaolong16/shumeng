@@ -1,0 +1,45 @@
+{
+  "asOf": "2026-11-27",
+  "reviewAfter": "2027-05-27",
+  "source": "novel-engine/vendor/novel-engine/references/27-hit-rate-model.md §二（15 维权重、四档门槛、防自欺三规则）；tomato-viral-novel/references/hit-formula-engine.md（权重相同，否决项语义不同，本仓未采用）",
+  "scale": 10,
+  "note": "权重合计必须为 100；改权重先算总和，否则总分不再可比。否决项与天花板项是两回事：否决=内容不成立，天花板=上限被锁死。",
+  "thresholds": { "go": 85, "fix": 75, "restructure": 60 },
+  "caps": { "veto": 59, "ceiling": 74 },
+  "selfDeception": { "fullScoreCountMax": 3, "penaltyPerDim": 1 },
+  "vetoDims": ["D4", "D12"],
+  "ceilingDims": ["D1", "D11", "D13"],
+  "notApplicable": {
+    "minWords": 300000,
+    "genres": ["文学", "实验", "纯文学"],
+    "ipTypes": ["fanfic", "同人"]
+  },
+  "dims": [
+    { "id": "D1", "name": "赛道热度", "weight": 7, "check": "auto", "zero": "赛道已过热或根本无读者", "full": "当期上升赛道且未同质化" },
+    { "id": "D2", "name": "核心设定新鲜度", "weight": 7, "check": "human", "zero": "换个名字的老套路", "full": "一句话说清且此前没见过" },
+    { "id": "D3", "name": "书名点击力", "weight": 7, "check": "auto", "zero": "文艺、抽象、看不出题材", "full": "3 秒内能猜到爽点" },
+    { "id": "D4", "name": "简介转化力", "weight": 9, "check": "auto", "zero": "背景介绍 + 世界观说明", "full": "前三行出冲突与代价" },
+    { "id": "D5", "name": "开篇 300 字", "weight": 7, "check": "auto", "zero": "天气、梦、日常起床", "full": "当场有异常或损失" },
+    { "id": "D6", "name": "主角可跟随性", "weight": 6, "check": "human", "zero": "无欲无求的工具人", "full": "有具体欲望与具体阻碍" },
+    { "id": "D7", "name": "反差强度", "weight": 4, "check": "human", "zero": "只有一层，且预告得太早", "full": "身份/能力/处境三重错位" },
+    { "id": "D8", "name": "人设纯度", "weight": 7, "check": "human", "zero": "随剧情需要变形", "full": "所有行为可回溯到同一动机" },
+    { "id": "D9", "name": "爽点密度", "weight": 9, "check": "auto", "zero": "三章一个爽点", "full": "每 500–800 字一个节点" },
+    { "id": "D10", "name": "阶梯可延展", "weight": 7, "check": "human", "zero": "一卷打完，无上升空间", "full": "至少看得到 5 级以上" },
+    { "id": "D11", "name": "钩子工程", "weight": 8, "check": "auto", "zero": "章末总结、抒情、圆满", "full": "章末钩型轮换且不断线" },
+    { "id": "D12", "name": "情感刚需匹配", "weight": 6, "check": "human", "zero": "六种情绪各来一点", "full": "主情绪单一且够强" },
+    { "id": "D13", "name": "长线留存设计", "weight": 6, "check": "human", "zero": "只有一次性打脸", "full": "有代价型爽点与熟人钩" },
+    { "id": "D14", "name": "差异化切口", "weight": 5, "check": "human", "zero": "同赛道第 200 本同款", "full": "换视角/换动因/换代价至少一处" },
+    { "id": "D15", "name": "合规与平台适配", "weight": 5, "check": "auto", "zero": "擦边、注水、超长章", "full": "无红线、字数节奏对齐" }
+  ],
+  "misjudgments": [
+    "把「我觉得好看」当 D2",
+    "把「字数多」当 D9",
+    "把「主角惨」当 D6",
+    "把「设定复杂」当 D10",
+    "把「章末死人」当 D11",
+    "把「女读者也会看」当 D12 匹配",
+    "把「同类都这么写」当 D14",
+    "把「能过审」当 D15",
+    "把「朋友说不错」当外部验证"
+  ]
+}

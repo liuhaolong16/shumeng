@@ -1,0 +1,52 @@
+{
+  "schema": "shumeng/trace-layers@1",
+  "generatedAt": "2026-11-27",
+  "note": "AI 痕迹分层定位的阈值与规则。每层只判「能机械证明的形态」，不判文笔好坏。",
+  "source": "fiction-polish-distill 的六层扫描法（思想吸收，未收录原文；台账 status=moved/absorbed 见 skills/huimeng/data/absorption-ledger.json）",
+  "layers": [
+    {
+      "id": "word",
+      "name": "词层",
+      "what": "程度副词、万能形容词、AI 高频套语",
+      "threshold": { "per1000Warn": 8, "per1000Fail": 16 }
+    },
+    {
+      "id": "sentence",
+      "name": "句层",
+      "what": "翻译腔、超长句、破折号滥用、并列定语堆叠",
+      "threshold": { "translationToneWarn": 3, "longSentenceChars": 60, "longSentenceWarn": 5 }
+    },
+    {
+      "id": "paragraph",
+      "name": "段层",
+      "what": "连续同开头、单句成段过多、排比堆叠",
+      "threshold": { "sameOpeningWarn": 3, "oneSentenceParaRatioWarn": 0.35 }
+    },
+    {
+      "id": "chapter",
+      "name": "章层",
+      "what": "天气/时间开场、章末空泛升华、总结式收束",
+      "threshold": { "weatherOpeningWarn": 1, "emptyCodaWarn": 1 }
+    }
+  ],
+  "rules": {
+    "word": [
+      { "id": "degree-adverb", "re": "(非常|十分|极其|格外|犹为|尤为重要)", "fix": "删掉程度副词，让动词自己承担力度" },
+      { "id": "vacuous-adjective", "re": "(美丽|漂亮|好看|完美|震撼|令人惊叹)", "fix": "换成可拍的细节（谁的哪个部位、什么材质、什么反应）" },
+      { "id": "ai-cliche", "re": "(不由自主|眼中闪过一丝|嘴角勾起一抹|心中五味杂陈)", "fix": "删掉套语，改成一个具体动作" }
+    ],
+    "sentence": [
+      { "id": "translation-tone", "re": "(对于[^，。]{1,12}来说|当[^，。]{1,15}的时候|作为一个[^，。]{1,12}的人|一个[^，。]{1,10}的[^，。]{1,6})", "fix": "改成中文主谓句，去掉「对于…来说 / 当…的时候」的外壳" },
+      { "id": "flip-pattern", "re": "(不是[^，。]{1,20}，?而是[^，。]{1,20})", "fix": "这是最强的 AI 信号之一；改成正叙，别用「不是A而是B」的翻案句" },
+      { "id": "long-sentence", "re": null, "fix": "一句超过阈值就拆成两到三句" }
+    ],
+    "paragraph": [
+      { "id": "same-opening", "re": null, "fix": "连续多段同样开头（他/她/我…）时换语序或换视角起点" },
+      { "id": "one-sentence-para", "re": null, "fix": "单句成段过多会让节奏像提纲；合并或补细节" }
+    ],
+    "chapter": [
+      { "id": "weather-opening", "re": "^(天气|天空|阳光|月光|雨|风)[^。]{0,20}[，。]", "fix": "章首用天气开场是最常见的模板；改成人物正在做的事" },
+      { "id": "empty-coda", "re": "(这一切都[^。]{0,12}|仿佛在诉说[^。]{0,12}|命运的齿轮[^。]{0,12})", "fix": "章末升华大概率是空话；换成一个具体悬念或未完成的动作" }
+    ]
+  }
+}

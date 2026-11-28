@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "书梦 · 角色卡（characters/*.json）",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "roleType"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "roleType": {
+      "type": "string",
+      "enum": [
+        "main",
+        "minor",
+        "bit"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "personality": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "growth": {
+      "type": "string"
+    },
+    "drive": {
+      "type": "string"
+    },
+    "style": {
+      "type": "string"
+    },
+    "art": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "artExtra": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

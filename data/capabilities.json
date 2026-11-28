@@ -1,0 +1,32 @@
+{
+  "asOf": "2026-11-27",
+  "reviewAfter": "2027-05-27",
+  "note": "能力分级：standalone = 只靠本包就能跑；pluginOnly = 需要宿主注入（文本通道 / 面板 / 连接器）。缺依赖时报 blocked 并给替代路径，不静默降级。",
+  "standalone": [
+    "hitrate",
+    "opening",
+    "momentum",
+    "packaging",
+    "tracks",
+    "ledger",
+    "prose",
+    "hooks",
+    "beats",
+    "knowledge",
+    "db",
+    "contracts",
+    "check"
+  ],
+  "pluginOnly": [
+    "generate-chapter",
+    "write-to-panel",
+    "text-channel",
+    "upload-plan"
+  ],
+  "alternatives": {
+    "generate-chapter": "用你自己的模型/编辑器写，再跑 check 验收",
+    "write-to-panel": "产物一律落盘到 <书>/ 下，面板只是另一个读它的界面",
+    "text-channel": "本包不调模型；生成走宿主或你手上的任意工具",
+    "upload-plan": "见 modules/11-deliver.md 的手工清单"
+  }
+}
