@@ -374,7 +374,7 @@ function buildReadme() {
     '## 商用',
     '',
     '代码与文档 MIT，用户写出的小说版权归用户。本包随附 `PROVENANCE.md`（来源台账）与',
-    '`COMMERCIAL.md`（可选商用授权：**¥9 一次性买断，付费不是功能分层**）。',
+    '`COMMERCIAL.md`（可选商用授权：**¥6 一次性买断，付费不是功能分层**）。',
     '商品页文案、EULA 草案与发版说明在开源仓 `docs/store/`；上架流程见 `PUBLISHING.md`。',
   ]
   fs.writeFileSync(path.join(PKG_DIR, 'README.md'), lines.join('\n') + '\n', 'utf8')

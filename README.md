@@ -114,7 +114,7 @@ npm run release:check     # 字段级校验（FAIL 即 exit 1）
 | `manifest.json` | `dist/BUILD-MANIFEST.json` | 逐文件 sha256 |
 | `references/08-licensing.md` | `knowledge/18-商业化与合规.md` + `references/source-map.md` | 技术侧合规红线 |
 
-**定价差异（如实）**：绘卷按「订阅期内推送」表述；书梦按用户裁定为 **¥9 一次性买断**（`data/license-tiers.json` 的 `pricing` 是唯一真源，`npm test` 守一致）。
+**定价差异（如实）**：绘卷按「订阅期内推送」表述；书梦按用户裁定为 **¥6 一次性买断**（`data/license-tiers.json` 的 `pricing` 是唯一真源，`npm test` 守一致）。
 `docs/store/` 是销售物料，不进技能包 zip；`COMMERCIAL.md` / `PROVENANCE.md` 随包分发。
 
 上架步骤、认证与收款、定价与审核清单见 **[PUBLISHING.md](PUBLISHING.md)**；商品页文案见 [docs/store/01-listing.md](docs/store/01-listing.md)（快速入口 [listing.md](listing.md)）；许可口径见 [COMMERCIAL.md](COMMERCIAL.md) 与 [docs/store/03-license-commercial.md](docs/store/03-license-commercial.md)。
@@ -139,5 +139,5 @@ CI 在 Ubuntu / Windows / macOS × Node 20.11 / 22 上跑前四步，再由独�
 ## 许可
 
 代码与文档 **MIT**（见 `LICENSE`）；第三方署名见 [NOTICE.md](NOTICE.md)，来源台账见 [PROVENANCE.md](PROVENANCE.md)，
-可选商用授权与 **¥9 一次性买断** 口径见 [COMMERCIAL.md](COMMERCIAL.md)。
+可选商用授权与 **¥6 一次性买断** 口径见 [COMMERCIAL.md](COMMERCIAL.md)。
 `data/style-corpus/` 只含 4 篇公有领域样本，其余条目仅有元数据、不含正文，详见 [data/style-corpus/NOTICE.md](data/style-corpus/NOTICE.md)。

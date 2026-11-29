@@ -1,9 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { SHUMENG_GATES } from '../core/gates.mjs'
-import { scanClaims } from '../tools/claim-scan.mjs'
+import { scanClaims, scanRepoClaims, collectClaimTargets } from '../tools/claim-scan.mjs'
 
 /**
  * 商业事实门（P4）
@@ -32,11 +33,11 @@ test('商业文案的数字与代码真源逐项对拍（改代码不改文档�
   assert.equal(corpus.items.length, 59, '语料 items 与 total 必须一致')
   assert.equal(publicDomain, 4, '公有领域正文篇数')
   assert.equal(corpus.total - publicDomain, 55, '仅元数据条数')
-  assert.equal(tiers.pricing.amount, 9, '定价金额')
+  assert.equal(tiers.pricing.amount, 6, '定价金额')
   assert.equal(tiers.pricing.mode, 'one-time', '付费方式')
 
   const commercial = read('COMMERCIAL.md')
-  for (const s of ['10 道判据', '15 维命中率', '知识层 23 篇', '阶段手册 14 篇', '59 条', '55 条', '4 篇', '¥9', '一次性买断']) {
+  for (const s of ['10 道判据', '15 维命中率', '知识层 23 篇', '阶段手册 14 篇', '59 条', '55 条', '4 篇', '¥6', '一次性买断']) {
     assert.ok(commercial.includes(s), `COMMERCIAL.md 缺数字或口径：${s}`)
   }
   const law = read('docs/store/02-provenance.md')
@@ -69,7 +70,7 @@ test('交法务版来源清单：适用范围、非法律意见、交付方式�
   assert.match(p, /不构成法律意见|不是法律意见/)
   assert.match(p, /不在上架包内/, '必须写明逐文件哈希清单不在包内')
   assert.match(p, /交付方式如实写/, '书面尽调材料的交付方式不得含糊承诺')
-  assert.match(p, /¥9 一次性买断/, '定价口径')
+  assert.match(p, /¥6 一次性买断/, '定价口径')
   // 旧口径「随商店版提供」若不写明交付路径，就是空头承诺
   assert.doesNotMatch(p, /\| 书面尽调材料（随商店版提供） \|/)
 })
@@ -92,11 +93,13 @@ test('随包方法论文档不得残留空头承诺（第三次漏网就在 refe
 
 test('负控：禁语扫描门必须能红，且否定界定不被误判', () => {
   // 真宣称 → 必红
-  for (const s of ['包含官方问题响应', '随平台推送更新，不用自己 pull', '有约定责任上限', '免费档一次一本']) {
+  for (const s of ['包含官方问题响应', '随平台推送更新，不用自己 pull', '有约定责任上限', '免费档一次一本',
+    '享受官方响应', '当前 0.x 版本内的更新', '更新随平台更新']) {
     assert.ok(scanClaims(s).length > 0, `真宣称被放过：${s}`)
   }
   // 否定界定 → 不误判
-  for (const s of ['不承诺响应时限与问题答复频率', '不约定责任上限与赔付条款', '已删除「官方问题响应」表述', '由开放平台决定']) {
+  for (const s of ['不承诺响应时限与问题答复频率', '不约定责任上限与赔付条款', '已删除「官方问题响应」表述', '由开放平台决定',
+    '不承诺官方响应', '不承诺当前 0.x 版本内的更新']) {
     assert.equal(scanClaims(s).length, 0, `否定界定被误判：${s}`)
   }
   // 豁免词不能宽到把真宣称放过去：「删除」出现在同一行但宣称仍在
@@ -123,4 +126,35 @@ test('运行时档位数据不残留空头承诺（doctor 会把它显示给买�
   }
   assert.match(claims, /不承诺响应时限/, '未写明支持边界')
   assert.match(claims, /不承诺频率/, '未写明更新边界')
+})
+
+test('全仓禁语/旧价门：不进包的销售物料必须被扫到，且门能红', () => {
+  const r = scanRepoClaims(ROOT)
+  assert.equal(r.hits.length, 0, `全仓残留空头承诺：${JSON.stringify(r.hits.slice(0, 4))}`)
+  assert.equal(r.stale.length, 0, `全仓残留旧价：${JSON.stringify(r.stale.slice(0, 4))}`)
+  for (const f of [
+    'docs/store/01-listing.md', 'docs/store/02-provenance.md', 'PUBLISHING.md',
+    'README.md', 'listing.md', 'data/license-tiers.json', 'CHANGELOG.md',
+  ]) {
+    assert.ok(r.files.includes(f), `${f} 未进入全仓扫描集合（门加了却扫不到目标文件＝新盲区）`)
+  }
+  const targets = collectClaimTargets(ROOT)
+  assert.ok(!targets.some((f) => /^(dist|node_modules|vendor)\//.test(f)), '产物 / 依赖目录误入扫描集合')
+
+  // 负控：临时目录里造一份「不进包」的商品页，含真宣称与旧价，门必须红
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sm-claim-'))
+  try {
+    fs.mkdirSync(path.join(tmp, 'docs'))
+    fs.writeFileSync(path.join(tmp, 'docs', 'listing.md'),
+      '本商品包含官方响应\n当前 0.x 版本内的更新\n售价 9 元\n', 'utf8')
+    fs.writeFileSync(path.join(tmp, 'docs', 'CHANGELOG.md'),
+      '包含官方响应，售价 9 元（历史快照）\n', 'utf8')
+    const bad = scanRepoClaims(tmp)
+    assert.ok(bad.hits.some((h) => h.file.endsWith('listing.md')), '真宣称被放过')
+    assert.ok(bad.stale.some((h) => h.file.endsWith('listing.md')), '旧价被放过')
+    assert.equal(bad.hits.filter((h) => h.file.endsWith('CHANGELOG.md')).length, 0, 'CHANGELOG 历史豁免失效')
+    assert.equal(bad.stale.filter((h) => h.file.endsWith('CHANGELOG.md')).length, 0, '旧价豁免未随历史记录生效')
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true })
+  }
 })

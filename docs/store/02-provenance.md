@@ -1,6 +1,6 @@
 # 第三方与来源清单（销售物料 · 交法务版）
 
-> **版本 0.3.1　｜　定价 ¥9 一次性买断　｜　更新日期 2026-11-29**
+> **版本 0.3.1　｜　定价 ¥6 一次性买断　｜　更新日期 2026-11-29**
 > 与绘卷 `docs/store/02-provenance.md` 同源。顶层台账见 `PROVENANCE.md`，逐条方法论落点见 `references/source-map.md`。
 > 本清单是**事实登记与处置说明，不构成法律意见**；涉及第三方权利的独立判断由使用方自行完成。
 
@@ -57,7 +57,7 @@ node tools/build-store-package.mjs --check   # dist 与源仓无漂移
 
 | 形态 | 含什么 | 不含什么 |
 |---|---|---|
-| 技能包（zip / 商店，¥9 买断） | `SKILL.md`、`references/`、`scripts/`、`templates/`、`core/`、`data/`、`bin/`、`LICENSE`、`NOTICE.md`、`PROVENANCE.md`、`COMMERCIAL.md` | `vendor/`、`test/`、`tools/`、`.github/`、`examples/`、位图、第三方原文、第三方代码 |
+| 技能包（zip / 商店，¥6 买断） | `SKILL.md`、`references/`、`scripts/`、`templates/`、`core/`、`data/`、`bin/`、`LICENSE`、`NOTICE.md`、`PROVENANCE.md`、`COMMERCIAL.md` | `vendor/`、`test/`、`tools/`、`.github/`、`examples/`、位图、第三方原文、第三方代码 |
 | 开源仓（GitHub / npm，免费） | 上述全部 + 源码、测试、CI、`vendor/` 出典副本 | 未授权语料正文、任何凭证 |
 | 书面尽调材料（**交付方式如实写**） | 本清单的书面版 + 逐文件哈希清单 + 署名总表 | 额外代码（与开源版同内容） |
 

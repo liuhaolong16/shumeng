@@ -7,7 +7,7 @@ import path from 'node:path'
  * 商业结构门（P3）
  * ============================================================
  * 为什么单独一条测试：绘卷与书梦是**同源产品线**，商业物料必须同构；
- * 且「¥9 一次性买断」是上架后不可更改的决策，全仓只能有一个口径。
+ * 且「¥6 一次性买断」是上架后不可更改的决策，全仓只能有一个口径。
  * 上一轮漏掉了随包分发的 references/monetization.md，里面还留着
  * 「批量 / 团队 / 免费档只给 3 个指标」这类代码里不存在的能力宣称——
  * 这既是虚假宣传风险，也会让买家对付费档产生错误预期。这里把它钉成可失败判据。
@@ -54,19 +54,20 @@ const PRICE_DOCS = [
   'references/monetization.md',
 ]
 
-test('定价唯一口径：¥9 一次性买断，全仓无旧价位残留', () => {
+test('定价唯一口径：¥6 一次性买断，全仓无旧价位残留', () => {
   const tiers = JSON.parse(read('data/license-tiers.json'))
   assert.equal(tiers.pricing.mode, 'one-time', '付费方式必须是买断')
-  assert.equal(tiers.pricing.amount, 9)
+  assert.equal(tiers.pricing.amount, 6)
   assert.equal(tiers.pricing.currency, 'CNY')
-  assert.match(tiers.pricing.label, /¥9/)
-  assert.match(tiers.tiers.store.price, /¥9/)
+  assert.match(tiers.pricing.label, /¥6/)
+  assert.match(tiers.tiers.store.price, /¥6/)
   assert.equal(tiers.tiers.free.price, '0', '开源版必须免费')
 
-  const STALE = [/79\s*元/, /19\.9/, /29[–~\-]59/, /29~99/, /39\s*元/, /0\.2\s*元\/次/, /三位数量级/]
+  // 改价后旧值不能留在活文档里：CHANGELOG 是历史记录，不在 PRICE_DOCS 中，由全仓扫描器豁免
+  const STALE = [/¥9|9\s*元/, /79\s*元/, /19\.9/, /29[–~\-]59/, /29~99/, /39\s*元/, /0\.2\s*元\/次/, /三位数量级/]
   for (const f of PRICE_DOCS) {
     const t = read(f)
-    assert.match(t, /¥9|9\s*元/, `${f} 未写明 ¥9`)
+    assert.match(t, /¥6|6\s*元/, `${f} 未写明 ¥6`)
     assert.match(t, /一次性买断/, `${f} 未写明买断模式`)
     for (const bad of STALE) {
       assert.doesNotMatch(t, bad, `${f} 残留旧价位 / 旧档位表述：${bad}`)

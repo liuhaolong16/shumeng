@@ -15,7 +15,7 @@ import crypto from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { checkEnMirror } from './en-mirror-check.mjs'
-import { scanClaims } from './claim-scan.mjs'
+import { scanClaims, scanRepoClaims } from './claim-scan.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HERE, '..')
@@ -182,7 +182,7 @@ check('随包根物料：悬空路径全部显式标注开源仓', dangling.leng
 const commercialText = fs.existsSync(path.join(PKG_DIR, 'COMMERCIAL.md'))
   ? fs.readFileSync(path.join(PKG_DIR, 'COMMERCIAL.md'), 'utf8') : ''
 const versionRe = new RegExp(`版本 ${VERSION.replace(/\./g, '\\.')}`)
-check('COMMERCIAL.md 标注版本与 ¥9 买断', versionRe.test(commercialText) && /¥9 一次性买断/.test(commercialText))
+check('COMMERCIAL.md 标注版本与 ¥6 买断', versionRe.test(commercialText) && /¥6 一次性买断/.test(commercialText))
 check('COMMERCIAL.md 含可复跑的验收章节', /## 验收/.test(commercialText) && /node scripts\/shumeng\.mjs doctor/.test(commercialText))
 
 /* 5c-2. 空头承诺扫描扩到**全部随包文档**（第三次漏网就在 references/monetization.md）。
@@ -199,6 +199,22 @@ for (const f of files) {
 }
 check('随包全部文档无无条款支撑的承诺', claimHits.length === 0,
   `${files.filter((f) => /\.md$/i.test(f)).length - 1} 份文档 / 命中 ${claimHits.length} 处：${claimHits.slice(0, 6).join(' | ') || '无'}`)
+
+/* 5c-3. 全仓扫描（第四次漏网：不进包的商品页 / PUBLISHING.md 才是审核员读的那份）。
+   扫描集合含 CHANGELOG.md 但按历史豁免；销售物料、运行时数据必须真实进入集合，
+   否则「加了一条门却扫不到目标文件」会再次变成盲区。判据与豁免词在 claim-scan.mjs，测试做负控。 */
+const repoScan = scanRepoClaims(REPO)
+const REPO_REQUIRED = [
+  'docs/store/01-listing.md', 'docs/store/02-provenance.md', 'PUBLISHING.md',
+  'README.md', 'listing.md', 'data/license-tiers.json', 'CHANGELOG.md',
+]
+check('全仓扫描集合覆盖不进包的销售物料与运行时数据',
+  REPO_REQUIRED.every((f) => repoScan.files.includes(f)),
+  `${repoScan.files.length} 份候选 / 缺失：${REPO_REQUIRED.filter((f) => !repoScan.files.includes(f)).join(', ') || '无'}`)
+check('全仓（含不进包销售物料）无无条款支撑的承诺', repoScan.hits.length === 0,
+  `命中 ${repoScan.hits.length} 处：${repoScan.hits.slice(0, 6).map((h) => `${h.file}:${h.line}`).join(' | ') || '无'}`)
+check('全仓定价唯一口径：无旧价残留', repoScan.stale.length === 0,
+  `命中 ${repoScan.stale.length} 处：${repoScan.stale.slice(0, 6).map((h) => `${h.file}:${h.line}`).join(' | ') || '无'}`)
 
 /* ── 6. 安全与版权 ── */
 const SECRET_RE = /(github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/g
