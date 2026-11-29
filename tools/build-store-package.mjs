@@ -59,6 +59,7 @@ function sourceInputs() {
     'docs/store/03-license-commercial.md', 'docs/store/04-release-notes.md',
     'data/license-tiers.json', 'references/monetization.md',
     'tools/build-store-package.mjs', 'tools/validate-store-package.mjs',
+    'tools/en-mirror-check.mjs', 'tools/claim-scan.mjs', 'tools/verify-handoff.mjs',
     '.github/workflows/shumeng.yml', '.gitignore',
   ]
   for (const f of META) add(path.join(REPO, f), f)

@@ -2,6 +2,36 @@
 
 > **路径说明**：本记录里的 `tools/` `test/` `docs/` `dist/` 及顶层营销文件均指**开源仓**，**不在上架包内**；本文件是开发者变更记录，不供买家按路径找文件。
 
+## 0.3.1 补记 · 2026-11-29 14:40（技能治理复算账本）
+
+> 与下方 `0.3.1` 同版本：**判据、阈值、CLI 行为、定价均未改**，只修尺子口径、门禁与治理文档；故不另起版本号，但上架 zip 因包内 `core/` 变更而重新构建。
+
+**两轮完善版**。判据、阈值、CLI 行为与定价（¥9 一次性买断）**均未改**；改的是门禁、尺子口径与治理文档。
+
+### 修复（真实运行时缺陷，非文档问题）
+- `core/measure.mjs` 的 `walk()` 原先无排除规则，把 `dist/` 的 198 个上架包副本与 `.tmp-lint-${pid}` 测试夹具一起当技能正文统计。`test/skill-lint.test.mjs` 靠 `test.after` 清理夹具，测试进程被中断（超时 / 并行会话）就残留；仓内残留目录数随中断次数增长，每个含负向词 152.87/千字的 `d-skill/SKILL.md`，把 `lint` 从 **B 级 fail 0** 污染成 **C 级 fail 1**，进而使 `release:check --all` 变红。
+- 两层修复：① 新增 `SKIP_DIR_RE`（与 `.gitignore` 对齐：`.git` / `node_modules` / `dist` / `.tmp-*` / 隐藏目录），`core/skill-lint.mjs` 的教科书词扫描复用同一规则；② 夹具改到系统临时目录，进程被杀也不在仓内留残留。
+- 修复后 `lint` 回到 **B 级 / fail 0**。负向密度、统计字数、残留数均为变动量，以账本 `facts` 与 `lint` 输出为准，不在文档写死。新增 `test/measure-exclusions.test.mjs`：4 项含 3 条负控（恶劣夹具不得计入 / 正常目录不得误排除 / 真仓回归不得 C）。**未删除任何残留目录**——删除需用户确认。
+
+### 新增（关闭交接文档 §五 P3#2）
+- `tools/en-mirror-check.mjs`：19 条纯函数判据，守 `SKILL.en.md` 的版本 / author / license / name 不撞名 / description 含何时用与何时不用 / `Verification` 章节 / 声明权威中文源 / 不随上架包分发 / 无密钥 / 无本机绝对路径 / npm files 收录。
+- 接入 `validate-store-package.mjs` 默认门：**64 → 84 pass**；`release:check --all` **67 → 87 pass**。`SKILL.en.md` 补齐 `Verification` 章节与形态声明。
+- `test/en-mirror.test.mjs`：9 项含 **7 条负控**，证明每扇门都能红。
+
+### 修复（第三次漏网：随包方法论文档）
+- `references/monetization.md`（**随上架包分发**，构建器另生成 `ref-monetization.md` 平铺副本）第 17–18 行仍把「`0.x` 内更新随平台推送」「官方响应与售后边界／约定责任上限」写成卖点，与上一轮从 `COMMERCIAL.md` / `license-tiers.json` 删掉的口径矛盾。改为「随包合规材料 + 确定性门禁」两条真实卖点，并显式列出**不承诺的三件事**。
+- 新增 `tools/claim-scan.mjs` 纯函数（禁语正则 + 否定语境豁免），`validate-store-package.mjs` 的 5c 门从「只扫 `COMMERCIAL.md`」扩到**包内全部 124 份 md**；`CHANGELOG.md` 因是「删除了什么」的历史记录整份豁免。`test/commercial-facts.test.mjs` 加负控：真宣称必红 / 否定界定不误判 / 表格真宣称不被豁免词放过。
+- 这是同类问题第三次出现（顶层文案 → 运行时数据 → 随包方法论文档），现已由统一纯函数覆盖全部随包文本。
+
+### 新增（把交接快照变成可复算账本）
+- `tools/verify-handoff.mjs`：一次复算书梦 + 插件仓全部状态，输出 JSON；`skipped`（该跑没跑）拉红、`known`（已登记待拍板）显形、`omitted`（本模式省略）不计缺陷；`--full` / `--gate` 两种模式。
+- `test/handoff-recompute.test.mjs`：5 项含 2 条负控，证明「跨仓缺失不静默通过」与「known 不洗白新回归」。
+- 开源仓同级目录的交接文档《技能治理与书梦 0.3.1》（**不在本仓、不在上架包内**）新增 §九 复算账本，修正 3 项状态漂移与 2 处口径混淆。
+
+### 文档口径
+- 商品/发布文案不再写死测试条数（改一处漏 6 处是已踩过两次的漂移源），改为指向账本 `facts`；`test/commercial-facts.test.mjs` 加门防复发。
+- CHANGELOG 历史验收数字标注为「当时的历史快照，勿引用为当前值」。
+
 ## 0.3.1 · 2026-11-29
 
 **合规物料与门禁二次完善版**。判据、阈值、CLI 行为与定价（¥9 一次性买断）**均未改**；只改文档、门禁与版本口径。
@@ -18,7 +48,7 @@
 - `docs/store/02-provenance.md`（交法务版）补版本 / 定价、适用范围与不适用范围、复核命令、6 个数字的代码真源脚注，并把「书面尽调材料随商店版提供」改为如实写交付方式。
 - `tools/validate-store-package.mjs` 新增 5b「随包根物料引用门」与 5c「商用说明可信度门」，补齐只校验 `SKILL.md` 的盲区。
 - `test/commercial-facts.test.mjs`：10 判据 / 15 维 / 23 篇 / 14 篇 / 59 条 / 4 篇 / 55 条 / ¥9 与代码真源双向对拍；并新增运行时档位数据负控（`doctor` 输出不得残留「官方问题响应」「随平台推送更新」）。
-- 验收：`npm test` **156/156**、`release:check --all` **67 pass / 0 warn / 0 fail**、独立解压目录 `doctor` / `selfcheck` 全绿。
+- 验收（**当时的历史快照，勿引用为当前值**）：`npm test` 零 fail、`release:check --all` 零 fail、独立解压目录 `doctor` / `selfcheck` 全绿。当前数字以 `node tools/verify-handoff.mjs --full` 为准。
 
 ## 0.3.0 · 2026-11-29
 
@@ -46,7 +76,7 @@
 - 补齐 `COMMERCIAL.md`、`PROVENANCE.md` 与 `docs/store/` 四件套（`01-listing.md` / `02-provenance.md` / `03-license-commercial.md` / `04-release-notes.md`），逐节对齐绘卷 `huijuan`；核心原则一致：**MIT 已含商用，付费买的不是功能分层**。
 - `COMMERCIAL.md` / `PROVENANCE.md` 随上架包分发；`docs/store/` 为销售物料，不进 zip。
 - 定价由用户裁定为 **¥9 一次性买断**：`data/license-tiers.json` 新增结构化 `pricing`（`mode: one-time` / `amount: 9` / `CNY`），`listing.md` / `license-commercial.md` / `PUBLISHING.md` / `README.md` / `docs/store/01-listing.md` 全量同步；删除旧价位建议与订阅话术。
-- `test/commercial-structure.test.mjs`：守六件套齐全、章节锚点、¥9 唯一口径、无未实现能力宣称（155 项测试）。
+- `test/commercial-structure.test.mjs`：守六件套齐全、章节锚点、¥9 唯一口径、无未实现能力宣称。
 - 构建器 `sourceInputs` 纳入新物料；`package.json.files` 与包内 README 同步。
 
 ### 新增（二次完善 · 随包合规物料与门禁）

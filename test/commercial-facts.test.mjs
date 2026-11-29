@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { SHUMENG_GATES } from '../core/gates.mjs'
+import { scanClaims } from '../tools/claim-scan.mjs'
 
 /**
  * 商业事实门（P4）
@@ -77,6 +78,41 @@ test('CHANGELOG 有文件级路径说明（开发者记录豁免悬空引用）'
   const head = read('CHANGELOG.md').split('\n').slice(0, 12).join('\n')
   assert.match(head, /路径说明/)
   assert.match(head, /开源仓|不在上架包/)
+})
+
+test('随包方法论文档不得残留空头承诺（第三次漏网就在 references/monetization.md）', () => {
+  // 这份文件随上架包分发，且构建器会生成 ref- 平铺副本；只修顶层文案不够
+  const t = read('references/monetization.md')
+  assert.equal(scanClaims(t).length, 0, `references/monetization.md 残留空头承诺：${JSON.stringify(scanClaims(t))}`)
+  assert.match(t, /不承诺响应时限/, '未写明不承诺的边界')
+  const v = read('tools/validate-store-package.mjs')
+  assert.match(v, /随包全部文档无无条款支撑的承诺/, '校验器缺全包扫描门')
+  assert.match(v, /scanClaims/, '校验器未复用纯函数判据')
+})
+
+test('负控：禁语扫描门必须能红，且否定界定不被误判', () => {
+  // 真宣称 → 必红
+  for (const s of ['包含官方问题响应', '随平台推送更新，不用自己 pull', '有约定责任上限', '免费档一次一本']) {
+    assert.ok(scanClaims(s).length > 0, `真宣称被放过：${s}`)
+  }
+  // 否定界定 → 不误判
+  for (const s of ['不承诺响应时限与问题答复频率', '不约定责任上限与赔付条款', '已删除「官方问题响应」表述', '由开放平台决定']) {
+    assert.equal(scanClaims(s).length, 0, `否定界定被误判：${s}`)
+  }
+  // 豁免词不能宽到把真宣称放过去：「删除」出现在同一行但宣称仍在
+  assert.ok(scanClaims('| 官方响应与售后边界 | 有人答 |').length > 0, '表格里的真宣称必须红')
+  assert.equal(scanClaims('含官方问题响应', { excludeHistory: true }).length, 0, 'CHANGELOG 历史豁免生效')
+})
+
+test('商品/发布文案不得写死测试条数（每加一条测试就改 6 处是已踩过两次的漂移源）', () => {
+  const docs = ['listing.md', 'docs/store/01-listing.md', 'docs/store/04-release-notes.md', 'PUBLISHING.md', 'README.md']
+  const stale = /1[0-9][0-9] 项|1[0-9][0-9]\/1[0-9][0-9]|# 1[0-9][0-9] 项/
+  for (const f of docs) {
+    const t = read(f)
+    assert.doesNotMatch(t, stale, `${f} 又写死了测试条数；请指向 tools/verify-handoff.mjs --full 的 facts`)
+  }
+  // CHANGELOG 是历史记录，允许保留当时值，但必须显式标注勿复用
+  assert.match(read('CHANGELOG.md'), /当时的历史快照，勿引用为当前值/, 'CHANGELOG 的历史数字须标注时效')
 })
 
 test('运行时档位数据不残留空头承诺（doctor 会把它显示给买家）', () => {

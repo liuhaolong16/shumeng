@@ -14,6 +14,10 @@ license: MIT
 This file is the **English orientation mirror**. The authoritative Chinese instruction set is `SKILL.md`.
 All thresholds live in `data/*.json`; all gates are implemented once in `core/`; the CLI is `bin/shumeng.mjs`.
 
+> **Distribution scope**: this mirror ships in the GitHub repository and the npm tarball for developers.
+> It is **not shipped in the store package** (`dist/shumeng-<version>.zip`) — the store package carries
+> `SKILL.md` only. Do not look for `SKILL.en.md` inside an uploaded skill package.
+
 ## When to use
 
 - Evaluating whether a premise is worth writing; naming, blurb, tags.
@@ -51,6 +55,21 @@ node bin/shumeng.mjs lint
 A book directory contains `form.json`, `hitrate.json`, `worldbook.json`, `characters/*.json`,
 `relation_graph.json`, `clues_foreshadow.json`, `outline.json`, `chapters/chNNN.md`,
 `story-ledger.json`, and optionally `metrics.json`. Missing inputs surface as `skipped`, never guessed.
+
+## Verification
+
+Run these from the repository root (they are deterministic and need no network):
+
+```bash
+node bin/shumeng.mjs doctor    # expect ok:true, version == package.json version
+node bin/shumeng.mjs lint      # expect no C-grade blocker
+npm test                       # expect 0 fail
+npm run release:check          # field-level gate; FAIL blocks publishing
+```
+
+`doctor` prints `version`, `coreVersion`, the license tier and the public-domain corpus count.
+If any command exits non-zero, do not publish. See `PUBLISHING.md` for the full release checklist
+and `COMMERCIAL.md` for what the optional paid tier does and does not add.
 
 ## License
 

@@ -14,7 +14,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { measureSkill } from './measure.mjs'
+import { measureSkill, SKIP_DIR_RE } from './measure.mjs'
 
 /** 阈值集中在这里，改阈值要同时改 test/skill-lint.test.mjs 的负控 */
 export const LINT_LIMITS = Object.freeze({
@@ -75,8 +75,10 @@ export function lintSkill(root) {
     }
     for (const e of es) {
       const p = path.join(dir, e.name)
-      if (e.isDirectory()) walk(p, out)
-      else if (e.name.endsWith('.md')) out.push(p)
+      if (e.isDirectory()) {
+        if (SKIP_DIR_RE.test(e.name)) continue // 与 measure.mjs 同一口径：dist / 临时夹具不算正文
+        walk(p, out)
+      } else if (e.name.endsWith('.md')) out.push(p)
     }
     return out
   }

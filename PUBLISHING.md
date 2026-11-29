@@ -32,7 +32,7 @@
 
 ```bash
 cd <你的 clone 目录>/shumeng
-npm test                    # 156 项，含负控、打包面、同源商业结构与定价合规检查
+npm test                    # 全量负控测试（条数见 verify-handoff.mjs --full），含打包面与商业合规检查
 npm run build:store         # 生成 dist/shumeng/ 与 dist/shumeng-0.3.1.zip
 npm run release:check       # 字段级校验：PASS 才能上传
 ```

@@ -14,6 +14,8 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { checkEnMirror } from './en-mirror-check.mjs'
+import { scanClaims } from './claim-scan.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HERE, '..')
@@ -103,6 +105,22 @@ check('examples_zh / examples_en 成对', /^examples_zh:/m.test(fm) && /^example
 check('allowed-tools 已声明', Boolean(yamlScalar(fm, 'allowed-tools')))
 warn('SKILL.md 主文件保持精简（< 400 行）', skillText.split('\n').length < 400, `${skillText.split('\n').length} 行`)
 
+/* ── 1b. SKILL.en.md 英文镜像（npm 包面，不随上架 zip 分发） ──
+   交接文档 §五 P3 登记的缺口：英文镜像的 name / version / description 靠手工同步，
+   64 项默认门一处都不覆盖它。它随 npm 包交到开发者手里，漂移同样会造成误路由。
+   判据实现在 tools/en-mirror-check.mjs（纯函数），由 test/en-mirror.test.mjs 做负控。 */
+const enPath = path.join(REPO, 'SKILL.en.md')
+check('英文镜像 SKILL.en.md 存在（npm 包面）', fs.existsSync(enPath), enPath)
+const enText = fs.existsSync(enPath) ? fs.readFileSync(enPath, 'utf8') : ''
+const enChecks = checkEnMirror({
+  text: enText,
+  version: VERSION,
+  npmFiles: SRC_PKG.files || [],
+  author: yamlScalar(fm, 'author') || '',
+  license: yamlScalar(fm, 'license') || '',
+})
+for (const c of enChecks) check(`英文镜像 · ${c.name}`, c.pass, c.detail)
+
 /* ── 2. 版本一致性（六处） ── */
 const versions = {
   'SKILL.md': yamlScalar(fm, 'version'),
@@ -166,7 +184,21 @@ const commercialText = fs.existsSync(path.join(PKG_DIR, 'COMMERCIAL.md'))
 const versionRe = new RegExp(`版本 ${VERSION.replace(/\./g, '\\.')}`)
 check('COMMERCIAL.md 标注版本与 ¥9 买断', versionRe.test(commercialText) && /¥9 一次性买断/.test(commercialText))
 check('COMMERCIAL.md 含可复跑的验收章节', /## 验收/.test(commercialText) && /node scripts\/shumeng\.mjs doctor/.test(commercialText))
-check('COMMERCIAL.md 无无条款支撑的承诺', !/官方问题响应|约定责任上限与售后边界|更新随平台推送/.test(commercialText))
+
+/* 5c-2. 空头承诺扫描扩到**全部随包文档**（第三次漏网就在 references/monetization.md）。
+   CHANGELOG.md 是开发者记录，「删除了『官方问题响应』」属否定语境，整份豁免。
+   注意 references/ 下的文档会生成 ref-* 平铺副本，两份都要扫到。 */
+const claimHits = []
+for (const f of files) {
+  if (!/\.md$/i.test(f)) continue
+  const t = fs.readFileSync(path.join(PKG_DIR, f), 'utf8')
+  // CHANGELOG 是「删除了什么」的历史记录，整份豁免；判据与豁免词都在 claim-scan.mjs，测试做负控
+  for (const h of scanClaims(t, { excludeHistory: f === 'CHANGELOG.md' })) {
+    claimHits.push(`${f}:${h.line} → ${h.text.slice(0, 90)}`)
+  }
+}
+check('随包全部文档无无条款支撑的承诺', claimHits.length === 0,
+  `${files.filter((f) => /\.md$/i.test(f)).length - 1} 份文档 / 命中 ${claimHits.length} 处：${claimHits.slice(0, 6).join(' | ') || '无'}`)
 
 /* ── 6. 安全与版权 ── */
 const SECRET_RE = /(github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/g

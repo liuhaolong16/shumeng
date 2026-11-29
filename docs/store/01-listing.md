@@ -19,7 +19,7 @@
 | **11 项数据诊断** | 根因树 + 修复七步（**只出建议，不替你判**） |
 | **完整 CLI** | `hitrate` / `opening` / `check` / `trace` / `review` / `entities` / `diagnose` / `db` / `knowledge` / `measure` / `lint` |
 | **4 篇公有领域文风样本** | 只带公有领域原文；其余 55 条仅有元数据索引，无正文 |
-| **156 项测试** | 含负控、跨入口对拍、打包面与商业合规检查，`npm test` 全绿才能发版 |
+| **全量负控测试门禁** | 含负控、跨入口对拍、打包面与商业合规检查，`npm test` 全绿才能发版；条数见 `verify-handoff.mjs --full`，不写死 |
 
 ## 它解决什么
 

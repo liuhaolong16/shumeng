@@ -121,7 +121,7 @@ npm run release:check     # 字段级校验（FAIL 即 exit 1）
 
 ## 工程门禁
 
-`npm test`（156 项）→ `npm run doctor` → `npm run lint`（C 级阻断）→ `npm run measure`（两次输出逐字节一致）→ `npm pack` 干净目录安装 → `npm run build:store` → `npm run release:check`。
+`npm test`（全量负控，条数见账本）→ `npm run doctor` → `npm run lint`（C 级阻断）→ `npm run measure`（两次输出逐字节一致）→ `npm pack` 干净目录安装 → `npm run build:store` → `npm run release:check`。
 CI 在 Ubuntu / Windows / macOS × Node 20.11 / 22 上跑前四步，再由独立作业跑上架包校验。
 
 ## 与 AIGC 插件的关系

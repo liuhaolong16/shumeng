@@ -36,6 +36,15 @@ const read = (p) => {
   }
 }
 
+/**
+ * 构建产物 / 依赖 / 测试夹具不算技能正文。
+ * 2026-11-29 修：原 walk() 无排除，把 dist/ 的 198 个上架包副本与
+ * `.tmp-lint-${pid}` 负控夹具（负向 152/千字）一起计入负向密度，
+ * 导致 `lint` 被污染成 C 级。口径与 .gitignore 对齐：只看真源。
+ * 导出供 core/skill-lint.mjs 的教科书词扫描复用，避免两把尺子不一致。
+ */
+export const SKIP_DIR_RE = /^(?:\.git|\.github|node_modules|dist|vendor|coverage|__pycache__|\.tmp-.*|\..*)$/
+
 const walk = (dir, out = []) => {
   let entries = []
   try {
@@ -44,6 +53,7 @@ const walk = (dir, out = []) => {
     return out
   }
   for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    if (e.isDirectory() && SKIP_DIR_RE.test(e.name)) continue
     const p = path.join(dir, e.name)
     if (e.isDirectory()) walk(p, out)
     else out.push(p)

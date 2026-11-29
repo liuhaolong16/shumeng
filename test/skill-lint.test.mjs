@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import os from 'node:os'
 import { lintSkill, LINT_LIMITS, TEXTBOOK_WORDS } from '../core/skill-lint.mjs'
 
 /**
@@ -11,7 +12,10 @@ import { lintSkill, LINT_LIMITS, TEXTBOOK_WORDS } from '../core/skill-lint.mjs'
  * （阈值宽松、或者压根没接上）。所以这里先造坏夹具证明它会红，再拿本仓真技能出分级。
  */
 
-const TMP = path.join(import.meta.dirname, '..', `.tmp-lint-${process.pid}`)
+/* 2026-11-29 修：夹具原先落在仓内 `.tmp-lint-${pid}`，靠 test.after 清理；
+ * 测试进程被中断（超时 / 并行会话）就残留，8 个残留目录一度把 lint 污染成 C 级。
+ * 改到系统临时目录：即使进程被杀，残留也在仓外，不会进入任何门禁的扫描面。 */
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'sm-skill-lint-'))
 const mkSkill = (name, skillMd, extra = {}) => {
   const dir = path.join(TMP, name)
   fs.mkdirSync(dir, { recursive: true })
