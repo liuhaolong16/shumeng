@@ -347,9 +347,14 @@ const COMMANDS = {
 
   async examples() {
     const dir = path.join(ROOT, 'examples')
-    const dirs = fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : []
-    const r = { ok: true, examples: dirs.map((n) => ({ name: n, dir: path.join(dir, n) })) }
-    r.text = dirs.join('\n')
+    // 开源仓是 good/weak/long 目录；上架包是平铺样例文件。两种形态都要列得出。
+    const entries = fs.existsSync(dir)
+      ? fs.readdirSync(dir, { withFileTypes: true })
+        .filter((e) => e.isDirectory() || /\.(md|json)$/i.test(e.name))
+        .map((e) => e.name)
+      : []
+    const r = { ok: true, examples: entries.map((n) => ({ name: n, dir: path.join(dir, n) })) }
+    r.text = entries.join('\n')
     return out(r)
   },
 

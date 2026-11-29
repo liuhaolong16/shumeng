@@ -3,6 +3,15 @@
 > **路径说明**：本记录里的 `tools/` `test/` `docs/` `dist/` 及顶层营销文件均指**开源仓**，**不在上架包内**；本文件是开发者变更记录，不供买家按路径找文件。
 > **时效**：下方各条里的定价、测试条数、哈希都是当时的历史快照，勿引用为当前值；当前定价以 `data/license-tiers.json` 的 `pricing` 为准，当前上架包以 `dist/HANDOFF-FACTS.json` 的 `facts.zip.sha256` 为准。
 
+## 0.3.1 补记 · 2026-11-30 00:30（修复平台审核「内置文件缺失」）
+
+- **起因**：开放平台 2026-11-29 23:56 审核结论「文件质量检测不通过 / 资产包缺少必需资源 1 项：文件『随包样例』（`modules/11-deliver.md` 引用）/ 内置文件缺失」。
+- **根因**：`modules/11-deliver.md` 第 4 步写了「看 `node bin/shumeng.mjs examples`：拿随包样例对照文件树」，但两个上架包都不含 `examples/`（`build-store-package.mjs` 把 examples 列为不进包），也没有名为「随包样例」的文件。平台按「文档引用了资源 → 包内找不到」判定，属真实悬空引用，不是误报。
+- **修法（补资源，不删引用）**：新增 `examples/README.md`（标题即「随包样例」）与 5 份平铺真实样例（good-form / good-outline / good-chapter-001 / weak-form / weak-chapter-001，内容取自开源仓原样例）；`modules/11-deliver.md` 改为路径式引用 `examples/README.md`，仍保留完整版 `examples` 命令；构建器把 `examples` 加入白名单并只取根级文件（FLAT_DIRS），上架版 `SKILL.md` 的「examples 只在开源仓」改为「随包样例在 examples/」；`docs/store/02-provenance.md` 出货表同步。
+- **CLI 对齐**：`bin/shumeng.mjs` 的 `examples` 原本只列子目录，上架包样例改为平铺后会返回空数组；现同时列目录与 `.md/.json` 文件，开源仓与上架包两种形态都能列全。
+- **门禁加固**：新增 `tools/sample-bundle-check.mjs` 纯函数门与 `test/sample-bundle.test.mjs`（负控 + 真实包 + CLI 行为），`validate-store-package.mjs` / `validate-free-package.mjs` 各加 2 条门（stage 文件齐备 + zip 内含样例且两级）。**免费先行版与完整版两个 zip 都重建**，两版都可重新提交。
+- 判据、阈值、CLI 命令、功能面均未改；免费版仍真删 11 个命令（含 `examples` 命令），只是随包样例**文件**可读。
+
 ## 0.3.1 补记 · 2026-11-29 18:58（新增免费先行版资产）
 
 > 完整版判据、阈值、CLI、目录结构**均未改**；新增的是第二个独立资产，付费包 zip 单独重建仅因本文档与 PUBLISHING.md 变更。

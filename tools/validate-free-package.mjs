@@ -10,6 +10,7 @@ import crypto from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { scanClaims } from './claim-scan.mjs'
+import { checkSampleBundle, SAMPLE_FILES } from './sample-bundle-check.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HERE, '..')
@@ -86,6 +87,13 @@ function main() {
   add('version = 0.1.0', /^version:\s*0\.1\.0$/m.test(fm))
   add('description 无尖括号', !/[<>]/.test((fm.match(/^description:\s*(.+)$/m) || [, ''])[1]))
 
+  const sampleSet = new Set(listFiles(STAGE))
+  const sd = sampleSet.has('modules/11-deliver.md') ? fs.readFileSync(path.join(STAGE, 'modules/11-deliver.md'), 'utf8') : ''
+  const si = sampleSet.has('examples/README.md') ? fs.readFileSync(path.join(STAGE, 'examples/README.md'), 'utf8') : ''
+  const sr = checkSampleBundle(sampleSet, sd, si)
+  add('随包样例真实存在且 modules/11-deliver.md 引用可解析', sr.ok, sr.detail)
+  add('zip 内含随包样例（两级）', SAMPLE_FILES.every((f) => names.includes(`shumeng-free/${f}`)),
+    `${SAMPLE_FILES.filter((f) => names.includes(`shumeng-free/${f}`)).length}/${SAMPLE_FILES.length} 份在 zip 内`)
   add('付费交付物已从包内移除', PAID_FILES.every((f) => !names.includes(`shumeng-free/${f}`)),
     PAID_FILES.filter((f) => names.includes(`shumeng-free/${f}`)).join(','))
   add('清单声明的裁剪命令数 = 11', (m.droppedCommands || []).length === 11, String((m.droppedCommands || []).length))

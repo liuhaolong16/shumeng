@@ -22,6 +22,14 @@
 官方 FAQ 原文：**「现阶段为不影响已安装用户的使用，暂不支持转付费」**——免费资产发布后不能原地改成付费，
 所以两个资产必须分开上传：**免费版拿资格，完整版拿收入**。
 
+## 0.1 审核反馈处置（2026-11-29 23:56）
+
+平台曾判「文件质量检测不通过 / 资产包缺少必需资源 1 项：文件『随包样例』（`modules/11-deliver.md` 引用）/ 内置文件缺失」。
+根因是文档写了「随包样例」而包内确实没有 `examples/`——属真实悬空引用。
+已改为**补资源而非删引用**：两个包现在都带 `examples/README.md` 与 5 份平铺样例，
+`modules/11-deliver.md` 改为路径式引用，并加了双包验货门（见 `test/sample-bundle.test.mjs`）。
+**重新提交请用本轮重建的 zip**，哈希见 `dist/HANDOFF-FACTS.json`（完整版）与 `dist/BUILD-MANIFEST-free.json`（免费版），旧包已作废。
+
 ## 0.5 免费先行版（账号资格前置）
 
 平台要求账号下**先有一个已过审资产**才能发布付费技能。为此单独构建一个**真实可用、功能收窄**的免费资产：
@@ -41,7 +49,7 @@
 ```bash
 npm run build:store     # 先生成完整包，免费版由它裁剪
 npm run build:free      # 产出 dist/shumeng-free-0.1.0.zip + BUILD-MANIFEST-free.json
-npm run validate:free   # 20 条平台视角验货门（结构 / frontmatter / 真裁剪 / 无付费承诺）
+npm run validate:free   # 平台视角验货门（结构 / frontmatter / 真裁剪 / 随包样例 / 无付费承诺）
 ```
 
 上传时走正常「添加技能 → 配置技能 → 确认信息 → 提交审核」，分类同选「内容创作」；**价格显示免费是预期行为**，不要试图在这个资产上选付费。

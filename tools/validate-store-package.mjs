@@ -16,6 +16,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { checkEnMirror } from './en-mirror-check.mjs'
 import { scanClaims, scanRepoClaims } from './claim-scan.mjs'
+import { checkSampleBundle, SAMPLE_FILES } from './sample-bundle-check.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HERE, '..')
@@ -177,6 +178,18 @@ for (const f of ROOT_DOCS) {
   })
 }
 check('随包根物料：悬空路径全部显式标注开源仓', dangling.length === 0, `${ROOT_DOCS.length} 份文档 / 未标注 ${dangling.length} 处：${dangling.slice(0, 8).join(' | ') || '无'}`)
+
+/* ── 5c. 随包样例资源门（平台 2026-11-29 23:56 判「内置文件缺失」的修复门） ── */
+const sampleSet = new Set(walk(PKG_DIR))
+const sampleDeliver = sampleSet.has('modules/11-deliver.md')
+  ? fs.readFileSync(path.join(PKG_DIR, 'modules/11-deliver.md'), 'utf8') : ''
+const sampleIndex = sampleSet.has('examples/README.md')
+  ? fs.readFileSync(path.join(PKG_DIR, 'examples/README.md'), 'utf8') : ''
+const sampleResult = checkSampleBundle(sampleSet, sampleDeliver, sampleIndex)
+check('随包样例真实存在且 modules/11-deliver.md 引用可解析', sampleResult.ok, sampleResult.detail)
+const zipEntryNames = new Set(zipNames(fs.readFileSync(ZIP_PATH)).map((n) => n.replace(/^[^/]+\//, '')))
+check('zip 内含随包样例且不超过两级', SAMPLE_FILES.every((f) => zipEntryNames.has(f)),
+  `${SAMPLE_FILES.filter((f) => zipEntryNames.has(f)).length}/${SAMPLE_FILES.length} 份在 zip 内`)
 
 /* ── 5c. 商用说明的可信度：有版本、有可复跑验收、无空头承诺 ── */
 const commercialText = fs.existsSync(path.join(PKG_DIR, 'COMMERCIAL.md'))

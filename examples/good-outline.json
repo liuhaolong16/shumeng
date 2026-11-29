@@ -1,0 +1,11 @@
+{
+  "mainline": "陈默用记忆当铺换回自己被抹掉的那七年",
+  "acts": [{ "id": "A1", "name": "第一卷 · 当铺开张", "from": 1, "to": 5 }],
+  "chapters": [
+    { "no": 1, "title": "第一笔当", "summary": "有人拿三年记忆换一瓶水，陈默收下，发现自己忘了一个名字。", "hookKind": "twist", "intensity": 8, "words": 3000, "plantForeshadowIds": ["FS1"], "payoffForeshadowIds": [], "castIds": ["陈默"] },
+    { "no": 2, "title": "代价", "summary": "他试着回忆那个名字，想起的是一扇门。", "hookKind": "suspense", "intensity": 6, "words": 3000, "plantForeshadowIds": [], "payoffForeshadowIds": [], "castIds": ["陈默"] },
+    { "no": 3, "title": "门后", "summary": "当铺后墙真的有一扇门，门后是第七年的街道。", "hookKind": "teaser", "intensity": 9, "words": 3000, "plantForeshadowIds": [], "payoffForeshadowIds": ["FS1"], "castIds": ["陈默"] },
+    { "no": 4, "title": "老客", "summary": "第一个客人回来了，他要赎回记忆，代价是陈默的七年。", "hookKind": "emotion", "intensity": 7, "words": 3000, "plantForeshadowIds": ["FS2"], "payoffForeshadowIds": [], "castIds": ["陈默", "老客"] },
+    { "no": 5, "title": "换", "summary": "陈默换了，然后忘了自己为什么开当铺。", "hookKind": "interactive", "intensity": 9, "words": 3000, "plantForeshadowIds": [], "payoffForeshadowIds": ["FS2"], "castIds": ["陈默", "老客"] }
+  ]
+}

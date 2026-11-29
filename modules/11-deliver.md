@@ -12,7 +12,7 @@
 1. 跑 `node bin/shumeng.mjs doctor`：确认数据表没过期、包本身可用。
 2. 跑 `node bin/shumeng.mjs check --root <书目录>`，要求 `ok` 为真；有红先回 `10-qa-gates.md`。
 3. 对四件套逐个点名：缺哪件补哪件，缺项记为 `missing` 而不是省略。
-4. 看 `node bin/shumeng.mjs examples`：拿随包样例对照文件树，确认目录结构没错位。
+4. 看 `examples/README.md`（随包样例）：拿样例对照文件树，确认目录结构没错位。样例文件随包平铺在 `examples/`，无需另下；完整版还可用 `node bin/shumeng.mjs examples` 列出目录。
 5. 投稿前的平台口径（字数、章名、标签）按 `02-form.md` 复看一遍。
 6. 交付结论由人签：本包能证明「门都过了」，不能替人证明「这书能发」。
 

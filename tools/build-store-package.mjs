@@ -69,6 +69,7 @@ function sourceInputs() {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name)
       if (e.isDirectory()) {
+        if (FLAT_DIRS.has(d)) continue // 随包样例平铺，深层原始语料不进包
         for (const f of fs.readdirSync(p)) add(path.join(p, f), `${d}/${e.name}/${f}`)
       } else add(p, `${d}/${e.name}`)
     }
@@ -79,9 +80,11 @@ function sourceInputs() {
 /** 顶层文件白名单：合规材料随包（对齐绘卷），商店营销文案不进包（AI 不需要读） */
 const ROOT_FILES = ['LICENSE', 'NOTICE.md', 'CHANGELOG.md', 'SECURITY.md', 'PROVENANCE.md', 'COMMERCIAL.md']
 /** 保留的一级目录：全部是两级结构，CLI 与文档引用原封不动 */
-const DIRS = ['core', 'data', 'bin', 'adapters', 'modules', 'chains', 'knowledge', 'agents', 'contracts', 'references']
+const DIRS = ['core', 'data', 'bin', 'adapters', 'modules', 'chains', 'knowledge', 'agents', 'contracts', 'references', 'examples']
+/** 样例目录只取根级平铺文件：开源仓的 examples/good/ 等深层子目录不进上架包（保持两级） */
+const FLAT_DIRS = new Set(['examples'])
 /** 明确不进包的内容 */
-const EXCLUDE_RE = /(\.git|\.github|node_modules|dist|test|tools|vendor|examples|style-corpus)(\/|$)|^\.|(\.tgz|\.py|\.png|\.jpe?g|\.webp|\.gif|\.psd|\.zip)$/i
+const EXCLUDE_RE = /(\.git|\.github|node_modules|dist|test|tools|vendor|style-corpus)(\/|$)|^\.|(\.tgz|\.py|\.png|\.jpe?g|\.webp|\.gif|\.psd|\.zip)$/i
 
 /** 断言式重写：源仓变了就 FAIL，不静默产出坏包 */
 function rewrite(text, rules, label) {
@@ -178,6 +181,7 @@ function copySources() {
     for (const entry of fs.readdirSync(srcDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const src = path.join(srcDir, entry.name)
       if (entry.isDirectory()) {
+        if (FLAT_DIRS.has(d)) continue // 随包样例只取根级平铺文件，深层原始语料不进包
         // 只认识两个三级目录，其它一律拒绝：防止源仓悄悄长出四级结构
         if (d === 'core' && entry.name === 'metrics') {
           for (const f of fs.readdirSync(src).sort()) {
@@ -306,7 +310,7 @@ function buildSkillMd() {
     '- `vendor/` 原文（novel-engine MIT 副本）**不随上架包分发**：它不是运行时依赖，只为出典留存于开源仓。',
     '- `references/INDEX.md` 是全部方法论文档的平铺索引；若某些可选目录不可用，从这里定位即可。',
     '- CLI 入口 `node scripts/shumeng.mjs <命令>`（转发到 `bin/shumeng.mjs`），命令表见 `scripts/README.md`。',
-    '- 书目录骨架在 `templates/`；`examples/` 只在开源仓，上架包请用自备书目录或 `templates/`。',
+    '- 随包样例在 `examples/`（`examples/README.md` 是索引），书目录骨架在 `templates/`；没有自备书目录时照这两处落点建。',
     '- 判据真源唯一：`core/gates.mjs`；阈值在 `data/*.json`，改数只改这里。',
     '',
     '## 13. 包内自检',
