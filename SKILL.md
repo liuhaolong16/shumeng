@@ -13,7 +13,7 @@ examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
   - "Diagnose a readership drop with the root-cause tree"
-version: 0.3.1
+version: 0.3.2
 author: "liuhaolong16"
 allowed-tools: Bash,Read,Write,Glob,Grep
 disable-model-invocation: false

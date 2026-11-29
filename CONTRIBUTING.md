@@ -30,9 +30,9 @@ npm test && npm run lint && npm run doctor
 npm run build:store
 npm run release:check
 
-# 2) 改内容就升版本：package.json / SKILL.md / manifest.yaml / listing.md 四处同步
+# 2) 改内容就升版本：package.json / SKILL.md / SKILL.en.md / manifest.yaml / CORE_VERSION / 构建产物六处同步
 # 3) CHANGELOG.md 记本次变更（含「修复 / 新增 / 变更」三段）
-# 4) git tag v0.3.1 && git push origin main --tags
+# 4) git tag v0.3.2 && git push origin main --tags
 # 5) 从 dist/ 取 zip，按 PUBLISHING.md 上传开放平台
 ```
 

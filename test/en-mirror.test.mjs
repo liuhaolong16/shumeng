@@ -40,7 +40,7 @@ test('正控：真实 SKILL.en.md 通过全部英文镜像判据', () => {
 
 test('负控 1：版本号漂移必红', () => {
   expectRed({ version: '9.9.9' }, 'version 与源仓一致')
-  const r = checkEnMirror({ ...real, text: real.text.replace('version: 0.3.1', 'version: 9.9.9') })
+  const r = checkEnMirror({ ...real, text: real.text.replace(`version: ${real.version}`, 'version: 9.9.9') })
   assert.ok(failNames(r).some((n) => n.includes('version 与源仓一致')), '镜像自身写错版本也必须红')
 })
 

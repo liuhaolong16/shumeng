@@ -2,7 +2,7 @@
 name: shumeng-en
 display_name: "ShuMeng · Chinese Web Novel Engine"
 description: "English mirror of SKILL.md for npm consumers. Use when working on Chinese long-form web fiction: premise scoring, opening-chapter acceptance, continuity ledgers, revision, and retention diagnosis. Not for storyboarding, cover art, or academic writing."
-version: 0.3.1
+version: 0.3.2
 author: "liuhaolong16"
 license: MIT
 ---
