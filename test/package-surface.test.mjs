@@ -40,8 +40,16 @@ test('非公有领域样本一个都不许随包（这条是法律判据，不�
   /* 出仓后的发布集里私有语料本来就不在（这正是本门要保证的），所以只要求 ≥4 篇公有领域，
    * 不要求"几十篇"——那条只在完整开发仓里成立。 */
   assert.ok(all.length >= 4, `至少 4 篇公有领域样本（实际 ${all.length}）`)
-  const leaked = all.filter((f) => !/^(04|05|06|07)-/.test(f) && shipped(`data/style-corpus/${f}`))
+  /* NOTICE.md 是版权声明文档、不是语料正文，属于唯一白名单；
+   * 其余任何非 04~07 的 .md 一旦被 files 覆盖，仍按「泄露未授权语料」判红。 */
+  const CORPUS_DOCS = new Set(['NOTICE.md'])
+  const leaked = all.filter((f) => !CORPUS_DOCS.has(f) && !/^(04|05|06|07)-/.test(f) && shipped(`data/style-corpus/${f}`))
   assert.deepEqual(leaked, [], `这些第三方节选被 files 覆盖了：${leaked.slice(0, 5).join(', ')}`)
+})
+
+test('版权声明 NOTICE.md 必须随包（署名义务）', () => {
+  assert.ok(fs.existsSync(path.join(CORPUS_DIR, 'NOTICE.md')), '语料版权声明缺失')
+  assert.equal(shipped('data/style-corpus/NOTICE.md'), true, 'NOTICE.md 应随包')
 })
 
 test('9 个数据表都随包（判据依赖，不能漏）', () => {

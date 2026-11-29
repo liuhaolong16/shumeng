@@ -1,6 +1,7 @@
 # 书梦 · 判据总索引（生成物，手改即红）
 
-> 由 `tools/gen-shumeng-gates.mjs --write` 生成；`--check` 守一致。
+> 真源是 `core/gates.mjs` 的 `SHUMENG_GATES`；本表是人读镜像。
+> `tools/validate-store-package.mjs` 会对拍 id 集合，漂移即 FAIL；手改即红。
 > 合计 **10** 条判据 / 1 个 core 文件 / 有测试 4 条。
 
 | 判据 id | 实现文件 | 文档锚点 | 有测试 |

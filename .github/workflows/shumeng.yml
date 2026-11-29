@@ -1,24 +1,15 @@
 name: shumeng
 
-# 书梦独立包的 CI。
-# 为什么单独一套：书梦要能被别人 clone 出来单独跑（不装 AIGC 插件）。
-# 三件事必须在这条流水线里成立：①测试；②CLI 自检；③被打出来的 tarball 能在干净目录里立起来。
-
+# 独立仓：根目录就是技能本体，不要再写 skills/shumeng/ 前缀。
+# 三道门禁：①单测 ②CLI/文体门/确定性 ③开放平台上架包字段级校验。
 on:
   push:
-    paths:
-      - 'skills/shumeng/**'
-      - '.github/workflows/shumeng.yml'
+    branches: [main]
   pull_request:
-    paths:
-      - 'skills/shumeng/**'
-
-defaults:
-  run:
-    working-directory: skills/shumeng
+  workflow_dispatch:
 
 jobs:
-  test:
+  verify:
     name: node ${{ matrix.node }} / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -33,10 +24,13 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: 自测（零依赖，不 npm install）
-        run: node --test test/
+        run: npm test
 
       - name: CLI 自检
         run: node bin/shumeng.mjs doctor
+
+      - name: 文体门（C 级阻断）
+        run: node bin/shumeng.mjs lint
 
       - name: 体检量表（确定性；两次跑必须逐字节一致）
         shell: bash
@@ -45,7 +39,7 @@ jobs:
           node bin/shumeng.mjs measure > /tmp/m2.json
           cmp /tmp/m1.json /tmp/m2.json && echo "deterministic: ok"
 
-      - name: 打包
+      - name: 打包（npm tarball）
         run: npm pack
 
       - name: 干净目录里装起来（tarball → 解包 → import + doctor）
@@ -57,3 +51,26 @@ jobs:
           test -f core/index.mjs
           node -e "import('./core/index.mjs').then(m => { const need = ['measureSkill','traceLayers','runReview','trackEntities','runShumengGates']; const miss = need.filter(k => typeof m[k] !== 'function'); if (miss.length) { console.error('missing exports: ' + miss.join(',')); process.exit(1) } console.log('exports ok: ' + need.length) })"
           node bin/shumeng.mjs doctor > /dev/null
+
+  store-package:
+    name: 开放平台上架包校验
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 构建上架包（两级目录 + zip）
+        run: node tools/build-store-package.mjs
+
+      - name: 字段级校验（FAIL 即阻断）
+        run: node tools/validate-store-package.mjs --all
+
+      - name: 保存可上传的 zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: shumeng-store-${{ github.sha }}
+          path: dist/*.zip
+          if-no-files-found: error

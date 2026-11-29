@@ -54,6 +54,15 @@ test('档位表里 free 与 store 都存在，且 free 的 covers 不为空（�
   assert.equal(t.resolution.hardLock, false)
 })
 
+test('档位表不得宣称代码里不存在的能力（商业合规负控）', () => {
+  const t = loadTiers()
+  const claims = t.tiers.store.covers.join(' ') + ' ' + t.tiers.free.covers.join(' ')
+  for (const bogus of ['批量', '团队', '断点续跑', '深度数据诊断', '官方模板']) {
+    assert.doesNotMatch(claims, new RegExp(bogus), `covers 又出现未实现能力宣称：${bogus}`)
+  }
+  assert.equal(t.resolution.hardLock, false, '本地不许硬锁')
+})
+
 test('不联网：core/license.mjs 里不许出现 fetch / http / net（静态负控）', () => {
   const src = fs.readFileSync(path.join(ROOT, 'core', 'license.mjs'), 'utf8')
   for (const bad of [/\bfetch\s*\(/, /node:https?/, /node:net/, /XMLHttpRequest/]) {

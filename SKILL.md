@@ -1,9 +1,23 @@
 ---
 name: shumeng
-display_name: 书梦
-display_name_en: ShuMeng
-description: 中文小说与长篇网文的全流程引擎。动笔前先算立项命中率，开篇按四窗口与评分卡验收，连载期用六台账防吃书，上线后按数据诊断定位病灶；自带知识库、索引数据库、可失败判据与 CLI。零依赖，可独立安装运行，也可被 AIGC 插件深度联动。适合开新书、选题评估、写章节、改稿、救盘；不负责短剧分镜与出片（那是绘梦的范围）。
-version: 0.1.0
+display_name: "书梦 · 中文长篇网文全流程引擎"
+display_name_en: "ShuMeng · Chinese Web Novel Engine"
+description: "当用户要开新书或评估题材、写大纲与正文、改稿去 AI 味、验收开篇黄金三章、诊断连载掉量或决定是否切书时使用；覆盖 15 维立项命中率、四窗口开篇评分卡、六台账防吃书、红蓝对抗审稿与 11 项数据诊断。不适用于短剧分镜出片、封面作图、PPT/文档排版、学术写作与新闻稿。"
+description_zh: "把中文长篇网文做成可验收的流水线：动笔前算立项命中率，开篇按四窗口与 100 分卡验收，连载用六台账防吃书，掉量用根因树定位。判据可失败、判不了就报 skipped；零依赖、纯本地、断网可用。"
+description_en: "A falsifiable, offline-first pipeline for Chinese long-form web fiction: 15-dimension pre-writing hit-rate scoring, a four-window opening scorecard, six continuity ledgers, red/blue adversarial review, and 11-metric retention diagnosis. Zero runtime dependencies."
+examples_zh:
+  - "这个都市异能题材值不值得开书？按 15 维命中率算一遍"
+  - "帮我验收黄金三章，按四窗口和 12 类低留存逐条给分"
+  - "连载数据掉了，用根因树定位是哪一层坏了"
+examples_en:
+  - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
+  - "Audit my first three chapters with the four-window opening scorecard"
+  - "Diagnose a readership drop with the root-cause tree"
+version: 0.3.0
+author: "liuhaolong16"
+allowed-tools: Bash,Read,Write,Glob,Grep
+disable-model-invocation: false
+user-invocable: true
 license: MIT
 ---
 
@@ -130,8 +144,8 @@ node bin/shumeng.mjs knowledge --q 卡文             # 知识层检索（单轮
 ## 8. 判据总览
 
 <!-- gates:begin -->
-合计 **10** 条判据 / 1 个 core 文件；有测试 4 条，无测试 **6** 条；有文档锚点 0 条。
-逐条明细见 `references/gates-index.md`（生成物，`node tools/gen-shumeng-gates.mjs --check` 守一致）。
+合计 **10** 条判据，真源在 `core/gates.mjs` 的 `SHUMENG_GATES`；逐条明细见 `references/gates-index.md`。
+每条判据都配可失败口径：样本不足报 `skipped`，不计入通过率。`tools/validate-store-package.mjs` 会对拍 id 集合，漂移即 FAIL。
 <!-- gates:end -->
 
 ## 9. 能力分级
@@ -152,9 +166,9 @@ node bin/shumeng.mjs knowledge --q 卡文             # 知识层检索（单轮
 ## 11. 与 AIGC 插件的关系
 
 - 书梦是**独立包**：插件不在时，`standalone` 档能力全部可用。
-- 插件在时，通过 `adapters/aigc.mjs` 注入书目录、产物写入、面板与文本通道，`plugin-only` 档能力才可用。
+- 插件在时，由插件侧适配器注入书目录、产物写入、面板与文本通道（独立模式的接口见 `adapters/fs.mjs`），`plugin-only` 档能力才可用。
 - 依赖方向单向：**插件依赖书梦，书梦不依赖插件**；插件侧同名模块只是 re-export，实现唯一在本书梦。
-- 与绘梦的**跨线分工**（番茄方法论「两边都留」）：真源在绘梦 `references/cross-line-tomato-split.md`，书梦侧履行说明见 `references/cross-line.md`；门 id 用 `sm-`，不碰绘梦前缀。
+- 与绘梦的**跨线分工**（番茄方法论「两边都留」）：分工真源在绘梦仓（外部资产，不在本包），书梦侧履行说明见 `references/cross-line.md`；门 id 用 `sm-`，不碰绘梦前缀。
 
 ## 12. 出典（vendor/）
 

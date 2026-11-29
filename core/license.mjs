@@ -56,6 +56,7 @@ export function describeTier(o = {}) {
     name: t ? t.name : r.tier,
     covers: t ? t.covers.length : 0,
     network: false,
-    note: '商店档只多"批量/团队/深度诊断/官方模板"这类增量；判据不阉割，缺标记按 free',
+    // 口径单一出处：档位表 resolution.note，不在代码里第二次写一遍商业描述
+    note: (tiers && tiers.resolution && tiers.resolution.note) || '两档判据能力一致，缺标记按 free',
   }
 }

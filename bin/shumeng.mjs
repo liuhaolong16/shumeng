@@ -109,7 +109,8 @@ const COMMANDS = {
       tier: (await import(new URL("../core/license.mjs", import.meta.url).href)).describeTier(),
       corpus: (() => {
         const dir = path.join(ROOT, 'data', 'style-corpus')
-        const all = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : []
+        /* 只数 NN-*.md 语料样本；NOTICE.md 是版权声明，不算语料，别把它误报成「私有节选」。 */
+        const all = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^\d{2}-.*\.md$/.test(f)) : []
         const pub = all.filter((f) => /^(04|05|06|07)-/.test(f))
         return { total: all.length, publicDomain: pub.length, privateKept: all.length - pub.length }
       })(),      adapters: { fs: true, aigc: Boolean(process.env.SHUMENG_PLUGIN) },

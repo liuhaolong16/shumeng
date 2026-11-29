@@ -1,12 +1,26 @@
+# 内部元数据镜像。真源是 SKILL.md 的 YAML frontmatter；
+# tools/validate-store-package.mjs 会逐字段对拍，漂移即 FAIL。
+# 开放平台上架时以 SKILL.md 为准，本文件不随 zip 分发。
 name: shumeng
-display_name: 书梦
-display_name_en: ShuMeng
-description: "中文小说与长篇网文的全流程引擎：动笔前先算立项命中率，开篇按四窗口与 100 分卡验收，连载期用六台账防吃书，上线后按数据诊断定位病灶。自带知识库、索引数据库与可失败判据，零依赖，可独立运行，也可被 AIGC 插件深度联动。"
-description_zh: "书梦 v0.1.0 —— 把中文长篇网文做成一条可复用流水线。立项：15 维爆款命中率 + 势能曲线 + 赛道三态。开篇：四窗口最低交付 + 8 模块 100 分卡 + 12 类低留存。连载：六台账 + 钩子轮换 + 爽点与微钩子密度。质控：AI 味指数 + 文面必删词 + 交付质检卡。运营：11 项数据诊断 + 根因树 + 修复七步。基建：派生索引数据库、JSON Schema 契约、可失败判据与负控。"
-description_en: "ShuMeng v0.1.0 - an end-to-end engine for Chinese long-form web fiction: hit-rate scoring before writing, a four-window opening scorecard, six continuity ledgers, AI-tone metrics, data diagnosis, plus a derived index database, JSON Schema contracts, and falsifiable gates with negative controls. Zero dependencies; runs standalone or inside the AIGC plugin."
-version: 0.1.0
-category: creative
+display_name: "书梦 · 中文长篇网文全流程引擎"
+display_name_en: "ShuMeng · Chinese Web Novel Engine"
+description: "当用户要开新书或评估题材、写大纲与正文、改稿去 AI 味、验收开篇黄金三章、诊断连载掉量或决定是否切书时使用；覆盖 15 维立项命中率、四窗口开篇评分卡、六台账防吃书、红蓝对抗审稿与 11 项数据诊断。不适用于短剧分镜出片、封面作图、PPT/文档排版、学术写作与新闻稿。"
+description_zh: "把中文长篇网文做成可验收的流水线：动笔前算立项命中率，开篇按四窗口与 100 分卡验收，连载用六台账防吃书，掉量用根因树定位。判据可失败、判不了就报 skipped；零依赖、纯本地、断网可用。"
+description_en: "A falsifiable, offline-first pipeline for Chinese long-form web fiction: 15-dimension pre-writing hit-rate scoring, a four-window opening scorecard, six continuity ledgers, red/blue adversarial review, and 11-metric retention diagnosis. Zero runtime dependencies."
+examples_zh:
+  - "这个都市异能题材值不值得开书？按 15 维命中率算一遍"
+  - "帮我验收黄金三章，按四窗口和 12 类低留存逐条给分"
+  - "连载数据掉了，用根因树定位是哪一层坏了"
+examples_en:
+  - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
+  - "Audit my first three chapters with the four-window opening scorecard"
+  - "Diagnose a readership drop with the root-cause tree"
+version: 0.3.0
+author: "liuhaolong16"
 license: MIT
-allowed-tools: Bash,Read,Write
-agent_created: true
+allowed-tools: Bash,Read,Write,Glob,Grep
+disable-model-invocation: false
+user-invocable: true
+# 平台分类（9 类之一）在开放平台下拉里选「内容创作」；枚举值以平台为准，不写进 frontmatter。
+marketplace_category: 内容创作
 tags: [小说, 网文, 番茄, 立项, 命中率, 开篇, 黄金三章, 台账, 伏笔, 钩子, 爽点, 去AI味, 数据诊断, 书测, novel, web-novel, quality-gate]
