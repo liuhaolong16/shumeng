@@ -2,7 +2,7 @@
 name: shumeng
 display_name: "书梦 · 中文长篇网文全流程引擎"
 display_name_en: "ShuMeng · Chinese Web Novel Engine"
-description: "当用户要开新书或评估题材、写大纲与正文、改稿去 AI 味、验收开篇黄金三章、诊断连载掉量或决定是否切书时使用；覆盖 15 维立项命中率、四窗口开篇评分卡、六台账防吃书、红蓝对抗审稿与 11 项数据诊断。不适用于短剧分镜出片、封面作图、PPT/文档排版、学术写作与新闻稿。"
+description: "当用户要开新书、做网文选题或评估题材、写大纲与正文、改稿去 AI 味、验收开篇黄金三章、诊断连载掉量或决定是否切书时使用；覆盖 15 维立项命中率（含番茄等平台的赛道与追读判定）、四窗口开篇评分卡、六台账防吃书、红蓝对抗审稿与 11 项数据诊断。不适用于短剧分镜出片、封面作图、PPT/文档排版、学术写作与新闻稿。"
 description_zh: "把中文长篇网文做成可验收的流水线：动笔前算立项命中率，开篇按四窗口与 100 分卡验收，连载用六台账防吃书，掉量用根因树定位。判据可失败、判不了就报 skipped；零依赖、纯本地、断网可用。"
 description_en: "A falsifiable, offline-first pipeline for Chinese long-form web fiction: 15-dimension pre-writing hit-rate scoring, a four-window opening scorecard, six continuity ledgers, red/blue adversarial review, and 11-metric retention diagnosis. Zero runtime dependencies."
 examples_zh:
@@ -13,7 +13,7 @@ examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
   - "Diagnose a readership drop with the root-cause tree"
-version: 0.3.0
+version: 0.3.1
 author: "liuhaolong16"
 allowed-tools: Bash,Read,Write,Glob,Grep
 disable-model-invocation: false
@@ -51,17 +51,9 @@ license: MIT
 
 ## 2. 三种用法
 
-```bash
-# ① 独立 CLI（零依赖，任意目录可跑）
-node bin/shumeng.mjs doctor
-node bin/shumeng.mjs hitrate --root <书目录>
-node bin/shumeng.mjs opening --root <书目录>
-node bin/shumeng.mjs check   --root <书目录>
-
-# ② 作为技能被 agent 读：本文件 + modules/ + knowledge/
-# ③ 作为库被 import（宿主集成）
-import { stages, nextStage, gateCheck, hitrate } from './core/index.mjs'
-```
+1. **独立 CLI**：零依赖、任意目录可跑；命令全表唯一在 §7（这里不重复列，免得两处一起过期）。
+2. **作为技能被 agent 读**：本文件是决策骨架，按 §6 路由下钻 `modules/`；经验与判据在 `knowledge/`（读法见 §10）。
+3. **作为库被 import**（宿主集成）：`import { stages, nextStage, gateCheck, hitrate } from './core/index.mjs'` —— 只 import `core/`；`modules/` 是给模型读的文本，不是 API。
 
 ## 3. 输入契约
 
@@ -177,3 +169,9 @@ node bin/shumeng.mjs knowledge --q 卡文             # 知识层检索（单轮
 - 它**不是**书梦的运行时依赖：`core/` 不 import 它、`bin/` 不调它。9 个 `.py` 只留在仓库、不进 npm 包。
 - 想让副本不随包分发：删掉 `package.json.files` 里 `vendor/**` 那几条即可，代码与判据不受影响。
 - 「哪条判据出自它的哪一页」见 `references/source-map.md`（采用 / 改造 / 弃用 三张表）。
+
+## 13. 版本记录
+
+- **0.3.1**（2026-11-29）按「技能上下文经济学」做一轮信噪比迭代：删 §2 与 §7 的重复命令（命令全表唯一在 §7，§2 只留三种用法的判据）；补「库只 import `core/`，`modules/` 是给模型读的文本不是 API」这条边界；补本节。**判据、阈值、CLI 行为均未改。**
+- **0.3.0** 工业级上架改造：`description` 写清触发 / 不适用，补 `examples_zh/en`、`allowed-tools`、许可与商业结构。
+- **0.2.0** 独立仓首发：技能 + CLI + 判据 + 知识层 + 4 篇公有领域语料。

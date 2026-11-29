@@ -4,7 +4,7 @@
 name: shumeng
 display_name: "书梦 · 中文长篇网文全流程引擎"
 display_name_en: "ShuMeng · Chinese Web Novel Engine"
-description: "当用户要开新书或评估题材、写大纲与正文、改稿去 AI 味、验收开篇黄金三章、诊断连载掉量或决定是否切书时使用；覆盖 15 维立项命中率、四窗口开篇评分卡、六台账防吃书、红蓝对抗审稿与 11 项数据诊断。不适用于短剧分镜出片、封面作图、PPT/文档排版、学术写作与新闻稿。"
+description: "当用户要开新书、做网文选题或评估题材、写大纲与正文、改稿去 AI 味、验收开篇黄金三章、诊断连载掉量或决定是否切书时使用；覆盖 15 维立项命中率（含番茄等平台的赛道与追读判定）、四窗口开篇评分卡、六台账防吃书、红蓝对抗审稿与 11 项数据诊断。不适用于短剧分镜出片、封面作图、PPT/文档排版、学术写作与新闻稿。"
 description_zh: "把中文长篇网文做成可验收的流水线：动笔前算立项命中率，开篇按四窗口与 100 分卡验收，连载用六台账防吃书，掉量用根因树定位。判据可失败、判不了就报 skipped；零依赖、纯本地、断网可用。"
 description_en: "A falsifiable, offline-first pipeline for Chinese long-form web fiction: 15-dimension pre-writing hit-rate scoring, a four-window opening scorecard, six continuity ledgers, red/blue adversarial review, and 11-metric retention diagnosis. Zero runtime dependencies."
 examples_zh:
@@ -15,7 +15,7 @@ examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
   - "Diagnose a readership drop with the root-cause tree"
-version: 0.3.0
+version: 0.3.1
 author: "liuhaolong16"
 license: MIT
 allowed-tools: Bash,Read,Write,Glob,Grep
