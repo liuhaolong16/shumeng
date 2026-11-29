@@ -56,6 +56,8 @@
     "lint": "node bin/shumeng.mjs lint",
     "build:store": "node tools/build-store-package.mjs",
     "validate:store": "node tools/validate-store-package.mjs",
+    "build:free": "node tools/build-free-package.mjs",
+    "validate:free": "node tools/validate-free-package.mjs",
     "release:check": "node tools/validate-store-package.mjs --all"
   },
   "keywords": [

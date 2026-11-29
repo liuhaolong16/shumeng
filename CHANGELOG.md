@@ -3,6 +3,17 @@
 > **路径说明**：本记录里的 `tools/` `test/` `docs/` `dist/` 及顶层营销文件均指**开源仓**，**不在上架包内**；本文件是开发者变更记录，不供买家按路径找文件。
 > **时效**：下方各条里的定价、测试条数、哈希都是当时的历史快照，勿引用为当前值；当前定价以 `data/license-tiers.json` 的 `pricing` 为准，当前上架包以 `dist/HANDOFF-FACTS.json` 的 `facts.zip.sha256` 为准。
 
+## 0.3.1 补记 · 2026-11-29 18:58（新增免费先行版资产）
+
+> 完整版判据、阈值、CLI、目录结构**均未改**；新增的是第二个独立资产，付费包 zip 单独重建仅因本文档与 PUBLISHING.md 变更。
+
+- **起因**：平台要求账号下先有一个已过审资产才能发布付费技能。按用户指令做一个「砍掉部分功能」的免费版先过审拿资格。
+- **新增** `tools/build-free-package.mjs`：从完整包 `dist/store/shumeng/` 裁剪出 `shumeng-free/0.1.0`。**真裁剪而非文案隐藏**：从 `bin/shumeng.mjs` 的 COMMANDS 表与 help 文案中移除 11 个命令（check / diagnose / tracks / measure / lint / trace / review / db / contracts / examples / knowledge），运行时调用返回「未知命令」exit 2；保留 7 个（doctor / stages / hitrate / opening / gates / version / help）与全部 10 条判据。
+- **移除付费交付物**：COMMERCIAL.md、PROVENANCE.md、references/monetization.md、references/ref-monetization.md；SKILL.md / README.md / CHANGELOG.md / package.json 全部重写为免费版口径。无 ¥6 / ¥9 / 付费措辞。
+- **新增** `tools/validate-free-package.mjs`（20 条平台视角验货门：ZIP 中央目录结构、九字段 frontmatter、真裁剪行为、doctor/gates/selfcheck 自证、无付费承诺、哈希对拍）与 `test/free-package.test.mjs`（5 测试，含 strip 函数负控）。`package.json` 加 `build:free` / `validate:free`。
+- **验收**：免费包 194 文件、两级目录、1,115,486 B，sha256 `12569e55…`（以 `dist/BUILD-MANIFEST-free.json` 为准）；两次构建逐字节一致；验货门 20 pass / 0 fail；`npm test` **183/183**。
+- `PUBLISHING.md` §0 路线图补入免费版前置步骤，新增 §0.5 对照表与操作纪律（过审后不要下架免费资产）。
+
 ## 0.3.1 补记 · 2026-11-29 18:48（纠正付费顺序：先入驻再发布，免费不能转付费）
 
 > 与下方 `0.3.1` 同版本：判据、阈值、CLI、能力清单、**上架包均未改**；改的是开发者手册里的平台流程口径。
