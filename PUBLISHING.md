@@ -38,7 +38,7 @@ npm run release:check       # 字段级校验：PASS 才能上传
 ```
 
 `release:check` 会输出三级计数（pass / warn / fail）并写 `dist/VALIDATION-REPORT.json`。
-**任何 fail 都会 exit 1**，把报告修到 `fail: 0` 再上传。当前基线：`pass 63 / warn 0 / fail 0`。
+**任何 fail 都会 exit 1**，把报告修到 `fail: 0` 再上传。基线不在文档里写死：以 `verify-handoff.mjs --full` 输出的三级计数与 `dist/VALIDATION-REPORT.json` 为准。
 
 产物清单：
 
