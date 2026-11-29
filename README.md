@@ -92,7 +92,7 @@ tools/       构建、校验、三仓同步、第三方审计
 | 差异 | 源码自取、可改、可自行部署 | 云端运行、加密防复制、免安装、随平台更新 |
 
 ```bash
-npm run build:store       # 生成 dist/shumeng/ 与 dist/shumeng-0.3.0.zip
+npm run build:store       # 生成 dist/shumeng/ 与 dist/shumeng-0.3.1.zip
 npm run release:check     # 字段级校验（FAIL 即 exit 1）
 ```
 
@@ -121,7 +121,7 @@ npm run release:check     # 字段级校验（FAIL 即 exit 1）
 
 ## 工程门禁
 
-`npm test`（151 项）→ `npm run doctor` → `npm run lint`（C 级阻断）→ `npm run measure`（两次输出逐字节一致）→ `npm pack` 干净目录安装 → `npm run build:store` → `npm run release:check`。
+`npm test`（156 项）→ `npm run doctor` → `npm run lint`（C 级阻断）→ `npm run measure`（两次输出逐字节一致）→ `npm pack` 干净目录安装 → `npm run build:store` → `npm run release:check`。
 CI 在 Ubuntu / Windows / macOS × Node 20.11 / 22 上跑前四步，再由独立作业跑上架包校验。
 
 ## 与 AIGC 插件的关系

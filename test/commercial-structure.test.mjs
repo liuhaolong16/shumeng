@@ -86,7 +86,7 @@ test('随包商业化文档：付费不是功能分层，且不宣称未实现�
   // 结构化 covers 与文档口径对拍：文档改回去了、数据没改也必须红
   const tiers = JSON.parse(read('data/license-tiers.json'))
   const claims = tiers.tiers.store.covers.join(' ') + ' ' + tiers.tiers.free.covers.join(' ')
-  for (const bogus of ['批量', '团队', '断点续跑', '深度数据诊断', '官方模板']) {
+  for (const bogus of ['批量', '团队', '断点续跑', '深度数据诊断', '官方模板', '官方问题响应', '随平台推送更新']) {
     assert.doesNotMatch(claims, new RegExp(bogus), `covers 出现未实现能力宣称：${bogus}`)
   }
 })

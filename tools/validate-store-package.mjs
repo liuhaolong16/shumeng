@@ -136,6 +136,38 @@ const missing = checked.filter((r) => !fs.existsSync(path.join(PKG_DIR, r)))
 check('SKILL.md 引用的包内路径全部存在', missing.length === 0, `${checked.length} 条引用 / 缺失：${missing.join(', ') || '无'}`)
 check('references/INDEX.md 存在且非空', (() => { const p = path.join(PKG_DIR, 'references/INDEX.md'); return fs.existsSync(p) && fs.statSync(p).size > 200 })())
 
+/* ── 5b. 随包根物料引用可达（上一轮门禁盲区） ──
+   SKILL.md 之外的合规物料同样会到买家手里。规则：反引号里带扩展名的路径，
+   若包内不存在，则同一行必须标注「开源仓 / 不在本包 / 源仓」等；
+   CHANGELOG 是开发者记录，允许用文件头「路径说明」整份豁免。 */
+const ROOT_DOCS = ['COMMERCIAL.md', 'PROVENANCE.md', 'NOTICE.md', 'README.md', 'SECURITY.md', 'CHANGELOG.md']
+const DOC_PATH_RE = /`([A-Za-z0-9_./一-龥-]+\.(?:md|mjs|json|yaml|yml))`/g
+const DOC_ANN_RE = /开源仓|不在本包|不在包内|不在上架包|源仓|不随包|不在本上架包/
+const dangling = []
+for (const f of ROOT_DOCS) {
+  const fp = path.join(PKG_DIR, f)
+  if (!fs.existsSync(fp)) continue
+  const lines = fs.readFileSync(fp, 'utf8').split('\n')
+  const header = lines.slice(0, 12).join('\n')
+  const headerScope = /路径说明/.test(header) && /开源仓|不在/.test(header)
+  lines.forEach((line, i) => {
+    for (const m of line.matchAll(DOC_PATH_RE)) {
+      if (fs.existsSync(path.join(PKG_DIR, m[1]))) continue
+      if (DOC_ANN_RE.test(line) || headerScope) continue
+      dangling.push(`${f}:${i + 1} → ${m[1]}`)
+    }
+  })
+}
+check('随包根物料：悬空路径全部显式标注开源仓', dangling.length === 0, `${ROOT_DOCS.length} 份文档 / 未标注 ${dangling.length} 处：${dangling.slice(0, 8).join(' | ') || '无'}`)
+
+/* ── 5c. 商用说明的可信度：有版本、有可复跑验收、无空头承诺 ── */
+const commercialText = fs.existsSync(path.join(PKG_DIR, 'COMMERCIAL.md'))
+  ? fs.readFileSync(path.join(PKG_DIR, 'COMMERCIAL.md'), 'utf8') : ''
+const versionRe = new RegExp(`版本 ${VERSION.replace(/\./g, '\\.')}`)
+check('COMMERCIAL.md 标注版本与 ¥9 买断', versionRe.test(commercialText) && /¥9 一次性买断/.test(commercialText))
+check('COMMERCIAL.md 含可复跑的验收章节', /## 验收/.test(commercialText) && /node scripts\/shumeng\.mjs doctor/.test(commercialText))
+check('COMMERCIAL.md 无无条款支撑的承诺', !/官方问题响应|约定责任上限与售后边界|更新随平台推送/.test(commercialText))
+
 /* ── 6. 安全与版权 ── */
 const SECRET_RE = /(github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/g
 const ABS_RE = /([A-Za-z]:\\(Users|home|AIGC|workbudy)|(?:^|\s)\/Users\/|(?:^|\s)\/home\/[a-z])/gm

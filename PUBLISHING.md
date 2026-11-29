@@ -1,6 +1,6 @@
 # 上架与变现手册（WorkBuddy 开放平台）
 
-> 结论先行：**本地交付已经完成，可直接上传的 zip 在 `dist/shumeng-0.3.0.zip`**。
+> 结论先行：**本地交付已经完成，可直接上传的 zip 在 `dist/shumeng-0.3.1.zip`**。
 > 但「注册认证 / 上传 / 实名 / 微信签约 / 收款」都发生在你的真实账号上，**必须由你本人操作**，我不会代登录或代提交。
 > 本文流程基于 2026-11-29 的公开信息整理，**以开放平台 `open.workbuddy.cn` 最新政策为准**。
 
@@ -32,8 +32,8 @@
 
 ```bash
 cd <你的 clone 目录>/shumeng
-npm test                    # 151 项，含负控、打包面、同源商业结构与定价合规检查
-npm run build:store         # 生成 dist/shumeng/ 与 dist/shumeng-0.3.0.zip
+npm test                    # 156 项，含负控、打包面、同源商业结构与定价合规检查
+npm run build:store         # 生成 dist/shumeng/ 与 dist/shumeng-0.3.1.zip
 npm run release:check       # 字段级校验：PASS 才能上传
 ```
 
@@ -44,7 +44,7 @@ npm run release:check       # 字段级校验：PASS 才能上传
 
 | 文件 | 用途 |
 |---|---|
-| `dist/shumeng-0.3.0.zip` | **要上传的就是它**（198 个文件，约 1.1 MiB，两级目录；含 `COMMERCIAL.md` / `PROVENANCE.md`） |
+| `dist/shumeng-0.3.1.zip` | **要上传的就是它**（198 个文件，约 1.1 MiB，两级目录；含 `COMMERCIAL.md` / `PROVENANCE.md`） |
 | `dist/store/shumeng/` | zip 的解包形态，便于人工抽查 |
 | `dist/BUILD-MANIFEST.json` | 每个文件的 sha256 + zip sha256，可复算 |
 | `dist/VALIDATION-REPORT.json` | 校验明细，含每条检查的结论 |
@@ -78,7 +78,7 @@ npm run release:check       # 字段级校验：PASS 才能上传
 
 ## 4. 上传与审核
 
-1. 进入开放平台 → **技能发布管理** → 上传 `dist/shumeng-0.3.0.zip`。
+1. 进入开放平台 → **技能发布管理** → 上传 `dist/shumeng-0.3.1.zip`。
 2. 填写商品信息（**直接抄 `docs/store/01-listing.md`**，根目录 `listing.md` 是等价快速入口）：适合谁 / 交什么材料 / 拿到什么结果 / 有哪些限制。
    - 建议配一张「`check` 输出四态 JSON」的结果图，比堆「全能 / 专业 / 高效」管用。
    - 展示描述用 `SKILL.md` 的 `description_zh` / `description_en`；「试试这样用」用 `examples_zh` / `examples_en`。
