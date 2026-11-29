@@ -290,6 +290,12 @@ function buildFlatReferences() {
 /** 生成上架版 SKILL.md：复用合规 frontmatter，改写分发相关段落 */
 function buildSkillMd() {
   let text = fs.readFileSync(path.join(REPO, 'SKILL.md'), 'utf8')
+  // 源仓 SKILL.md 会与 aigc-plugin 插件副本逐字节对齐（防漂移门 sync-shumeng-source）。
+  // 因此「不随包分发的工具」只在**上架版**标注，源仓保留真实路径，不制造跨仓漂移。
+  text = rewrite(text, [[
+    '`tools/validate-store-package.mjs` 会对拍 id 集合',
+    '开源仓 `tools/validate-store-package.mjs`（**不在本上架包内**）会对拍 id 集合',
+  ]], '上架版 SKILL.md')
   const marker = '## 12. 出典（vendor/）'
   if (!text.includes(marker)) throw new Error('SKILL.md 缺少「## 12. 出典」锚点，无法生成上架版')
   text = text.split(marker)[0]

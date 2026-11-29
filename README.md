@@ -89,7 +89,7 @@ tools/       构建、校验、三仓同步、第三方审计
 | 拿到什么 | 完整源码、CLI、测试、CI | 合规 zip：`SKILL.md` + `references/` + `scripts/` + `templates/` |
 | 怎么用 | `git clone` / `npm i` / `npx shumeng` | 市场安装，AI 直接调用 |
 | 判据能力 | 全部 | 全部，**不阉割** |
-| 差异 | 源码自取、可改、可自行部署 | 云端运行、加密防复制、免安装、随平台更新 |
+| 差异 | 源码自取、可改、可自行部署 | 云端运行、加密防复制、免安装；更新经平台下发，不承诺频率与期限 |
 
 ```bash
 npm run build:store       # 生成 dist/shumeng/ 与 dist/shumeng-0.3.1.zip
