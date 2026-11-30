@@ -1,7 +1,7 @@
 ---
 name: shumeng-en
 display_name: "ShuMeng · Chinese Web Novel Engine"
-description: "English mirror of SKILL.md for npm consumers. Use when working on Chinese long-form web fiction: premise scoring, opening-chapter acceptance, continuity ledgers, revision, and retention diagnosis. Not for storyboarding, cover art, or academic writing."
+description: "English mirror of SKILL.md for npm consumers. Use when working on Chinese long-form web fiction: new-book setup, premise and title scoring, outlines and chapter specs, character cards, worldbooks, foreshadowing ledgers, drafting and continuation, de-AI-tone revision, golden-three-chapters acceptance, and retention-drop diagnosis. Covers a 15-dimension hit-rate model (Fanqie / Qimao / Qidian / Jinjiang platform profiles), a four-window 100-point opening scorecard, six continuity ledgers, red/blue adversarial review, layered AI-trace detection, and an 11-metric root-cause tree. Falsifiable gates, offline-first, zero runtime dependencies, no model calls inside this package. Not for storyboarding, cover art, image/video generation, PPT/doc layout, or academic writing."
 version: 0.3.2
 author: "liuhaolong16"
 license: MIT
