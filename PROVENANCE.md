@@ -1,6 +1,6 @@
 # 来源与吸收台账（PROVENANCE）
 
-> **版本 0.3.2　｜　更新日期 2026-11-30**
+> **版本 0.3.3　｜　更新日期 2026-11-30**
 > 与绘卷 `huijuan` 同源（其台账 `huijuan/PROVENANCE.md` 属**开源仓外部文件，不在本包**）：逐条登记「许可状态 / 是否复制原文 / 是否随包」，缺一列视为未登记。
 > **路径说明**：本文件随上架包分发。凡标注「开源仓」/「不在本包」的路径只存在于 GitHub 仓库；未标注的路径在包内均可直接打开。
 > 完整的方法论落点、改造与弃用理由见 `references/source-map.md`；第三方署名见 `NOTICE.md`。
@@ -31,7 +31,7 @@
 在上架包根目录（Node ≥ 20.11）：
 
 ```bash
-node scripts/shumeng.mjs doctor      # ok:true / version 0.3.2 / corpus 4 篇 / 无私有语料
+node scripts/shumeng.mjs doctor      # ok:true / version 0.3.3 / corpus 4 篇 / 无私有语料
 node scripts/selfcheck.mjs           # ok:true / 包结构与引用可达
 ```
 

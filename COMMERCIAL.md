@@ -1,6 +1,6 @@
 # 商用授权说明（Commercial License，可选）
 
-> **版本 0.3.2　｜　定价 ¥6 一次性买断　｜　更新日期 2026-11-30**
+> **版本 0.3.3　｜　定价 ¥6 一次性买断　｜　更新日期 2026-11-30**
 > 与绘卷 `huijuan` **同源同构**：`LICENSE`（MIT）+ `NOTICE.md` + `PROVENANCE.md` + 本文件 + 开源仓 `docs/store/` 四件套（**不在本包**）。
 > **路径说明**：本文件随上架包分发。凡标注「开源仓」或「不在本包」的路径只存在于 GitHub 仓库，**买家在本包内找不到**；未标注的路径在包内均可直接打开。
 > 开源许可见 `LICENSE`（标准 MIT，GitHub 可识别）。本文件只说明**可选的**付费形态，不改变 MIT 的任何条款。
@@ -64,7 +64,7 @@ MIT 已经允许商用、修改、再分发，**不需要额外付费**。唯一
 在上架包根目录执行（Node ≥ 20.11）：
 
 ```bash
-node scripts/shumeng.mjs doctor      # 期望 ok:true / version 0.3.2 / corpus 4 篇
+node scripts/shumeng.mjs doctor      # 期望 ok:true / version 0.3.3 / corpus 4 篇
 node scripts/selfcheck.mjs           # 期望 ok:true
 node scripts/shumeng.mjs help        # 命令表；开源仓等价入口是 bin/shumeng.mjs
 ```

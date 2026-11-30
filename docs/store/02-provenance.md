@@ -1,6 +1,6 @@
 # 第三方与来源清单（销售物料 · 交法务版）
 
-> **版本 0.3.2　｜　定价 ¥6 一次性买断　｜　更新日期 2026-11-30**
+> **版本 0.3.3　｜　定价 ¥6 一次性买断　｜　更新日期 2026-11-30**
 > 与绘卷 `docs/store/02-provenance.md` 同源。顶层台账见 `PROVENANCE.md`，逐条方法论落点见 `references/source-map.md`。
 > 本清单是**事实登记与处置说明，不构成法律意见**；涉及第三方权利的独立判断由使用方自行完成。
 
@@ -38,7 +38,7 @@
 **在上架包根目录**（Node ≥ 20.11，无需源码）：
 
 ```bash
-node scripts/shumeng.mjs doctor      # ok:true / version 0.3.2 / corpus 4 篇 / 0 篇私有语料
+node scripts/shumeng.mjs doctor      # ok:true / version 0.3.3 / corpus 4 篇 / 0 篇私有语料
 node scripts/selfcheck.mjs           # ok:true / 目录深度、引用可达、无密钥
 node scripts/shumeng.mjs help        # 命令表
 ```
