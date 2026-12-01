@@ -294,6 +294,24 @@ const COMMANDS = {
     return out(res, board.status === 'ok' ? 0 : 1)
   },
 
+  /* 0.4.2：族谱与跨代校验（只读；--write 才写 lineage.json） */
+  async lineage() {
+    const { buildLineage, renderLineageMarkdown, renderLineageMermaid } = await core()
+    const dir = path.resolve(opts.root || opts.book || process.cwd())
+    const board = buildLineage({ dir, minParentGap: Number(opts['min-gap'] || 12) || 12 })
+    const res = {
+      book: path.basename(dir),
+      ...board,
+      mermaid: renderLineageMermaid(board),
+      text: renderLineageMarkdown(board),
+    }
+    if (opts.write === 'true' && board.status !== 'skipped') {
+      fs.writeFileSync(path.join(dir, 'lineage.json'), JSON.stringify(board, null, 2), 'utf8')
+      res.written = 'lineage.json'
+    }
+    return out(res, board.status === 'skipped' ? 1 : board.status === 'fail' ? 1 : 0)
+  },
+
   async diagnose() {
     const { diagnose } = await core()
     let metrics = null
@@ -539,6 +557,7 @@ const COMMANDS = {
       '  board       爽点导演板（四幕 + 六块章型积木 + 断章钩子三选一；--form transition 排过渡章）',
       '  styles      风格法则包（--action list/show/check；--platform 番茄 看命中哪几包）',
     '  progress    进度看板（章进度/纯字数/逾期伏笔/缺席角色/下一步；--write 落 PROGRESS.md）',
+    '  lineage     族谱（亲属边→世代分层；查同人多父/代际环/父龄不足/同代年龄差）',
       '  diagnose    数据诊断（11 指标 / 根因树 / 修复七步，只出建议）',
       '  tracks      赛道雷达（男 14 / 女 9，热度三态）',
       '  measure     技能体检量表（体积 / 行数 / 负向密度 / 可发布面，确定性 JSON）',

@@ -8,7 +8,7 @@
  * 命名冲突的地方显式别名（例如 platforms 与 prose-meter 都有 RULES）。
  */
 
-export const CORE_VERSION = '0.4.1'
+export const CORE_VERSION = '0.4.2'
 
 /* ── 阶段机 / 字段注册表 ── */
 export {
@@ -146,6 +146,18 @@ export {
   buildProgressBoard,
   renderProgressMarkdown,
 } from './progress-board.mjs'
+
+/* 0.4.2：族谱与跨代校验（亲属边 → 世代分层 + 四条跨代判据） */
+export {
+  LINEAGE_SCHEMA,
+  PARENT_UP,
+  PARENT_DOWN,
+  SPOUSE,
+  KIN_OTHER,
+  buildLineage,
+  renderLineageMermaid,
+  renderLineageMarkdown,
+} from './lineage.mjs'
 
 /* ── 风格法则包（六个口吻的必做/禁做；只引用 profile 名，不复制阈值） ── */
 export {

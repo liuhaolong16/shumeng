@@ -13,7 +13,7 @@ examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
   - "Board chapter 12's four-act beats and give me three ending hooks"
-version: 0.4.1
+version: 0.4.2
 author: "liuhaolong16"
 allowed-tools: Bash,Read,Write,Glob,Grep
 disable-model-invocation: false
@@ -117,6 +117,7 @@ license: MIT
 | 这一章怎么排节拍、章尾留什么钩子 | `board`（四幕 + 六块章型积木 + 断章钩子三选一；过渡章加 `--form transition`） |
 | 按哪个口吻写 / 这段太 AI 味 | `styles`（六套法则包；`--platform 番茄` 看这本书命中哪几包） |
 | 这本书写到哪了 / 下一章先写什么 / 这轮复盘复查什么 | `progress`（章进度+纯字数+逾期伏笔+缺席角色+可执行下一步；`--write` 落 `PROGRESS.md`） |
+| 家族族谱 / 谁是谁的父辈 / 父子年龄差对不对 / 有没有两个爹 | `lineage`（亲属边→世代分层；查同人多父、代际环、父龄不足、同代年龄差；出 Mermaid） |
 | 改稿 / 去 AI 味 / 审稿 | `modules/10-qa-gates.md` |
 | 投稿前自检 / 发出去 | `modules/11-deliver.md` |
 | 上线后掉量 / 要不要切书 | `modules/12-platform.md` → `diagnose` |
@@ -135,6 +136,7 @@ node bin/shumeng.mjs board    --root <书> --chapter 3    # 爽点导演板（�
 node bin/shumeng.mjs styles   --action check             # 六套法则包自检（缺包/死链/空承诺即 exit 1）
 node bin/shumeng.mjs progress --root <书>                # 进度看板：章进度/纯字数/逾期伏笔/下一步（默认不写盘）
 node bin/shumeng.mjs progress --root <书> --write        # 落 PROGRESS.md（人读看板，可反复重生成）
+node bin/shumeng.mjs lineage  --root <书>                # 族谱：世代分层 + 四条跨代判据（默认不写盘）
 node bin/shumeng.mjs check    --root <书>           # 跑全部门，输出四态
 node bin/shumeng.mjs diagnose --root <书>           # 数据诊断（只出建议）
 node bin/shumeng.mjs db rebuild --root <书库>       # 重建派生索引
@@ -208,7 +210,23 @@ node bin/shumeng.mjs progress --root <书目录> [--text] [--write]
 - 判据可失败：无 `chapters/` 或 `outline.json` → `skipped`（exit 1，**不算通过**）；缺章跳号必须点名；逾期伏笔必须进复盘清单。
 - **分工写死**：书梦只产**文件**；「跨会话记住进度」归宿主（goal / handoff 账本）。书梦不内置持久状态，也不做定时。
 
+## 13.2 0.4.2：族谱与跨代校验
+
+关系图原来只能存「亲属」边（`type: 亲属`），**存不下辈分**——谁是谁的父辈、在第几代、父子年龄差对不对，全都判不了。家族流/宅斗/玄幻里最典型的硬伤恰恰是跨代的。
+
+```
+node bin/shumeng.mjs lineage --root <书目录> [--text] [--write] [--min-gap 12]
+```
+
+- 读 `relation_graph.json` 的边 + `characters/*.json` 的 `gender`/`age`，亲子边按类型词定向（`父/母/父子/父女/母子/母女` 父辈在前，`子/女/儿子/女儿` 反向），「无父节点 = 第 0 代」BFS 推世代。
+- **四条判据**：①同一人两位父/两位母 → fail；②代际环 → fail；③父子年龄差 < `--min-gap`（默认 12）→ fail；④同代年龄差 ≥25 岁（疑似辈分标错）→ warn。
+- **判不了必须显形**：无 `relation_graph.json`、或只有「亲属」等定不出方向的边 → `skipped`（exit 1，**不算通过**）；两侧年龄都缺 → 计 `ageSkipped`，不当作 pass 依据。
+- 产物：`--text` 人读报告、`--write` 写 `lineage.json`、机读里带 `mermaid` 谱系图。
+- **只读**：不改 `relation_graph.json`、不改角色卡——发现的问题由人决定怎么改。
+
 ## 14. 版本记录
+
+- **0.4.2**（2026-12-01）补「族谱与跨代校验」：关系图能存亲属边却存不下辈分，家族流/宅斗/玄幻的典型硬伤（同人两个爹、父子差 8 岁、代际环）全都判不了。新增 `core/lineage.mjs` + `lineage` 命令——亲子边定向 → 世代 BFS → 四条判据（同人多父 / 代际环 / 父龄不足 / 同代年龄差过大），出 Mermaid 谱系图；判不了（无图、方向定不出、两侧年龄缺）一律 `skipped` 不计通过。测试 10 条断言 / 6 条负控。
 
 - **0.4.1**（2026-12-01）补「长期跟进」这一段（此前整段缺失，是能力清单里唯一真缺的一类）：新增 `core/progress-board.mjs` + `progress` 命令——读 `outline.json` / `chapters/` / `clues_foreshadow.json` / `characters/`，产出章进度、纯字数、逾期伏笔、未收线索、缺席角色、**可执行的第一步**与四项复盘清单；`--write` 才落 `PROGRESS.md`。字数口径与宿主 `chapterStats` 的 `pureCount` 逐字符一致（`stripMarkup` 去注释/代码块/标题行/「本章完」）。四条判据可失败：无正文/无大纲 → `skipped`、缺章跳号必须点名、逾期伏笔进清单、缺席角色进清单。**跨会话记忆归宿主**（goal / handoff 账本），书梦只产文件、不内置持久状态。测试 11 条断言、7 条负控。
 - **0.4.0**（2026-12-01）补「写之前」这一侧：①`core/beat-board.mjs` + `board` 命令（四幕 + 六块章型积木 + 断章钩子三选一，四条结构判据可失败）；②`core/opening-brief.mjs` + `opening --brief`（8 分项折 5 维，缺失记 null）；③`styles/` 六套法则包 + `core/style-pack.mjs` + `styles` 命令（只引用 profile 名，不复制阈值）。三支测试共 30 条断言、9 条负控。**判据阈值与既有 10 条判据 id 均未改。**
