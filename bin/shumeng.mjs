@@ -275,6 +275,25 @@ const COMMANDS = {
     return out(res, board.check.pass ? 0 : 1)
   },
 
+  /* 0.4.1：进度看板（长期跟进）。默认只打印 JSON；--text 人读；--write 才落 PROGRESS.md */
+  async progress() {
+    const { buildProgressBoard, renderProgressMarkdown } = await core()
+    const dir = path.resolve(opts.root || opts.book || process.cwd())
+    const board = buildProgressBoard({
+      dir,
+      lookahead: Number(opts.lookahead || 2) || 2,
+      absentSpan: Number(opts['absent-span'] || 5) || 5,
+    })
+    const res = { book: path.basename(dir), ...board }
+    if (opts.write === 'true') {
+      const file = path.join(dir, 'PROGRESS.md')
+      fs.writeFileSync(file, renderProgressMarkdown(board), 'utf8')
+      res.written = 'PROGRESS.md'
+    }
+    res.text = renderProgressMarkdown(board)
+    return out(res, board.status === 'ok' ? 0 : 1)
+  },
+
   async diagnose() {
     const { diagnose } = await core()
     let metrics = null
@@ -519,6 +538,7 @@ const COMMANDS = {
       '  opening     开篇验收（四窗口 + 100 分卡 + 12 类低留存；--brief 出对外五维小卡）',
       '  board       爽点导演板（四幕 + 六块章型积木 + 断章钩子三选一；--form transition 排过渡章）',
       '  styles      风格法则包（--action list/show/check；--platform 番茄 看命中哪几包）',
+    '  progress    进度看板（章进度/纯字数/逾期伏笔/缺席角色/下一步；--write 落 PROGRESS.md）',
       '  diagnose    数据诊断（11 指标 / 根因树 / 修复七步，只出建议）',
       '  tracks      赛道雷达（男 14 / 女 9，热度三态）',
       '  measure     技能体检量表（体积 / 行数 / 负向密度 / 可发布面，确定性 JSON）',

@@ -13,7 +13,7 @@ examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
   - "Board chapter 12's four-act beats and give me three ending hooks"
-version: 0.4.0
+version: 0.4.1
 author: "liuhaolong16"
 allowed-tools: Bash,Read,Write,Glob,Grep
 disable-model-invocation: false
@@ -116,6 +116,7 @@ license: MIT
 | 写这一章 / 续写 / 卡文 | `modules/09-chapter.md` |
 | 这一章怎么排节拍、章尾留什么钩子 | `board`（四幕 + 六块章型积木 + 断章钩子三选一；过渡章加 `--form transition`） |
 | 按哪个口吻写 / 这段太 AI 味 | `styles`（六套法则包；`--platform 番茄` 看这本书命中哪几包） |
+| 这本书写到哪了 / 下一章先写什么 / 这轮复盘复查什么 | `progress`（章进度+纯字数+逾期伏笔+缺席角色+可执行下一步；`--write` 落 `PROGRESS.md`） |
 | 改稿 / 去 AI 味 / 审稿 | `modules/10-qa-gates.md` |
 | 投稿前自检 / 发出去 | `modules/11-deliver.md` |
 | 上线后掉量 / 要不要切书 | `modules/12-platform.md` → `diagnose` |
@@ -132,6 +133,8 @@ node bin/shumeng.mjs opening  --root <书>           # 四窗口 + 100 分卡 + 
 node bin/shumeng.mjs opening  --root <书> --brief true   # 同一份结果的对外五维小卡
 node bin/shumeng.mjs board    --root <书> --chapter 3    # 爽点导演板（四幕 + 断章钩子三选一）
 node bin/shumeng.mjs styles   --action check             # 六套法则包自检（缺包/死链/空承诺即 exit 1）
+node bin/shumeng.mjs progress --root <书>                # 进度看板：章进度/纯字数/逾期伏笔/下一步（默认不写盘）
+node bin/shumeng.mjs progress --root <书> --write        # 落 PROGRESS.md（人读看板，可反复重生成）
 node bin/shumeng.mjs check    --root <书>           # 跑全部门，输出四态
 node bin/shumeng.mjs diagnose --root <书>           # 数据诊断（只出建议）
 node bin/shumeng.mjs db rebuild --root <书库>       # 重建派生索引
@@ -192,8 +195,22 @@ node bin/shumeng.mjs knowledge --q 卡文             # 知识层检索（单轮
 - 五维是**投影**：不新造分，总分仍以 100 分卡为准；换算权重写在 `core/opening-brief.mjs` 的 `BRIEF_DIMS`，可复算。
 - 法则包只**引用** `style-profiles` 的档案名，不复制阈值；自定义走书目录 `styles.local.json`（只覆盖阈值），**不导入任意 md**（提示词注入面）。
 
+## 13.1 0.4.1：进度看板（长期跟进）
+
+这一段此前**整段缺失**——书梦能判一章、判一本书，但说不出「这本书写到哪、下一章先干谁、这轮复盘复查什么」。
+
+```
+node bin/shumeng.mjs progress --root <书目录> [--text] [--write]
+```
+
+- 读 `outline.json` / `chapters/` / `clues_foreshadow.json` / `characters/`，产出：章状态（ok/missing/pending）、纯字数、逾期与临近到期伏笔、未收线索、缺席角色、**可执行的第一步**、四项复盘清单。
+- **字数不另立口径**：与宿主 `chapterStats` 的 `pureCount` 逐字符一致（去注释 / 代码块 / 标题行 / 「本章完」，再只数汉字字母数字）。
+- 判据可失败：无 `chapters/` 或 `outline.json` → `skipped`（exit 1，**不算通过**）；缺章跳号必须点名；逾期伏笔必须进复盘清单。
+- **分工写死**：书梦只产**文件**；「跨会话记住进度」归宿主（goal / handoff 账本）。书梦不内置持久状态，也不做定时。
+
 ## 14. 版本记录
 
+- **0.4.1**（2026-12-01）补「长期跟进」这一段（此前整段缺失，是能力清单里唯一真缺的一类）：新增 `core/progress-board.mjs` + `progress` 命令——读 `outline.json` / `chapters/` / `clues_foreshadow.json` / `characters/`，产出章进度、纯字数、逾期伏笔、未收线索、缺席角色、**可执行的第一步**与四项复盘清单；`--write` 才落 `PROGRESS.md`。字数口径与宿主 `chapterStats` 的 `pureCount` 逐字符一致（`stripMarkup` 去注释/代码块/标题行/「本章完」）。四条判据可失败：无正文/无大纲 → `skipped`、缺章跳号必须点名、逾期伏笔进清单、缺席角色进清单。**跨会话记忆归宿主**（goal / handoff 账本），书梦只产文件、不内置持久状态。测试 11 条断言、7 条负控。
 - **0.4.0**（2026-12-01）补「写之前」这一侧：①`core/beat-board.mjs` + `board` 命令（四幕 + 六块章型积木 + 断章钩子三选一，四条结构判据可失败）；②`core/opening-brief.mjs` + `opening --brief`（8 分项折 5 维，缺失记 null）；③`styles/` 六套法则包 + `core/style-pack.mjs` + `styles` 命令（只引用 profile 名，不复制阈值）。三支测试共 30 条断言、9 条负控。**判据阈值与既有 10 条判据 id 均未改。**
 - **0.3.1**（2026-11-29）按「技能上下文经济学」做一轮信噪比迭代：删 §2 与 §7 的重复命令（命令全表唯一在 §7，§2 只留三种用法的判据）；补「库只 import `core/`，`modules/` 是给模型读的文本不是 API」这条边界；补本节。**判据、阈值、CLI 行为均未改。**
 - **0.3.0** 工业级上架改造：`description` 写清触发 / 不适用，补 `examples_zh/en`、`allowed-tools`、许可与商业结构。

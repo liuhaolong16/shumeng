@@ -8,7 +8,7 @@
  * 命名冲突的地方显式别名（例如 platforms 与 prose-meter 都有 RULES）。
  */
 
-export const CORE_VERSION = '0.4.0'
+export const CORE_VERSION = '0.4.1'
 
 /* ── 阶段机 / 字段注册表 ── */
 export {
@@ -135,6 +135,17 @@ export {
 
 /* ── 开篇 5 维摘要（既有 8 分项的投影，不新造分） ── */
 export { BRIEF_DIMS, briefOpening, renderBrief } from './opening-brief.mjs'
+
+/* 0.4.1：进度看板（长期跟进这一段；只产文件，跨会话记忆归宿主） */
+export {
+  PROGRESS_SCHEMA,
+  REVIEW_ITEMS,
+  ABSENT_SPAN_DEFAULT,
+  stripMarkup,
+  pureCount,
+  buildProgressBoard,
+  renderProgressMarkdown,
+} from './progress-board.mjs'
 
 /* ── 风格法则包（六个口吻的必做/禁做；只引用 profile 名，不复制阈值） ── */
 export {
