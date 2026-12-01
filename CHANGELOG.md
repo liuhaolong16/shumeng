@@ -3,6 +3,15 @@
 > **路径说明**：本记录里的 `tools/` `test/` `docs/` `dist/` 及顶层营销文件均指**开源仓**，**不在上架包内**；本文件是开发者变更记录，不供买家按路径找文件。
 > **时效**：下方各条里的定价、测试条数、哈希都是当时的历史快照，勿引用为当前值；当前定价以 `data/license-tiers.json` 的 `pricing` 为准，当前上架包以 `dist/HANDOFF-FACTS.json` 的 `facts.zip.sha256` 为准。
 
+## 0.4.0 · 2026-12-01（补「写之前」这一侧：导演板 / 五维 / 法则包）
+
+- **起因**：0.3.x 的能力全在**验收**（写完再判）。对照同类工作台，缺的是**写之前的骨架**：这一章四幕怎么排、章尾留哪类钩子、按哪个口吻写。
+- **新增三件**：①`core/beat-board.mjs` + `board`（四幕节拍 + 六块章型积木 + 断章钩子三选一；四条结构判据：幕数、占比和、钩子候选数、每幕信号）；②`core/opening-brief.mjs` + `opening --brief true`（8 个分项折成对外 5 维；缺分项记 `null` 并标 `partial`，不给 0 分冒充）；③`styles/` 六套法则包 + `core/style-pack.mjs` + `styles --action list|show|check`（只引用 `style-profiles` 的档案名，不复制阈值）。
+- **测试**：新增 3 支测试共 **30 条断言、9 条负控**（幕数/占比/钩子重复/无信号/缺包/死链/禁做不足/machine 空/owned 越界）。
+- **版本六处同改**：`SKILL.md` / `SKILL.en.md` / `package.json` / `manifest.yaml` / `CORE_VERSION` / 构建产物；`COMMERCIAL` `NOTICE` `PROVENANCE` `listing` `license-commercial` 的当前版本行与 `dist` 同步重建。
+- **未改**：既有 10 条判据 id 与全部阈值；`form.json` / `outline.json` schema 未变（新增字段一律 optional）；免费先行版 `shumeng-free` 仍是 `0.1.0`。
+- **上传口径**：完整版请用 `dist/shumeng-0.4.0.zip`；哈希以 `dist/BUILD-MANIFEST.json` 与 `dist/HANDOFF-FACTS.json` 的 `facts.zip.sha256` 为准。
+
 ## 0.3.3 · 2026-11-30 21:35（上架简介重写后的版本门再递增）
 
 - **起因**：`0.3.2` 包按七层关键词结构重写上架简介（`SKILL.md` description、商品页、英文镜像与元数据镜像）后，账号下已有 `0.3.2`，同号包再次无法提交，需递增版本。

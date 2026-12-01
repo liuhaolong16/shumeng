@@ -8,7 +8,7 @@
  * 命名冲突的地方显式别名（例如 platforms 与 prose-meter 都有 RULES）。
  */
 
-export const CORE_VERSION = '0.3.3'
+export const CORE_VERSION = '0.4.0'
 
 /* ── 阶段机 / 字段注册表 ── */
 export {
@@ -121,6 +121,32 @@ export {
   OPENING_MODULES,
   scoreOpening,
 } from './opening.mjs'
+
+/* ── 爽点导演板（写前填空器：四幕 + 六块章型积木 + 断章三选一） ── */
+export {
+  ACTS as BEAT_ACTS,
+  BOARD_BLOCKS,
+  SELF_CHECK as BEAT_SELF_CHECK,
+  buildBeatBoard,
+  checkBeatBoard,
+  pickHookCandidates,
+  renderBeatBoard,
+} from './beat-board.mjs'
+
+/* ── 开篇 5 维摘要（既有 8 分项的投影，不新造分） ── */
+export { BRIEF_DIMS, briefOpening, renderBrief } from './opening-brief.mjs'
+
+/* ── 风格法则包（六个口吻的必做/禁做；只引用 profile 名，不复制阈值） ── */
+export {
+  REQUIRED_PACKS as STYLE_REQUIRED_PACKS,
+  OWNERS as STYLE_OWNERS,
+  checkStylePack,
+  checkStylePacks,
+  loadProfileIds,
+  loadStylePacks,
+  pickPacks,
+  buildStyleBlock,
+} from './style-pack.mjs'
 
 /* ── 派生索引库（不是第二真相；删掉不丢信息） ── */
 export {

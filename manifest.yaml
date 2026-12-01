@@ -4,18 +4,18 @@
 name: shumeng
 display_name: "书梦 · 中文长篇网文全流程引擎"
 display_name_en: "ShuMeng · Chinese Web Novel Engine"
-description: "当用户要开新书、做网文选题与立项评估、起书名简介标签、写大纲细纲分卷与章节规划、建人物卡角色设定世界观与伏笔台账、写正文续写扩写解卡文、改稿润色去AI味降AI痕迹、验收黄金三章开篇留人、诊断连载掉量断流或决定是否切书时使用；覆盖15维立项命中率（含番茄/七猫/起点/晋江四平台赛道与追读判定）、四窗口开篇100分卡与12类低留存、六台账防吃书、红蓝对抗审稿、AI痕迹词句段章四层定位、实体对账与11项数据诊断根因树；长篇网文、短篇、单场景、知乎盐选均可验收。零运行时依赖、断网可用，判据可失败、判不了明说skipped。不适用于短剧分镜出片、封面作图、PPT/文档排版、学术写作与新闻稿；本包不调模型，正文生成走宿主或自有工具后再跑判据验收。"
-description_zh: "把中文长篇网文做成可验收流水线：动笔前算15维立项命中率，开篇按四窗口与100分卡逐条验收，连载用六台账与实体对账防吃书，掉量用11项指标根因树定位，改稿用词句段章四层定位AI痕迹。判据可失败、判不了明说skipped；零依赖纯本地、断网可用。"
-description_en: "A falsifiable, offline-first pipeline for Chinese long-form web fiction: 15-dimension pre-writing hit-rate scoring, a four-window opening scorecard, six continuity ledgers, red/blue adversarial review, and 11-metric retention diagnosis. Zero runtime dependencies."
+description: "当用户要开新书、做网文选题与立项评估、起书名简介标签、写大纲细纲分卷与章节规划、建人物卡角色设定世界观与伏笔台账、写正文续写扩写解卡文、改稿润色去AI味降AI痕迹、排单章爽点节拍与断章钩子、挑写作口吻法则、验收黄金三章开篇留人、诊断连载掉量断流或决定是否切书时使用；覆盖15维立项命中率（含番茄/七猫/起点/晋江四平台赛道与追读判定）、四窗口开篇100分卡与12类低留存（可出对外五维小卡）、爽点导演板（四幕节拍+六块章型积木+断章钩子三选一）、六套写作法则包（去AI味/番茄快节奏/起点细腻/战斗高燃/活人对话/反派压迫）、六台账防吃书、红蓝对抗审稿、AI痕迹词句段章四层定位、实体对账与11项数据诊断根因树；长篇网文、短篇、单场景、知乎盐选均可验收。零运行时依赖、断网可用，判据可失败、判不了明说skipped。不适用于短剧分镜出片、封面作图、PPT/文档排版、学术写作与新闻稿；本包不调模型，正文生成走宿主或自有工具后再跑判据验收。"
+description_zh: "把中文长篇网文做成可验收流水线：动笔前算15维立项命中率，写前用爽点导演板排四幕与断章钩子、按六套法则包定口吻，开篇按四窗口与100分卡验收（可出五维小卡），连载用六台账与实体对账防吃书，掉量用11项指标根因树定位，改稿用词句段章四层定位AI痕迹。判据可失败、判不了明说skipped；零依赖纯本地、断网可用。"
+description_en: "A falsifiable, offline-first pipeline for Chinese long-form web fiction: 15-dimension pre-writing hit-rate scoring, a four-act beat board with ending-hook candidates, six style rule packs, a four-window opening scorecard with a five-dimension summary, six continuity ledgers, red/blue adversarial review, and 11-metric retention diagnosis. Zero runtime dependencies."
 examples_zh:
   - "这个都市异能题材值不值得开书？按 15 维命中率算一遍"
   - "帮我验收黄金三章，按四窗口和 12 类低留存逐条给分"
-  - "连载数据掉了，用根因树定位是哪一层坏了"
+  - "第 12 章要打脸，帮我排四幕节拍和三个断章钩子"
 examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
-  - "Diagnose a readership drop with the root-cause tree"
-version: 0.3.3
+  - "Board chapter 12's four-act beats and give me three ending hooks"
+version: 0.4.0
 author: "liuhaolong16"
 license: MIT
 allowed-tools: Bash,Read,Write,Glob,Grep

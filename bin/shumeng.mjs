@@ -222,7 +222,7 @@ const COMMANDS = {
   },
 
   async opening() {
-    const { scoreOpening } = await core()
+    const { scoreOpening, briefOpening, renderBrief } = await core()
     const { book, base } = await loadBook(opts.root || opts.book || process.cwd())
     const r = scoreOpening({ chapters: book.chapters, title: (book.form && book.form.names && book.form.names[0]) || '' })
     const res = { book: path.basename(base), ...r }
@@ -230,7 +230,49 @@ const COMMANDS = {
       res.text = r.reason
       return out(res, 1)
     }
+    /* --brief：把 8 个分项折成对外 5 维小卡（不新造分，缺失维记 null） */
+    if (opts.brief === 'true') {
+      const b = briefOpening(r)
+      res.brief = b
+      res.text = renderBrief(b)
+      return out(res, b.partial ? 1 : r.score >= 70 ? 0 : 1)
+    }
     return out(res, r.score >= 70 ? 0 : 1)
+  },
+
+  /* 爽点导演板：写正文之前先排四幕，再挑断章钩子（书梦不生成文句） */
+  async board() {
+    const { buildBeatBoard, renderBeatBoard } = await core()
+    const { base } = await loadBook(opts.root || opts.book || process.cwd())
+    let ol = null
+    try {
+      ol = JSON.parse(fs.readFileSync(path.join(base, 'outline.json'), 'utf8').replace(/^\uFEFF/, ''))
+    } catch {
+      ol = null
+    }
+    const chs = ol && Array.isArray(ol.chapters) ? ol.chapters : []
+    const no = Number(opts.chapter || opts.no || 1)
+    const entry = chs.find((c) => Number(c.no) === no) || {}
+    const form4 = (() => {
+      try {
+        return JSON.parse(fs.readFileSync(path.join(base, 'form.json'), 'utf8').replace(/^\uFEFF/, ''))
+      } catch {
+        return {}
+      }
+    })()
+    const wordTarget = Number(opts.words || entry.wordTarget || form4.chapterChars || 0)
+    const board = buildBeatBoard({
+      chapter: no,
+      title: entry.title || '',
+      summary: [entry.title, entry.summary, ...(Array.isArray(entry.beats) ? entry.beats : [])].filter(Boolean).join(' '),
+      hookKind: entry.hookKind || entry.hook || '',
+      wordTarget,
+      form: opts.form === 'transition' ? 'transition' : 'full',
+    })
+    const res = { book: path.basename(base), ...board }
+    res.text = renderBeatBoard(board)
+    /* 结构四条不过就 exit 1：这不是建议，是排不出来 */
+    return out(res, board.check.pass ? 0 : 1)
   },
 
   async diagnose() {
@@ -283,6 +325,46 @@ const COMMANDS = {
       pick ? `\n推荐：\n${renderTrack(pick)}` : '',
     ].filter(Boolean).join('\n')
     return out(r)
+  },
+
+  /* 风格法则包：--action list|show|check（只读资产；自定义走书目录 styles.local.json，不导入任意 md） */
+  async styles() {
+    const { loadStylePacks, checkStylePacks, loadProfileIds, pickPacks, REQUIRED_PACKS } = await core()
+    const dir = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'styles')
+    const packs = loadStylePacks(dir)
+    const action = String(opts.action || 'list')
+    const repoRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+    /* 文风档案表真源在插件仓；跨仓路径按相对推导演算，不写死盘符（随包代码零本机路径是硬门） */
+    const profileFile =
+      opts.profiles ||
+      process.env.SHUMENG_STYLE_PROFILES ||
+      path.resolve(repoRoot, '..', 'aigc-plugin', 'lib', 'style-profiles.json')
+    const ids = loadProfileIds(profileFile)
+
+    if (action === 'check') {
+      const r = checkStylePacks(packs, { profileIds: ids || [] })
+      const res = { ok: r.pass, action, count: r.count, profileSource: ids ? profileFile : null, ...r }
+      res.text =
+        (r.pass ? '✓ ' : '✗ ') +
+        r.evidence +
+        (ids ? '' : '（文风档案表不可读 → profileRef 死链未校验，显形 skipped，不算通过）')
+      return out(res, r.pass ? 0 : 1)
+    }
+    if (action === 'show') {
+      const id = String(opts.id || '')
+      const one = packs.find((x) => x.id === id)
+      if (!one) return out({ ok: false, action, reason: `没有这个包：${id}（可选 ${packs.map((x) => x.id).join('/')}）` }, 1)
+      return out({ ok: true, action, pack: one })
+    }
+    const platform = String(opts.platform || '*')
+    const picked = pickPacks(packs, { platform })
+    const res = { ok: true, action, count: packs.length, platform, picked: picked.map((p) => p.id), required: REQUIRED_PACKS }
+    res.text = [
+      `风格法则包 ${packs.length} 个：`,
+      ...packs.map((p) => `- ${p.id}  ${p.name}（${p.profileRef}｜${(p.appliesTo.platforms || []).join('/')}）`),
+    ].join('\n')
+    if (platform !== '*') res.text += `\n\n平台「${platform}」命中：${picked.map((p) => p.id).join('/') || '（无）'}`
+    return out(res)
   },
 
   async db() {
@@ -434,7 +516,9 @@ const COMMANDS = {
       '  doctor      自检：版本 / 数据新鲜度 / 能力分级 / 适配器',
       '  stages      阶段机（十步）与每步产物',
       '  hitrate     立项命中率（15 维 + 否决/天花板 + 势能）',
-      '  opening     开篇验收（四窗口 + 100 分卡 + 12 类低留存）',
+      '  opening     开篇验收（四窗口 + 100 分卡 + 12 类低留存；--brief 出对外五维小卡）',
+      '  board       爽点导演板（四幕 + 六块章型积木 + 断章钩子三选一；--form transition 排过渡章）',
+      '  styles      风格法则包（--action list/show/check；--platform 番茄 看命中哪几包）',
       '  diagnose    数据诊断（11 指标 / 根因树 / 修复七步，只出建议）',
       '  tracks      赛道雷达（男 14 / 女 9，热度三态）',
       '  measure     技能体检量表（体积 / 行数 / 负向密度 / 可发布面，确定性 JSON）',

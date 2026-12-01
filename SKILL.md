@@ -2,18 +2,18 @@
 name: shumeng
 display_name: "书梦 · 中文长篇网文全流程引擎"
 display_name_en: "ShuMeng · Chinese Web Novel Engine"
-description: "当用户要开新书、做网文选题与立项评估、起书名简介标签、写大纲细纲分卷与章节规划、建人物卡角色设定世界观与伏笔台账、写正文续写扩写解卡文、改稿润色去AI味降AI痕迹、验收黄金三章开篇留人、诊断连载掉量断流或决定是否切书时使用；覆盖15维立项命中率（含番茄/七猫/起点/晋江四平台赛道与追读判定）、四窗口开篇100分卡与12类低留存、六台账防吃书、红蓝对抗审稿、AI痕迹词句段章四层定位、实体对账与11项数据诊断根因树；长篇网文、短篇、单场景、知乎盐选均可验收。零运行时依赖、断网可用，判据可失败、判不了明说skipped。不适用于短剧分镜出片、封面作图、PPT/文档排版、学术写作与新闻稿；本包不调模型，正文生成走宿主或自有工具后再跑判据验收。"
-description_zh: "把中文长篇网文做成可验收流水线：动笔前算15维立项命中率，开篇按四窗口与100分卡逐条验收，连载用六台账与实体对账防吃书，掉量用11项指标根因树定位，改稿用词句段章四层定位AI痕迹。判据可失败、判不了明说skipped；零依赖纯本地、断网可用。"
-description_en: "A falsifiable, offline-first pipeline for Chinese long-form web fiction: 15-dimension pre-writing hit-rate scoring, a four-window opening scorecard, six continuity ledgers, red/blue adversarial review, and 11-metric retention diagnosis. Zero runtime dependencies."
+description: "当用户要开新书、做网文选题与立项评估、起书名简介标签、写大纲细纲分卷与章节规划、建人物卡角色设定世界观与伏笔台账、写正文续写扩写解卡文、改稿润色去AI味降AI痕迹、排单章爽点节拍与断章钩子、挑写作口吻法则、验收黄金三章开篇留人、诊断连载掉量断流或决定是否切书时使用；覆盖15维立项命中率（含番茄/七猫/起点/晋江四平台赛道与追读判定）、四窗口开篇100分卡与12类低留存（可出对外五维小卡）、爽点导演板（四幕节拍+六块章型积木+断章钩子三选一）、六套写作法则包（去AI味/番茄快节奏/起点细腻/战斗高燃/活人对话/反派压迫）、六台账防吃书、红蓝对抗审稿、AI痕迹词句段章四层定位、实体对账与11项数据诊断根因树；长篇网文、短篇、单场景、知乎盐选均可验收。零运行时依赖、断网可用，判据可失败、判不了明说skipped。不适用于短剧分镜出片、封面作图、PPT/文档排版、学术写作与新闻稿；本包不调模型，正文生成走宿主或自有工具后再跑判据验收。"
+description_zh: "把中文长篇网文做成可验收流水线：动笔前算15维立项命中率，写前用爽点导演板排四幕与断章钩子、按六套法则包定口吻，开篇按四窗口与100分卡验收（可出五维小卡），连载用六台账与实体对账防吃书，掉量用11项指标根因树定位，改稿用词句段章四层定位AI痕迹。判据可失败、判不了明说skipped；零依赖纯本地、断网可用。"
+description_en: "A falsifiable, offline-first pipeline for Chinese long-form web fiction: 15-dimension pre-writing hit-rate scoring, a four-act beat board with ending-hook candidates, six style rule packs, a four-window opening scorecard with a five-dimension summary, six continuity ledgers, red/blue adversarial review, and 11-metric retention diagnosis. Zero runtime dependencies."
 examples_zh:
   - "这个都市异能题材值不值得开书？按 15 维命中率算一遍"
   - "帮我验收黄金三章，按四窗口和 12 类低留存逐条给分"
-  - "连载数据掉了，用根因树定位是哪一层坏了"
+  - "第 12 章要打脸，帮我排四幕节拍和三个断章钩子"
 examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
-  - "Diagnose a readership drop with the root-cause tree"
-version: 0.3.3
+  - "Board chapter 12's four-act beats and give me three ending hooks"
+version: 0.4.0
 author: "liuhaolong16"
 allowed-tools: Bash,Read,Write,Glob,Grep
 disable-model-invocation: false
@@ -114,6 +114,8 @@ license: MIT
 | 写世界书 / 人物 / 关系 / 伏笔 | `modules/03`–`06` |
 | 大纲 / 分卷 / 细纲 | `modules/07` `08` |
 | 写这一章 / 续写 / 卡文 | `modules/09-chapter.md` |
+| 这一章怎么排节拍、章尾留什么钩子 | `board`（四幕 + 六块章型积木 + 断章钩子三选一；过渡章加 `--form transition`） |
+| 按哪个口吻写 / 这段太 AI 味 | `styles`（六套法则包；`--platform 番茄` 看这本书命中哪几包） |
 | 改稿 / 去 AI 味 / 审稿 | `modules/10-qa-gates.md` |
 | 投稿前自检 / 发出去 | `modules/11-deliver.md` |
 | 上线后掉量 / 要不要切书 | `modules/12-platform.md` → `diagnose` |
@@ -127,6 +129,9 @@ node bin/shumeng.mjs doctor                         # 自检：能力分级 / �
 node bin/shumeng.mjs stages                         # 阶段机与当前缺口
 node bin/shumeng.mjs hitrate  --root <书>           # 15 维命中率 + 势能
 node bin/shumeng.mjs opening  --root <书>           # 四窗口 + 100 分卡 + 12 类低留存
+node bin/shumeng.mjs opening  --root <书> --brief true   # 同一份结果的对外五维小卡
+node bin/shumeng.mjs board    --root <书> --chapter 3    # 爽点导演板（四幕 + 断章钩子三选一）
+node bin/shumeng.mjs styles   --action check             # 六套法则包自检（缺包/死链/空承诺即 exit 1）
 node bin/shumeng.mjs check    --root <书>           # 跑全部门，输出四态
 node bin/shumeng.mjs diagnose --root <书>           # 数据诊断（只出建议）
 node bin/shumeng.mjs db rebuild --root <书库>       # 重建派生索引
@@ -136,8 +141,9 @@ node bin/shumeng.mjs knowledge --q 卡文             # 知识层检索（单轮
 ## 8. 判据总览
 
 <!-- gates:begin -->
-合计 **10** 条判据，真源在 `core/gates.mjs` 的 `SHUMENG_GATES`；逐条明细见 `references/gates-index.md`。
-每条判据都配可失败口径：样本不足报 `skipped`，不计入通过率。`tools/validate-store-package.mjs` 会对拍 id 集合，漂移即 FAIL。
+合计 **10** 条判据，真源在 `core/gates.mjs` 的 `SHUMENG_GATES`（1 个 core 实现文件）；其中有测试 4 条、**无测试 6 条**、无文档锚点 10 条。
+逐条明细见 `references/gates-index.md`；每条判据都配可失败口径——样本不足报 `skipped`，`skipped` 不计入通过率，也不冒充通过。
+`tools/validate-store-package.mjs` 会对拍 id 集合，漂移即 FAIL。
 <!-- gates:end -->
 
 ## 9. 能力分级
@@ -170,8 +176,25 @@ node bin/shumeng.mjs knowledge --q 卡文             # 知识层检索（单轮
 - 想让副本不随包分发：删掉 `package.json.files` 里 `vendor/**` 那几条即可，代码与判据不受影响。
 - 「哪条判据出自它的哪一页」见 `references/source-map.md`（采用 / 改造 / 弃用 三张表）。
 
-## 13. 版本记录
+## 13. 0.4.0 新增的三件（写前这一侧）
 
+前 0.3.x 的能力都在**验收**（写完再判）；0.4.0 补的是**写之前**。
+
+| 能力 | 入口 | 它回答什么 | 判据（会红） |
+|---|---|---|---|
+| 爽点导演板 | `board --chapter N` | 这一章四幕各写多少字、每幕必须出现什么信号、章尾用哪类钩子 | 幕数≠4（过渡章未声明）、占比和≠1、钩子候选≠3、某幕无信号 |
+| 开篇五维小卡 | `opening --brief true` | 对外沟通时的 5 个数（由 100 分卡的 8 个分项折算） | 缺分项记 `null` 并标 `partial`，**不许给 0 分冒充** |
+| 风格法则包 | `styles --action list/show/check` | 这本书按哪个口吻写：必做几条、禁做几条 | 缺包 / `profileRef` 死链 / 禁做<3 条 / `machine` 为空 |
+
+**三条纪律**：
+
+- 导演板只给**骨架与信号**，不生成文句——书梦不调模型这条不变。
+- 五维是**投影**：不新造分，总分仍以 100 分卡为准；换算权重写在 `core/opening-brief.mjs` 的 `BRIEF_DIMS`，可复算。
+- 法则包只**引用** `style-profiles` 的档案名，不复制阈值；自定义走书目录 `styles.local.json`（只覆盖阈值），**不导入任意 md**（提示词注入面）。
+
+## 14. 版本记录
+
+- **0.4.0**（2026-12-01）补「写之前」这一侧：①`core/beat-board.mjs` + `board` 命令（四幕 + 六块章型积木 + 断章钩子三选一，四条结构判据可失败）；②`core/opening-brief.mjs` + `opening --brief`（8 分项折 5 维，缺失记 null）；③`styles/` 六套法则包 + `core/style-pack.mjs` + `styles` 命令（只引用 profile 名，不复制阈值）。三支测试共 30 条断言、9 条负控。**判据阈值与既有 10 条判据 id 均未改。**
 - **0.3.1**（2026-11-29）按「技能上下文经济学」做一轮信噪比迭代：删 §2 与 §7 的重复命令（命令全表唯一在 §7，§2 只留三种用法的判据）；补「库只 import `core/`，`modules/` 是给模型读的文本不是 API」这条边界；补本节。**判据、阈值、CLI 行为均未改。**
 - **0.3.0** 工业级上架改造：`description` 写清触发 / 不适用，补 `examples_zh/en`、`allowed-tools`、许可与商业结构。
 - **0.2.0** 独立仓首发：技能 + CLI + 判据 + 知识层 + 4 篇公有领域语料。

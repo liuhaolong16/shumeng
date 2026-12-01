@@ -1,0 +1,22 @@
+{
+  "id": "fast-tomato",
+  "name": "番茄快节奏爽文",
+  "profileRef": "fast-web",
+  "appliesTo": { "platforms": ["番茄", "七猫"], "channels": ["*"] },
+  "must": [
+    "开篇 300 字内出现主角的具体麻烦（不是处境描述，是正在发生的事）",
+    "每 800–1200 字给一个小结果：打赢 / 拿到 / 知道 / 甩掉",
+    "章末留一个未解决的问题，且这个问题必须是本章新产生的",
+    "单段不超过 3 行（手机一屏可读完），长说明拆成动作或对话"
+  ],
+  "forbid": [
+    "禁以环境描写或天气开篇",
+    "禁连续两段纯心理活动",
+    "禁一场戏拖过两章还不给结果",
+    "禁在爽点爆发前插入回忆或设定说明"
+  ],
+  "machine": [
+    { "rule": "段落长度与对话占比", "check": "prose-meter:matchEmotionNarration", "owned": "shumeng" },
+    { "rule": "开篇四窗口与 12 类低留存", "check": "opening:checkWindows / detectLowRetention", "owned": "shumeng" }
+  ]
+}
