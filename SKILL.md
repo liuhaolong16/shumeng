@@ -13,7 +13,7 @@ examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
   - "Board chapter 12's four-act beats and give me three ending hooks"
-version: 0.6.3
+version: 0.6.4
 author: "liuhaolong16"
 allowed-tools: Bash,Read,Write,Glob,Grep
 disable-model-invocation: false
@@ -148,7 +148,7 @@ node bin/shumeng.mjs knowledge --q 卡文             # 知识层检索（单轮
 <!-- gates:begin -->
 合计 **10** 条判据，真源在 `core/gates.mjs` 的 `SHUMENG_GATES`（1 个 core 实现文件）；其中有测试 4 条、**无测试 6 条**、无文档锚点 10 条。
 逐条明细见 `references/gates-index.md`；每条判据都配可失败口径——样本不足报 `skipped`，`skipped` 不计入通过率，也不冒充通过。
-`tools/validate-store-package.mjs` 会对拍 id 集合，漂移即 FAIL。
+开源仓里的量具脚本（不随包）会对拍 id 集合，漂移即 FAIL。
 <!-- gates:end -->
 
 ## 9. 能力分级
@@ -181,7 +181,7 @@ v1 的六步阶段机（§4）回答「有没有写、过没过门」；v2 在�
 - **字数口径**（分母唯一在 `BUDGET_RATIO`）：故事简介 = 正文 1/100（≥500）、大纲 1/50（≥1000）、细纲 1/25、卷纲 = 本卷正文 1/10（≥3000）、章纲 = 本章正文 1/5（≥500）。卷纲内含本卷简介 500–1000 字。容忍带只压比例（0.8–1.5），不压写死的下限。
 - **工作流路由**：<8 万字且不分卷 = 短篇，卷纲整段跳过、由细纲顶上；中/长/超长篇同一套九步（超长篇每卷写完必停卷审查）。
 - **上下文路由器**（`core/context-router.mjs`）：写正文只注入本章章纲 + 前后两章章纲 + 本卷简介 + 故事简介摘段 + 本章出场人物卡与关系边 + 场景卡 + 上一章末 1000 字；其余（世界书分模块/细纲/线索/其他卷/更早正文）只给指针由 AI 按需读。换章换卷显式重置，不累积旧上下文。读者模式只给正文，不给任何设定与技能。
-- **前置拆解**（`core/planning.mjs`）：写世界书前先做九项拆解，逐项标 explicit/inferred/missing，覆盖率 ≥95% 且 missing=0 才放行，否则先问人（≤4 问）。
+- **前置拆解**（`core/planning.mjs`）：写世界书前先做九项拆解，逐项标「显式 / 推断 / 缺失」，覆盖率 ≥95% 且 missing=0 才放行，否则先问人（≤4 问）。
 - **四类审查契约**（`core/review-contract.mjs`）：卷审查（`agents/writer.md` 写作专家 + 书梦 + 卷纲 + 故事简介 + 路由器）、全文审查（`agents/writer.md` 写作专家 + 书梦 + 细纲 + 路由器）、读者（`agents/reader.md`，不注入技能）、回归（只查改坏没改坏）。打回后改完必须重过该轮审查，读者挑不出毛病才收尾。
 - **两种模式**（`core/orchestration.mjs`）：半自动每步停下给用户看；全自动一路推进，只在审查打回与收尾停。`runbook` 命令出逐步清单，`nextAction()` 给确定性下一步。
 
@@ -218,6 +218,28 @@ node bin/shumeng.mjs runbook --mode half|full --total <字数> --volumes <卷数
 | 判据与代码 | `core/` | 纯函数判据、路由器、审查执行器 |
 | 机读契约 | `contracts/` | 各产物的 JSON Schema |
 | 方法论与知识层 | `references/`、`modules/`、`knowledge/` | 平铺副本 + 原目录 |
+
+### 用户书目录里的文件（**不随包**，运行期由你生成）
+
+> 下面这些**不在本包里**——它们是读者自己那本书的产物，由本技能的命令写进书目录。包里只有生成它们的代码与判据。
+
+| 文件 / 目录 | 谁写 | 装什么 |
+|---|---|---|
+| `form.json` | 创作设定 | 类型 / 受众 / 字数 / 书名候选 |
+| `hitrate.json` | 立项 | 15 维命中率卡 |
+| `worldbook.json` | 世界书 | 八大模块 |
+| `characters/` | 角色卡 | 一角色一文件（+ 立绘） |
+| `relation_graph.json` | 关系图 | 人物节点与关系边 |
+| `clues_foreshadow.json` | 线索链与伏笔 | 埋设 / 回收 / 状态 |
+| `synopsis.json` | 故事简介 | 全书走向，1/100 字数且 ≥500 |
+| `outline.json` | 大纲 | 章级五字段（含 events） |
+| `volumes/` | 卷纲 | 一卷一文件 |
+| `chapterplans/` | 章纲 | 一章一文件 |
+| `chapters/` | 正文 | 一章一文件 |
+| `story-ledger.json` | 六台账 | 线索 / 道具 / 时间线等 |
+| `metrics.json` | 数据诊断 | 11 项后台数据 |
+| `.pipeline-state.json` | 进度 | 「我做到哪了」（唯一常驻记忆） |
+| `exports/` | 交付 | 导出的成品 |
 
 ## 12. 出典（vendor/）
 

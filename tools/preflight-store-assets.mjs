@@ -46,6 +46,9 @@ const PACKAGE_DIRS = [
   'agents', 'contracts', 'references', 'styles',
 ]
 
+/** 三态记法 / 颜色对 / 复合词里的假路径——不是资源，别误报 */
+const NOT_PATHS = new Set(['explicit', 'inferred', 'missing', 'red', 'blue', 'green', 'http', 'https'])
+
 const exists = (rel) => fs.existsSync(path.join(PKG, rel))
 
 function listDir(rel) {
@@ -75,7 +78,7 @@ for (const m of skill.matchAll(/`([^`\n]{2,120})`/g)) {
 }
 for (const tok of ticked) {
   if (!tok.includes('/')) continue // 单个文件名不属于 A 口径
-  if (/（不在本包|用户书目录|运行期生成）/.test(skill.slice(Math.max(0, skill.indexOf(tok) + tok.length), skill.indexOf(tok) + tok.length + 20))) continue
+  if (/（不在本包|用户书目录|运行期生成|不随）/.test(skill.slice(Math.max(0, skill.indexOf(tok) + tok.length), skill.indexOf(tok) + tok.length + 20))) continue
   if (tok.includes('*')) continue // 通配符交给 B 口径查目录
   if (exists(tok)) continue
   /* 区间记法（如 `modules/03`–`06`、`modules/07` `08`）不是路径：只要同目录下有 `<NN>-*` 就认。
@@ -109,6 +112,36 @@ for (const f of listDir('agents')) {
   if (!skill.includes(rel) && !skill.includes(name)) {
     problems.push({ gate: 'D-孤儿角色文件', missing: rel, fix: `SKILL.md 里点一次 ${rel}，或者别随包` })
   }
+}
+
+/* E/F. 裸路径（不带反引号也算）：平台前两次就是这么抓的——`styles`、`写作专家`。
+ * 白名单来自 SKILL.md 里**任何写了「不随包」的表格行**：那行里出现的路径视为已声明不随包。 */
+const declared = new Set()
+let inDeclaredSection = false
+for (const line of skill.split(/\r?\n/)) {
+  if (/^#{1,6}\s/.test(line)) inDeclaredSection = /不随(上架)?包/.test(line)
+  if (!inDeclaredSection) continue
+  for (const m of line.matchAll(/([a-z][a-z0-9_.-]*\/|[a-z0-9][\w.-]*\.(?:md|json|mjs|js|py|sh|ya?ml|zip))/g)) declared.add(m[1])
+}
+const bareDirs = new Set()
+for (const m of skill.matchAll(/(?:^|[^\w/`.-])([a-z][a-z0-9_-]*\/)/g)) {
+  const d = m[1]
+  if (NOT_PATHS.has(d.replace(/\/$/, ''))) continue
+  if (declared.has(d)) continue
+  if (!listDir(d).length) bareDirs.add(d)
+}
+for (const d of bareDirs) {
+  problems.push({ gate: 'E-裸目录名', missing: d, fix: `把 ${d} 加进 DIRS（若确是随包资产），或在 §11.2 表里写明「${d} 不随包」` })
+}
+const bareFiles = new Set()
+for (const m of skill.matchAll(/(?:^|[^\w/`.-])([a-z0-9][\w.-]*\.(?:md|json|mjs|js|py|sh|ya?ml|zip))\b/g)) {
+  const f = m[1]
+  if (NOT_PATHS.has(f)) continue
+  if (declared.has(f)) continue
+  if (!exists(f)) bareFiles.add(f)
+}
+for (const f of bareFiles) {
+  problems.push({ gate: 'F-裸文件名', missing: f, fix: `把它写进 §11.2 的「用户书目录里（不随包）」表，或换成年纪名称不再带扩展名` })
 }
 
 const report = {

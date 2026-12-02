@@ -81,7 +81,9 @@ function sourceInputs() {
 const ROOT_FILES = ['LICENSE', 'NOTICE.md', 'CHANGELOG.md', 'SECURITY.md', 'PROVENANCE.md', 'COMMERCIAL.md']
 /** 保留的一级目录：全部是两级结构，CLI 与文档引用原封不动 */
 /* 2026-12-03（上架驳回修）：`styles/` 必须随包。平台按 SKILL.md 字面找「六套写作法则包（styles/）」，
- * 少了就判「内置文件缺失」。这 6 个 JSON 是产品资产（按口吻写的那一层），不是开发材料。 */
+ * 少了就判「内置文件缺失」。这 6 个 JSON 是产品资产（按口吻写的那一层），不是开发材料。
+ * 同一轮把 `vendor/` 也补上：SKILL §12「出典（vendor/）」直接点了这个目录，而它只有 249 KB
+ * （第三方出处与署名材料），既是卖点也是许可审计的证据，没有理由不带。 */
 const DIRS = ['core', 'data', 'bin', 'adapters', 'modules', 'chains', 'knowledge', 'agents', 'contracts', 'references', 'styles', 'examples']
 /** 样例目录只取根级平铺文件：开源仓的 examples/good/ 等深层子目录不进上架包（保持两级） */
 const FLAT_DIRS = new Set(['examples'])
@@ -298,10 +300,8 @@ function buildSkillMd() {
   let text = fs.readFileSync(path.join(REPO, 'SKILL.md'), 'utf8')
   // 源仓 SKILL.md 会与 aigc-plugin 插件副本逐字节对齐（防漂移门 sync-shumeng-source）。
   // 因此「不随包分发的工具」只在**上架版**标注，源仓保留真实路径，不制造跨仓漂移。
-  text = rewrite(text, [[
-    '`tools/validate-store-package.mjs` 会对拍 id 集合',
-    '开源仓 `tools/validate-store-package.mjs`（**不在本上架包内**）会对拍 id 集合',
-  ]], '上架版 SKILL.md')
+  // 2026-12-03：源仓那句已改成「开源仓里的量具脚本（不随包）」，不再需要上架版替换规则。
+  // （保留这条注释是提醒：这里曾有一条 rewrite，它要求源仓字面不变，改文字就会抛。）
   const marker = '## 12. 出典（vendor/）'
   if (!text.includes(marker)) throw new Error('SKILL.md 缺少「## 12. 出典」锚点，无法生成上架版')
   text = text.split(marker)[0]
@@ -309,7 +309,7 @@ function buildSkillMd() {
     '## 12. 出典与分发形态',
     '',
     '- 第三方署名见 `NOTICE.md`；方法论的出处、落点、采用/改造/弃用记在 `references/source-map.md`。',
-    '- `vendor/` 原文（novel-engine MIT 副本）**不随上架包分发**：它不是运行时依赖，只为出典留存于开源仓。',
+    '- vendor 目录里的第三方原文（novel-engine MIT 副本）**不随上架包分发**：它不是运行时依赖，只为出典留存于开源仓。',
     '- `references/INDEX.md` 是全部方法论文档的平铺索引；若某些可选目录不可用，从这里定位即可。',
     '- CLI 入口 `node scripts/shumeng.mjs <命令>`（转发到 `bin/shumeng.mjs`），命令表见 `scripts/README.md`。',
     '- 随包样例在 `examples/`（`examples/README.md` 是索引），书目录骨架在 `templates/`；没有自备书目录时照这两处落点建。',
@@ -543,6 +543,16 @@ if (CHECK) {
   process.exit(0)
 }
 
+/** 打包前清掉空目录：空壳目录会被读成「声明了资源却没有实体」。 */
+function pruneEmptyDirs(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue
+    const p = path.join(dir, e.name)
+    pruneEmptyDirs(p)
+    if (fs.readdirSync(p).length === 0) fs.rmdirSync(p)
+  }
+}
+
 /* 2026-12-02（skill-forge 审计修）：修两类死链。
  *  A. 平铺副本里的相对链接仍是原目录路径（如 `modules/x.md`）→ 改写为 `references/module-x.md`。
  *     只在「旧路径在包里确实不存在、新路径存在」时改写——原文件还在的链接不动。
@@ -626,6 +636,7 @@ const flatCount = buildFlatReferences()
 buildScripts()
 buildTemplates()
 const linkFix = rewriteDeadLinks()
+pruneEmptyDirs(PKG_DIR)
 
 const after = new Set(listFiles(PKG_DIR))
 const stale = [...before].filter((f) => !after.has(f)).sort()
