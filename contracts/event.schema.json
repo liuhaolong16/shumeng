@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shumeng/contracts/event.schema.json",
+  "title": "事件级大纲（outline.json · events[]）",
+  "description": "吸收自 StoryWriter（arXiv:2506.16445）的事件↔事件关系机制。只取机制：不含数据集、不含模型。",
+  "type": "object",
+  "required": ["id", "summary"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^E[0-9]{1,3}$", "description": "事件 ID，形如 E01" },
+    "summary": { "type": "string", "minLength": 4, "description": "一句话说清发生了什么（写给人看，不写给模型）" },
+    "cause": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^E[0-9]{1,3}$" },
+      "description": "因事件：这些事件发生后，本事件才成立。引用必须在大纲里已登记"
+    },
+    "result": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^E[0-9]{1,3}$" },
+      "description": "果事件：本事件会导致什么。写它所在的章时要留借口，不要一次用光"
+    },
+    "chapters": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 },
+      "description": "本事件落在第几章；空数组表示还没分配（判 warn）"
+    }
+  },
+  "additionalProperties": true
+}

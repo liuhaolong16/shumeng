@@ -8,7 +8,7 @@
  * 命名冲突的地方显式别名（例如 platforms 与 prose-meter 都有 RULES）。
  */
 
-export const CORE_VERSION = '0.6.0'
+export const CORE_VERSION = '0.6.1'
 
 /* ── 阶段机 / 字段注册表 ── */
 export {
@@ -287,3 +287,13 @@ export {
   applyReviewResult,
   renderDispatch,
 } from './review-runner.mjs'
+
+/* 0.6.1：事件级大纲（吸收 StoryWriter 的事件↔事件关系机制，只取机制不引依赖） */
+export {
+  EVENT_SCHEMA,
+  EVENT_ID_RE,
+  eventEdges,
+  buildEventGraph,
+  contextForEvent,
+  renderEventGraph,
+} from './event-graph.mjs'

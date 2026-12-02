@@ -9,8 +9,10 @@ test('barrel 只暴露稳定出口', () => {
   }
 })
 
-test('阶段机：十步，且「立项」排在「设定」之前', () => {
-  assert.equal(core.NOVEL_STAGES.length, 10, '十个阶段（pitch 从「写设定」前面拆出来）')
+test('阶段机：十三步，且「立项」排在「设定」之前', () => {
+  /* 标准变更（2026-12-02）：10 → 13。九步链路新增 故事简介/卷纲/章纲 三个阶段，
+   * 它们是真阶段（有产物、有暂停点），总数必然变；顺序与首尾断言仍然成立。 */
+  assert.equal(core.NOVEL_STAGES.length, 13, '十三个阶段（pitch/form + 九步 + deliver）')
   const ids = core.NOVEL_STAGES.map((s) => s.id)
   assert.equal(ids[0], 'pitch', '第一步必须是立项')
   assert.ok(ids.includes('form') && ids.includes('chapter') && ids.includes('deliver'))

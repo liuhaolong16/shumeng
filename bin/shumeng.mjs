@@ -592,6 +592,17 @@ const COMMANDS = {
     const C = await core()
     const root = path.resolve(opts.root || process.cwd())
     /* v3：`pack --slot <id>` 按需自取——给目录之外的另一半：真把内容递过去 */
+    /* v3（0.6.1）：`pack --event <id>` —— 按事件取历史（StoryWriter 的「按当前事件压缩历史」，
+     * 我们落成确定性引用：因事件在第几章、果事件要埋到第几章，不生成摘要、不调模型）。 */
+    if (opts.event) {
+      const C0 = await core()
+      const ol = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'outline.json'), 'utf8').replace(/^\uFEFF/, '')) } catch { return null } })()
+      const events = (ol && Array.isArray(ol.events)) ? ol.events : []
+      const ctx = C0.contextForEvent(events, String(opts.event))
+      console.log(JSON.stringify(ctx, null, 2))
+      return
+    }
+
     if (opts.slot) {
       const slot = String(opts.slot)
       const no = Number(opts.no) || 0
@@ -670,6 +681,24 @@ const COMMANDS = {
   },
 
   /** 标签索引：场景 / 人物 / 线索 → 章号，供按需调取。 */
+  /** v3（0.6.1）：事件级大纲体检 —— 引用存在？成环？事件落章了没？ */
+  async events() {
+    const C = await core()
+    const root = path.resolve(opts.root || process.cwd())
+    const ol = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'outline.json'), 'utf8').replace(/^\uFEFF/, '')) } catch { return null } })()
+    let plans = []
+    try {
+      const dir = path.join(root, 'chapterplans')
+      plans = fs.readdirSync(dir).filter((f) => /\.json$/i.test(f)).map((f) => {
+        try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').replace(/^\uFEFF/, '')) } catch { return null }
+      }).filter(Boolean)
+    } catch { plans = [] }
+    const g = C.buildEventGraph({ outline: ol || {}, chapterplans: plans })
+    console.log(C.renderEventGraph(g))
+    if (opts.json) console.log(JSON.stringify(g, null, 2))
+    return g
+  },
+
   async tags() {
     const C = await core()
     const root = path.resolve(opts.root || process.cwd())
@@ -762,6 +791,8 @@ const COMMANDS = {
       '  pack --slot <id>  按需自取（foreshadow/worldbook/outline/detail/synopsis/form/prevChapter）',
       '  state       进度状态 get/set（唯一常驻记忆：我做到哪了）',
       '  reviewloop  审查循环执行器 --action next|apply（打回必从卷审重跑；硬闸会点名）',
+      '  events      事件级大纲体检（引用存在/因果成环/是否落章）；--json 出完整数据',
+      '  pack --event <E01>  按事件取历史（因事件第几章 / 果事件埋到第几章）',
       '  tags        标签索引：场景/人物/线索 → 章号',
       '  plan        前置拆解：九项覆盖率≥95% 才放行（--brief 文件 --answers 文件 --write 输出）',
       '  review-contract  子agent审查契约（--kind volume-review|full-review|reader|regression）',
