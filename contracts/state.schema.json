@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shumeng/contracts/state.schema.json",
+  "title": "流水线进度状态（<书>/.pipeline-state.json）",
+  "description": "写正文时唯一常驻的记忆：我做到哪了。别的上下文每章整包替换。",
+  "type": "object",
+  "required": ["schema"],
+  "properties": {
+    "schema": { "type": "integer", "const": 1 },
+    "stage": {
+      "type": "string",
+      "enum": ["plan", "worldbook", "charcard", "relations", "clues", "synopsis", "outline", "detail", "volume", "chapter", "full", "reader-changed", "regression-pass", "deliver"],
+      "description": "当前步骤（九步 + 审查阶段）"
+    },
+    "volumeNo": { "type": "integer", "minimum": 1 },
+    "chapterNo": { "type": "integer", "minimum": 1 },
+    "lastDone": { "type": "string", "maxLength": 120, "description": "刚完成什么（给下一步接续用）" },
+    "reworkCount": { "type": "integer", "minimum": 0, "description": "本卷回改次数（≥3 触发硬闸）" },
+    "reworkChapters": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+    "readerRound": { "type": "integer", "minimum": 0, "description": "读者第几轮（≥5 且有 P0 触发硬闸）" },
+    "readerP0": { "type": "integer", "minimum": 0 },
+    "reviewPending": { "type": "string", "enum": ["volume", "full", "reader", "regression"] },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}

@@ -8,7 +8,7 @@
  * 命名冲突的地方显式别名（例如 platforms 与 prose-meter 都有 RULES）。
  */
 
-export const CORE_VERSION = '0.5.0'
+export const CORE_VERSION = '0.6.0'
 
 /* ── 阶段机 / 字段注册表 ── */
 export {
@@ -264,3 +264,26 @@ export {
 export {
   MODES, buildRunbook, nextAction, renderRunbook, dispatchHint,
 } from './orchestration.mjs'
+
+/* 0.6.0：自由度预算 / 进度状态 / 审查执行器（v3 补的三件） */
+export {
+  AUTONOMY_RATIO,
+  AUTONOMY_FLOOR,
+  AUTONOMY_SCOPE,
+  HARD_SLOTS,
+  autonomyChars,
+  renderAutonomyBlock,
+  checkAutonomyPack,
+} from './autonomy.mjs'
+export { STATE_FILE, STATE_SCHEMA, STATE_LINE_MAX, statePath, readState, writeState, renderStateLine } from './pipeline-state.mjs'
+export {
+  REVIEW_SCHEMA,
+  REVIEW_KINDS_P9,
+  REVIEW_LOOP_LIMITS,
+  KIND_META,
+  VERDICTS,
+  nextReviewAction,
+  parseReviewReply,
+  applyReviewResult,
+  renderDispatch,
+} from './review-runner.mjs'

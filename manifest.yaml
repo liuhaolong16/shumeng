@@ -15,7 +15,7 @@ examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
   - "Board chapter 12's four-act beats and give me three ending hooks"
-version: 0.5.0
+version: 0.6.0
 author: "liuhaolong16"
 license: MIT
 allowed-tools: Bash,Read,Write,Glob,Grep

@@ -13,7 +13,7 @@ examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
   - "Board chapter 12's four-act beats and give me three ending hooks"
-version: 0.5.0
+version: 0.6.0
 author: "liuhaolong16"
 allowed-tools: Bash,Read,Write,Glob,Grep
 disable-model-invocation: false
@@ -245,8 +245,19 @@ node bin/shumeng.mjs lineage --root <书目录> [--text] [--write] [--min-gap 12
 - 产物：`--text` 人读报告、`--write` 写 `lineage.json`、机读里带 `mermaid` 谱系图。
 - **只读**：不改 `relation_graph.json`、不改角色卡——发现的问题由人决定怎么改。
 
+## 13.4 自由度与极简注入（0.6.0）
+
+九步链路（0.5.0）解决的是「按顺序把该有的都有」；这一版解决的是**剩下的两个真问题**：
+
+1. **别把 AI 定死**。`buildPack` 为写章任务留出 `autonomy` 槽（默认总预算的 15%，最低 320 字），里面**只有目录、没有内容**：文风档案 / 六套法则包 / 伏笔台账 / 世界书其他模块 / 上一章完整正文 / 大纲细纲。并明写三条授权：**未注入 ≠ 不许写**、只约束硬设定不约束怎么写、自行补的内容回头自洽。判据：`chapterplanSelf` 被挤掉是 **fail**（施工图不可让位），没有 autonomy 槽是 **warn**。
+2. **常驻记忆只留一件**。`state` 槽读 `<书>/.pipeline-state.json`，渲染成 ≤200 字一行「当前步骤｜第几卷｜第几章｜刚完成什么｜回改几次｜读者第几轮」。别的一律每章整包替换（`reset[]` 三条 + `drop[]` 四条）。缺进度文件只进 `warnings`，不算缺料。
+3. **按需自取有闭环**：`pack --slot foreshadow|worldbook|outline|detail|synopsis|form|prevChapter` 真的把内容递过去——「给目录」和「取得到」是同一件事的两半。
+4. **审查循环可执行**：`core/review-runner.mjs` + `reviewloop` 命令把「派谁 / 注入什么 / 要什么回执 / 打回从哪重跑」变成状态机。空回执、解析不出 verdict、判 rework 却没给章号——一律 `skipped`，**绝不默认通过**；同卷回改 ≥3 或读者 5 轮仍有 P0 → 硬闸停下交人。**书梦不 spawn agent**（零依赖不越权起进程），`spawn_teammate` 由宿主执行。
+5. **短篇无卷显形**：<8 万字且不分卷时 `volumeMode=skipped`，卷简介由「细纲·本段」顶上，**记 skipped 不记 pass**。
+
 ## 14. 版本记录
 
+- **0.6.0**（2026-12-02）v3 迭代：补自由度预算（`core/autonomy.mjs`）、进度状态（`core/pipeline-state.mjs`）、审查循环执行器（`core/review-runner.mjs`）+ 2 份契约（`review-receipt` / `state`）+ 3 个命令（`state` / `reviewloop` / `pack --slot`）；`buildPack` 增 `state` / `autonomy` / `skills` 三件并显形 `volumeMode`，预算裁剪序改为「场景 → 指针 → 自由度」，章纲与上一章末段永不裁。测试 +23 条断言（含 6 条负控：无 autonomy 槽 warn、章纲被挤 fail、空回执 skipped、rework 无章号 skipped、短篇 skipped 不 pass、缺进度进 warnings）。全量 290/290。同时补记 0.5.0 的九步链路（`pipeline9` / `context-router` / `review-contract` / `planning`，`plan`/`pipeline`/`pack`/`tags`/`budget` 五命令）——那批此前只有代码与模块文档，本节补上口径。
 - **0.4.2**（2026-12-01）补「族谱与跨代校验」：关系图能存亲属边却存不下辈分，家族流/宅斗/玄幻的典型硬伤（同人两个爹、父子差 8 岁、代际环）全都判不了。新增 `core/lineage.mjs` + `lineage` 命令——亲子边定向 → 世代 BFS → 四条判据（同人多父 / 代际环 / 父龄不足 / 同代年龄差过大），出 Mermaid 谱系图；判不了（无图、方向定不出、两侧年龄缺）一律 `skipped` 不计通过。测试 10 条断言 / 6 条负控。
 
 - **0.4.1**（2026-12-01）补「长期跟进」这一段（此前整段缺失，是能力清单里唯一真缺的一类）：新增 `core/progress-board.mjs` + `progress` 命令——读 `outline.json` / `chapters/` / `clues_foreshadow.json` / `characters/`，产出章进度、纯字数、逾期伏笔、未收线索、缺席角色、**可执行的第一步**与四项复盘清单；`--write` 才落 `PROGRESS.md`。字数口径与宿主 `chapterStats` 的 `pureCount` 逐字符一致（`stripMarkup` 去注释/代码块/标题行/「本章完」）。四条判据可失败：无正文/无大纲 → `skipped`、缺章跳号必须点名、逾期伏笔进清单、缺席角色进清单。**跨会话记忆归宿主**（goal / handoff 账本），书梦只产文件、不内置持久状态。测试 11 条断言、7 条负控。

@@ -18,6 +18,11 @@
 
 import path from 'node:path'
 import { readBookArtifacts, bookScale, budgetFor, countText, SHORT_STORY_LIMIT } from './pipeline9.mjs'
+import { autonomyChars, renderAutonomyBlock, AUTONOMY_SCOPE } from './autonomy.mjs'
+import { readState, renderStateLine } from './pipeline-state.mjs'
+
+/** 「要写东西」的任务集：只有这些任务才给自由度块与进度提醒（别在别处重复写字符串） */
+const WRITE_TASKS = new Set(['write-chapter', 'plan-chapter'])
 
 /** 默认预算（字符数）：正文 3000 字的 2 倍，够读也够专注。 */
 export const PACK_BUDGET = Object.freeze({
@@ -92,6 +97,7 @@ export function buildPack(dir, opts = {}) {
     (opts.volumeNo ? take(art.volumes).find((v) => Number(v.no) === Number(opts.volumeNo)) : null)
 
   const missing = []
+  const warnings = []
   const inject = []
   const pointers = []
 
@@ -138,7 +144,14 @@ export function buildPack(dir, opts = {}) {
       why: SLOT_RULES.volumeSynopsis.why,
       text: `【第${volume.no || '?'}卷·${volume.title || ''}】${clip(volume.synopsis, SLOT_RULES.volumeSynopsis.chars)}`,
     })
-  } else if (!(scale.total > 0 && scale.total < SHORT_STORY_LIMIT && (art.volumes || []).length <= 1)) {
+  } else if (scale.total > 0 && scale.total < SHORT_STORY_LIMIT && (art.volumes || []).length <= 1) {
+    /* v3：短篇/短故事——卷纲整段跳过，用「细纲·本段」顶上，并显形 volumeMode=skipped（不计 pass） */
+    const dn = art.detail && (art.detail[`ch${no}`] || (art.detail.chapters || []).find((c) => Number(c.no) === no))
+    inject.push({
+      slot: 'volumeSynopsis', chars: 300, why: '短篇无卷：用细纲本段代替卷简介（volumeMode=skipped）',
+      text: `【短篇·本段（卷纲已跳过）】${clip((dn && (dn.summary || dn.goal)) || '（细纲本段缺，按章纲写）', 300)}`,
+    })
+  } else {
     missing.push(`第 ${no} 章所属卷纲（volumes/*.json 未覆盖该章）`)
   }
 
@@ -227,24 +240,55 @@ export function buildPack(dir, opts = {}) {
     label: '线索链·本章相关', path: 'clues_foreshadow.json', how: '写埋/收时取对应条目', keys: clueIds.map((f) => f.id),
   })
 
-  /* ⑨ 预算：超了先砍场景卡、再砍指针；不砍章纲与 prevTail。 */
+  /* ⑧b v3：技能路由——把「可调取的自家资产」摆成目录，内容一律不注入 */
+  const genre = String((art.form && (art.form.genre || art.form.type)) || (art.synopsis && art.synopsis.type) || '')
+  const skills = [
+    { id: 'style-profile', label: '文风档案（16 档）', pick: genre || '按题材挑', when: '句长/口语密度要校准时' },
+    { id: 'style-pack', label: '六套写作法则包', pick: '去AI味/番茄快节奏/起点细腻/战斗高燃/活人对话/反派压迫', when: '要打脸/压迫/活人对话时' },
+    { id: 'opening-card', label: '开篇四窗口 100 分卡', pick: no <= 3 ? '本章适用' : '不适用', when: '前三章才用' },
+    { id: 'foreshadow', label: '伏笔台账', pick: clueIds.length ? clueIds.map((f) => f.id).join('/') : '本章无直接相关', when: '埋/收时' },
+    { id: 'review-arena', label: '红蓝对抗审稿', pick: '卷末/全书用', when: '自审时' },
+  ]
+  pointers.push({ label: '技能·按需调取', path: 'skills/shumeng（本技能自带）', how: '按 pack.skills 挑 1–2 个用，别整本读', keys: skills.map((s) => s.id) })
+
+  /* ⑧c v3：唯一常驻记忆「我做到哪了」+ 自由度块（写正文/章纲才给） */
+  const st = readState(dir)
+  const stateLine = renderStateLine(st)
+  if (stateLine) inject.push({ slot: 'state', chars: countText(stateLine), why: '唯一常驻记忆：做到哪了（别的每章清空）', text: stateLine })
+  else if (WRITE_TASKS.has(task)) warnings.push('进度未写入（.pipeline-state.json 缺）：建议写之前先记「做到哪」')
+
   const max = Number(opts.maxChars) || PACK_BUDGET[task] || 6000
-  const used = inject.reduce((s, x) => s + x.chars, 0)
-  const trimmed = []
-  if (used > max) {
-    const iScene = inject.findIndex((x) => x.slot === 'scenes')
-    if (iScene >= 0) { trimmed.push('scenes'); inject.splice(iScene, 1) }
-    if (pointers.length > 3) { pointers.splice(3); trimmed.push('pointers>3') }
+  let autonomy = null
+  if (WRITE_TASKS.has(task)) {
+    const reserve = autonomyChars(max)
+    const draft = renderAutonomyBlock({ chars: 0, reserve, scope: AUTONOMY_SCOPE })
+    const text = renderAutonomyBlock({ chars: countText(draft), reserve, scope: AUTONOMY_SCOPE })
+    inject.push({ slot: 'autonomy', chars: countText(text), why: '自由度预算：未注入≠不许写', text })
+    autonomy = { chars: countText(text), reserve, ratio: 0.15 }
   }
 
+  /* ⑨ 预算：超了先砍场景卡 → 再砍指针 → 最后才动自由度；章纲与 prevTail 永不裁。 */
+  let cur = inject.reduce((s, x) => s + x.chars, 0)
+  const trimmed = []
+  const dropSlot = (slot, tag) => {
+    const i = inject.findIndex((x) => x.slot === slot)
+    if (i >= 0) { cur -= inject[i].chars; inject.splice(i, 1); trimmed.push(tag || slot) }
+  }
+  if (cur > max) dropSlot('scenes')
+  if (cur > max && pointers.length > 3) { pointers.splice(3); trimmed.push('pointers>3') }
+  if (cur > max) dropSlot('autonomy', 'autonomy（自由度已让位：记 warn，别把章纲挤了）')
+
+  const usedNow = inject.reduce((s, x) => s + x.chars, 0)
+  const volumeMode = volume ? 'ok' : scale.total > 0 && scale.total < SHORT_STORY_LIMIT && (art.volumes || []).length <= 1 ? 'skipped' : 'missing'
   return {
-    ok: true, task, no, volume: volume ? (volume.id || volume.no) : null,
-    inject, pointers, reset, drop, missing,
-    budget: { max, used: inject.reduce((s, x) => s + x.chars, 0), over: used > max, trimmed },
+    ok: true, task, no, volume: volume ? (volume.id || volume.no) : null, volumeMode,
+    inject, pointers, reset, drop, missing, warnings, skills, state: stateLine, autonomy,
+    budget: { max, used: usedNow, over: usedNow > max, trimmed },
     notes: [
       '只注入本包；上一章以前的正文不续（除 prevTail 1000 字）',
       '世界书其余模块/细纲/线索明细只给指针，由 AI 自己 Read',
       '唯一持续持有的记忆：自己做到哪一步（进度），其余上一批上下文全部清空',
+      'autonomy 只约束硬设定，不约束怎么写；未注入≠不许写',
     ],
   }
 }
@@ -261,6 +305,11 @@ export function renderPack(pack) {
       out.push(`· ${p.label} → \`${p.path}\`${p.keys ? '（' + p.keys.join('/') + '）' : ''}：${p.how}`)
     }
   }
+  if (Array.isArray(pack.skills) && pack.skills.length) {
+    out.push('\n## 技能·按需调取（挑 1–2 个，别整本读）')
+    for (const s of pack.skills) out.push(`· ${s.label}｜${s.pick}｜${s.when}`)
+  }
+  if (pack.volumeMode === 'skipped') out.push('\n> 短篇无卷：卷简介由「细纲·本段」代替（volumeMode=skipped，不计 pass）')
   out.push('\n## 本批必须丢弃')
   for (const d of pack.drop) out.push(`· ${d}`)
   out.push('\n## 换章/换卷时重置')

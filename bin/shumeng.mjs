@@ -591,6 +591,26 @@ const COMMANDS = {
   async pack() {
     const C = await core()
     const root = path.resolve(opts.root || process.cwd())
+    /* v3：`pack --slot <id>` 按需自取——给目录之外的另一半：真把内容递过去 */
+    if (opts.slot) {
+      const slot = String(opts.slot)
+      const no = Number(opts.no) || 0
+      const REL = { foreshadow: 'clues_foreshadow.json', worldbook: 'worldbook.json', outline: 'outline.json', detail: 'detail.json', synopsis: 'synopsis.json', form: 'form.json' }
+      let file
+      if (slot === 'prevChapter') {
+        if (!no || no < 2) { console.log(JSON.stringify({ ok: false, slot, found: false, reason: '第 1 章没有上一章（没有第 0 章）' })); return }
+        file = path.join(root, 'chapters', `ch${String(no - 1).padStart(3, '0')}.md`)
+      } else if (REL[slot]) {
+        file = path.join(root, REL[slot])
+      } else {
+        console.log(JSON.stringify({ ok: false, slot, found: false, reason: `可自取：${Object.keys(REL).join('/')}/prevChapter` }))
+        return
+      }
+      const found = fs.existsSync(file)
+      const body = found ? fs.readFileSync(file, 'utf8') : ''
+      console.log(JSON.stringify({ ok: found, slot, path: file, chars: body.length, text: body.slice(0, Number(opts.max) || 4000) }, null, 2))
+      return
+    }
     const r = C.buildPack(root, {
       task: opts.task || 'write-chapter',
       no: Number(opts.no) || 0,
@@ -600,6 +620,53 @@ const COMMANDS = {
     const text = C.renderPack(r)
     process.stdout.write(text + '\n')
     return { ...r, text }
+  },
+
+  /** v3：进度状态（写正文时唯一常驻的记忆：我做到哪了）。 */
+  async state() {
+    const C = await core()
+    const root = path.resolve(opts.root || process.cwd())
+    const action = opts.action || 'get'
+    if (action === 'get') {
+      const st = C.readState(root)
+      console.log(JSON.stringify({ ok: Boolean(st), state: st, line: C.renderStateLine(st), file: C.STATE_FILE }, null, 2))
+      return
+    }
+    if (action !== 'set') die('state 的 --action 只支持 get / set')
+    const patch = {}
+    if (opts.stage) patch.stage = String(opts.stage)
+    if (opts.volume) patch.volumeNo = Number(opts.volume)
+    if (opts.chapter) patch.chapterNo = Number(opts.chapter)
+    if (opts['last-done']) patch.lastDone = String(opts['last-done'])
+    if (opts.rework) patch.reworkCount = Number(opts.rework)
+    if (opts['reader-round']) patch.readerRound = Number(opts['reader-round'])
+    if (!Object.keys(patch).length) die('state set 至少要给一个字段：--stage/--volume/--chapter/--last-done/--rework/--reader-round')
+    const st = C.writeState(root, patch)
+    console.log(JSON.stringify({ ok: true, state: st, line: C.renderStateLine(st) }, null, 2))
+  },
+
+  /** v3：审查循环执行器（派谁 / 解析回执 / 打回必从卷审重跑）。与上面 review（红蓝对抗稿审）不是一回事。 */
+  async reviewloop() {
+    const C = await core()
+    const root = path.resolve(opts.root || process.cwd())
+    const action = opts.action || 'next'
+    const st = C.readState(root) || {}
+    if (action === 'next') {
+      const a = C.nextReviewAction({ state: st })
+      console.log(C.renderDispatch(a))
+      return { ...a }
+    }
+    if (action !== 'apply') die('review 的 --action 只支持 next / apply')
+    const kind = String(opts.kind || 'volume')
+    const body = opts.file ? fs.readFileSync(path.resolve(opts.file), 'utf8') : String(opts.text || '')
+    const rc = C.parseReviewReply(kind, body)
+    if (!rc.ok) {
+      console.log(JSON.stringify({ ok: false, status: rc.status, reason: rc.reason, verdict: rc.verdict || null }, null, 2))
+      return
+    }
+    const r = C.applyReviewResult(st, kind, rc)
+    const next = C.writeState(root, r.state)
+    console.log(JSON.stringify({ ok: true, kind, verdict: rc.verdict, p0: rc.p0, p1: rc.p1, mustRestartFrom: r.mustRestartFrom, blocked: r.blocked || null, state: next }, null, 2))
   },
 
   /** 标签索引：场景 / 人物 / 线索 → 章号，供按需调取。 */
@@ -692,6 +759,9 @@ const COMMANDS = {
       '  ── 小说线 v2（九步引擎）──',
       '  pipeline    九步流水线（--action stages|budget|workflow|check）',
       '  pack        上下文路由器：按任务装配最小注入包（--task --no --root）',
+      '  pack --slot <id>  按需自取（foreshadow/worldbook/outline/detail/synopsis/form/prevChapter）',
+      '  state       进度状态 get/set（唯一常驻记忆：我做到哪了）',
+      '  reviewloop  审查循环执行器 --action next|apply（打回必从卷审重跑；硬闸会点名）',
       '  tags        标签索引：场景/人物/线索 → 章号',
       '  plan        前置拆解：九项覆盖率≥95% 才放行（--brief 文件 --answers 文件 --write 输出）',
       '  review-contract  子agent审查契约（--kind volume-review|full-review|reader|regression）',

@@ -3,6 +3,19 @@
 > **路径说明**：本记录里的 `tools/` `test/` `docs/` `dist/` 及顶层营销文件均指**开源仓**，**不在上架包内**；本文件是开发者变更记录，不供买家按路径找文件。
 > **时效**：下方各条里的定价、测试条数、哈希都是当时的历史快照，勿引用为当前值；当前定价以 `data/license-tiers.json` 的 `pricing` 为准，当前上架包以 `dist/HANDOFF-FACTS.json` 的 `facts.zip.sha256` 为准。
 
+## 0.6.0 · 2026-12-02（v3：自由度预算 / 常驻进度 / 审查循环可执行 / 短篇显形）
+
+九步链路解决「按顺序把该有的都有」；这一版补的是剩下四个真缺口（先核实现状再动手，不重写已落地的部分）：
+
+- **新增 `core/autonomy.mjs`**：写章任务预留 15%（≥320 字）的 `autonomy` 槽，只放可自取目录，明写「未注入 ≠ 不许写」「只约束硬设定、不约束怎么写」。判据：`chapterplanSelf` 被挤掉 = **fail**；无 autonomy 槽 = **warn**。
+- **新增 `core/pipeline-state.mjs`**：`<书>/.pipeline-state.json` + ≤200 字一行「我做到哪了」，作为写正文时**唯一常驻记忆**；缺文件进 `warnings`，不进 `missing`（缺进度不是缺料）。
+- **新增 `core/review-runner.mjs`**：`nextReviewAction` / `parseReviewReply` / `applyReviewResult` / `renderDispatch`。空回执、解析不出 verdict、判 rework 无章号一律 `skipped`（**绝不默认通过**）；打回状态机强制「从卷审重跑」；同卷 ≥3 次或读者 5 轮仍有 P0 → 硬闸。**不 spawn、不越权**，派发由宿主执行。
+- **`buildPack` 增三件**：`state` / `autonomy` / `skills`（技能路由：文风档案 / 法则包 / 开篇卡 / 伏笔台账 / 红蓝对抗，只告诉挑哪 1–2 个），并显形 `volumeMode`；短篇无卷时卷简介改由「细纲·本段」顶上并记 **skipped**。
+- **预算裁剪序改为**「场景 → 指针 → 自由度」，章纲与上一章末 1000 字永不裁。
+- **CLI**：`state get|set`、`reviewloop --action next|apply`、`pack --slot <id>`（foreshadow/worldbook/outline/detail/synopsis/form/prevChapter）。
+- **契约**：`contracts/review-receipt.schema.json`、`contracts/state.schema.json`。
+- **测试**：+23 断言（含 6 条负控），全量 **290/290**；免费包裁剪门同步通过（新命令命名 `reviewloop`，避开既有 `review` 撞名）。
+
 ## 0.5.0 · 2026-12-02（小说线 v2：从六步基底长成九步完整小说引擎）
 
 - **起因**：v1 的六步阶段机（`stages.mjs`）只回答「有没有写、过没过门」，回答不了三件事——每步该看见什么（注入面）、该写多长（字数口径）、规划件怎么被正文按需取用（标签 + 路由）。用户要求把流程从「世界书→人物卡→关系图→线索链伏笔→大纲→细纲」六步扩为完整九步引擎，并配前置拆解、上下文路由器、四类子 agent 审查与半自动/全自动两模式。

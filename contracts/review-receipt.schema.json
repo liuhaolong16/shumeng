@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shumeng/contracts/review-receipt.schema.json",
+  "title": "审查回执（卷审 / 全文审 / 读者 / 回归）",
+  "description": "子 agent 必须按此结构回执；解析不出 verdict 一律 skipped，不算通过。",
+  "type": "object",
+  "required": ["kind", "verdict", "issues"],
+  "properties": {
+    "kind": { "type": "string", "enum": ["volume", "full", "reader", "regression"] },
+    "verdict": { "type": "string", "enum": ["pass", "rework", "skipped"] },
+    "issues": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["level", "where", "what"],
+        "properties": {
+          "level": { "type": "string", "enum": ["P0", "P1", "P2"] },
+          "where": { "type": "string", "description": "章号 / 段落 / 位置" },
+          "what": { "type": "string" },
+          "fix": { "type": "string" }
+        }
+      }
+    },
+    "reworkChapters": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 },
+      "description": "verdict=rework 时必填；空数组等于没打回，按 skipped 处理"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "verdict": { "const": "rework" } } },
+      "then": { "required": ["reworkChapters"], "properties": { "reworkChapters": { "minItems": 1 } } }
+    }
+  ]
+}
