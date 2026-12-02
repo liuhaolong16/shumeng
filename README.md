@@ -92,7 +92,7 @@ tools/       构建、校验、三仓同步、第三方审计
 | 差异 | 源码自取、可改、可自行部署 | 云端运行、加密防复制、免安装；更新经平台下发，不承诺频率与期限 |
 
 ```bash
-npm run build:store       # 生成 dist/shumeng/ 与 dist/shumeng-0.3.3.zip
+npm run build:store       # 生成 dist/shumeng/ 与 dist/shumeng-0.5.0.zip
 npm run release:check     # 字段级校验（FAIL 即 exit 1）
 ```
 

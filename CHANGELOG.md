@@ -3,6 +3,20 @@
 > **路径说明**：本记录里的 `tools/` `test/` `docs/` `dist/` 及顶层营销文件均指**开源仓**，**不在上架包内**；本文件是开发者变更记录，不供买家按路径找文件。
 > **时效**：下方各条里的定价、测试条数、哈希都是当时的历史快照，勿引用为当前值；当前定价以 `data/license-tiers.json` 的 `pricing` 为准，当前上架包以 `dist/HANDOFF-FACTS.json` 的 `facts.zip.sha256` 为准。
 
+## 0.5.0 · 2026-12-02（小说线 v2：从六步基底长成九步完整小说引擎）
+
+- **起因**：v1 的六步阶段机（`stages.mjs`）只回答「有没有写、过没过门」，回答不了三件事——每步该看见什么（注入面）、该写多长（字数口径）、规划件怎么被正文按需取用（标签 + 路由）。用户要求把流程从「世界书→人物卡→关系图→线索链伏笔→大纲→细纲」六步扩为完整九步引擎，并配前置拆解、上下文路由器、四类子 agent 审查与半自动/全自动两模式。
+- **修法**：在 v1 之上**叠加** v2，不替换既有门、钩子、平台口径与诊断（原有资产全部保留）。新增五个纯函数模块：
+  - `core/pipeline9.mjs`：五步走基底 + 九步（`STAGES9`）+ 字数口径（`BUDGET_RATIO` 1/100·1/50·1/25·1/10·1/5 与写死下限）+ 工作流路由（<8 万字不分卷=短篇跳过卷纲）+ 只读判据 `checkPipelineBook()`。**下限是硬线，容忍带 0.8–1.5 只压比例不压下限。**
+  - `core/context-router.mjs`：写正文最小注入包（本章章纲 + 前后两章 + 本卷简介 + 故事简介摘段 + 出场人物卡/关系边/场景卡 + 上一章末 1000 字），其余只给指针；换章换卷显式重置；读者模式只给正文。
+  - `core/planning.mjs`：九项前置拆解，覆盖率 ≥95% 且 missing=0 才放行，否则最多 4 问。
+  - `core/review-contract.mjs`：卷审查/全文审查/读者/回归四类子 agent 契约（注入面、必答问题、返回结构写死），打回改完重审、读者挑不出毛病才收尾。
+  - `core/orchestration.mjs`：半自动/全自动编排，`buildRunbook()` / `nextAction()` / `dispatchHint()` 给确定性指令。
+- **CLI 新增**：`pipeline`（stages/budget/workflow/check）、`pack`、`tags`、`plan`、`review-contract`、`runbook` 六条命令。
+- **边界**：书梦是文本判据引擎，只产规划件与注入包、不写正文、不派 agent；写盘与派发归宿主。跨仓插件副本由并行会话独立迭代，本版**不触碰插件仓**。
+- **验收**：`npm test` 267/267（新增 `test/pipeline9.test.mjs` 26 条正/负控）；`release:check --all` 92/0；`validate:free` 22/0；包内 doctor/selfcheck 全绿。版本六处真源升 `0.5.0`；对外物料版本头统一。**交接复算 `verify-handoff --full` 18 pass / 2 fail，两条 fail 全在 `aigc-plugin` 组（文体门 A14/B1、sync-shumeng-source 版本不一致），源于插件仓并行会话的独立迭代；本版按边界未触碰插件仓，待用户裁定合并。**
+- **上传口径**：完整版用 `dist/shumeng-0.5.0.zip`，哈希以 `dist/BUILD-MANIFEST.json` 与 `dist/HANDOFF-FACTS.json` 为准。
+
 ## 0.4.2 · 2026-12-01（补「族谱」：亲属边 → 世代分层 + 跨代校验）
 
 **缺口证据**：`lib/relations.mjs:247` 的关系边类型里有 `亲属`，但全仓搜 `族谱|谱系|世代|lineage|generation` **零命中**，角色卡也无 `family/parent` 字段。即：能说「两人是亲属」，说不出「谁是谁的父辈、在第几代」。

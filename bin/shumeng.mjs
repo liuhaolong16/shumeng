@@ -540,8 +540,127 @@ const COMMANDS = {
     return r
   },
 
+  /* ── 小说线 v2：九步流水线 / 上下文路由 / 前置拆解 / 审查契约 ── */
+
+  /** 九步流水线：列阶段声明、字数预算表，或对一本书跑 p9 判据。 */
+  async pipeline() {
+    const C = await core()
+    const action = opts.action || 'stages'
+    if (action === 'budget') {
+      const total = Number(opts.total) || 0
+      const r = C.budgetBoard({ total, chapterChars: Number(opts['chapter-chars']) || 0 })
+      return out({ ok: true, ...r, text: [
+        `字数预算（全书 ${total} 字）：`,
+        ...Object.values(r.docs).map((d) => `· ${d.kind}：目标 ${d.target} 字（${d.formula}；下限 ${d.floor}，接受 ${d.ratio[0]}–${d.ratio[1]}）`),
+      ].join('\n') })
+    }
+    if (action === 'workflow') {
+      const r = C.pickWorkflow({
+        total: Number(opts.total) || 0,
+        volumes: Number(opts.volumes) || 0,
+        chapters: Number(opts.chapters) || 0,
+      })
+      return out({ ok: true, ...r, text: `工作流：${r.name || r.id} — ${r.why}\n阶段：${r.stages.join(' → ')}\n跳过：${r.skip.join('、') || '无'}` })
+    }
+    if (action === 'check') {
+      const root = path.resolve(opts.root || process.cwd())
+      const r = C.checkPipelineBook(root)
+      const text = C.renderPipeline(r)
+      process.stdout.write(text + '\n')
+      if (!r.ok) process.exitCode = 1
+      return { ...r, text }
+    }
+    const stages = C.STAGES9.map((s) => ({
+      no: s.no, id: s.id, name: s.name, artifact: s.artifact,
+      inject: s.inject, forbid: s.forbid, budget: s.budget, optional: s.optional,
+    }))
+    return out({
+      ok: true,
+      fiveBase: C.FIVE_BASE,
+      ratios: C.BUDGET_RATIO,
+      floors: C.BUDGET_FLOOR,
+      stages,
+      text: [
+        `九步流水线（五步走基底：${C.FIVE_BASE.join(' → ')}）`,
+        ...stages.map((s) => `${String(s.no).padStart(2)} ${s.id.padEnd(12)} ${s.name.padEnd(12)} 注入：${s.inject.join(',')}${s.forbid.length ? ' ｜禁：' + s.forbid.join(',') : ''}`),
+      ].join('\n'),
+    })
+  },
+
+  /** 上下文路由器：按任务装配最小注入包。 */
+  async pack() {
+    const C = await core()
+    const root = path.resolve(opts.root || process.cwd())
+    const r = C.buildPack(root, {
+      task: opts.task || 'write-chapter',
+      no: Number(opts.no) || 0,
+      maxChars: Number(opts.max) || 0,
+      volumeNo: Number(opts.volume) || 0,
+    })
+    const text = C.renderPack(r)
+    process.stdout.write(text + '\n')
+    return { ...r, text }
+  },
+
+  /** 标签索引：场景 / 人物 / 线索 → 章号，供按需调取。 */
+  async tags() {
+    const C = await core()
+    const root = path.resolve(opts.root || process.cwd())
+    const r = C.buildTagIndex(root)
+    return out({ ...r, text: [
+      `标签索引：${r.chapters} 章`,
+      ...Object.entries(r.count).map(([k, n]) => `· ${k}：${n} 个键`),
+    ].join('\n') })
+  },
+
+  /** 前置拆解：从用户原话抽九项，算覆盖率，渲染项目计划书。 */
+  async plan() {
+    const C = await core()
+    const briefFile = opts.brief && opts.brief !== 'true' ? path.resolve(opts.brief) : null
+    const brief = briefFile ? fs.readFileSync(briefFile, 'utf8') : String(opts.idea || '')
+    const extracted = C.extractPlan(brief)
+    const answers = opts.answers ? JSON.parse(fs.readFileSync(path.resolve(opts.answers), 'utf8')) : {}
+    const plan = Object.keys(answers).length ? C.mergePlan(extracted, answers) : extracted
+    const gate = C.checkPlanGate(plan)
+    const text = C.renderProjectPlan(plan, brief)
+    if (opts.write) {
+      const dest = path.resolve(opts.write)
+      fs.mkdirSync(path.dirname(dest), { recursive: true })
+      fs.writeFileSync(dest, text)
+    }
+    process.stdout.write(text + '\n')
+    return { ok: true, ...plan, gate, written: opts.write || null, text }
+  },
+
+  /** 审查契约：生成四类子 agent 的派发提示词骨架。 */
+  async 'review-contract'() {
+    const C = await core()
+    const kind = opts.kind || 'volume-review'
+    const r = C.renderReviewPrompt(kind, { book: opts.book || '<书>', volume: Number(opts.volume) || 0 })
+    return out({ ...r, text: r.prompt })
+  },
+
+  /** 编排：生成半自动/全自动执行清单，或算下一步动作。 */
+  async runbook() {
+    const C = await core()
+    const scale = {
+      total: Number(opts.total) || 0,
+      volumes: Number(opts.volumes) || 0,
+      chapters: Number(opts.chapters) || 0,
+      mode: opts.mode || 'half',
+    }
+    const run = C.buildRunbook(scale)
+    const text = C.renderRunbook(run)
+    return out({
+      ok: true, ...run,
+      dispatch: run.steps.filter((s) => s.phase === 'review').map((s) => ({ step: s.step, id: s.id, ...C.dispatchHint(s.id) })),
+      text,
+    })
+  },
+
   async version() {
-    return out({ ok: true, name: PKG.name, version: PKG.version })
+    const C = await core()
+    return out({ ok: true, name: PKG.name, version: PKG.version, coreVersion: C.CORE_VERSION })
   },
 
   async help() {
@@ -570,6 +689,13 @@ const COMMANDS = {
       '  contracts   列出 JSON Schema 契约',
       '  examples    列出随包样例',
       '  knowledge   知识层检索（单轮 ≤3 篇）',
+      '  ── 小说线 v2（九步引擎）──',
+      '  pipeline    九步流水线（--action stages|budget|workflow|check）',
+      '  pack        上下文路由器：按任务装配最小注入包（--task --no --root）',
+      '  tags        标签索引：场景/人物/线索 → 章号',
+      '  plan        前置拆解：九项覆盖率≥95% 才放行（--brief 文件 --answers 文件 --write 输出）',
+      '  review-contract  子agent审查契约（--kind volume-review|full-review|reader|regression）',
+      '  runbook     编排清单（--mode half|full --total --volumes；列出逐步暂停点与派发指令）',
       '  version     版本',
       '',
       '退出码：0 通过 / 1 有红 / 2 用法或环境错误',

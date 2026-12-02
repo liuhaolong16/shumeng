@@ -13,7 +13,7 @@ examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
   - "Board chapter 12's four-act beats and give me three ending hooks"
-version: 0.4.2
+version: 0.5.0
 author: "liuhaolong16"
 allowed-tools: Bash,Read,Write,Glob,Grep
 disable-model-invocation: false
@@ -172,6 +172,27 @@ node bin/shumeng.mjs knowledge --q 卡文             # 知识层检索（单轮
 - 插件在时，由插件侧适配器注入书目录、产物写入、面板与文本通道（独立模式的接口见 `adapters/fs.mjs`），`plugin-only` 档能力才可用。
 - 依赖方向单向：**插件依赖书梦，书梦不依赖插件**；插件侧同名模块只是 re-export，实现唯一在本书梦。
 - 与绘梦的**跨线分工**（番茄方法论「两边都留」）：分工真源在绘梦仓（外部资产，不在本包），书梦侧履行说明见 `references/cross-line.md`；门 id 用 `sm-`，不碰绘梦前缀。
+
+## 11.1 0.5.0：小说线 v2 九步引擎（从六步基底长成完整小说引擎）
+
+v1 的六步阶段机（§4）回答「有没有写、过没过门」；v2 在其之上叠加**规划产物与上下文注入**，不替换任何既有门、钩子、平台口径与诊断。核心真源 `core/pipeline9.mjs`，纯函数、只读盘、不改产物。
+
+- **五步走基底 → 九步**：世界书 → 人物卡 → 关系图 → 线索链与伏笔 → 故事简介（这五步是整本书的基底）→ 大纲 → 细纲 → 卷纲 → 章纲。每步声明 `inject`（可看见什么）与 `forbid`（给了文件也不注入），依赖链单向，不可倒流。
+- **字数口径**（分母唯一在 `BUDGET_RATIO`）：故事简介 = 正文 1/100（≥500）、大纲 1/50（≥1000）、细纲 1/25、卷纲 = 本卷正文 1/10（≥3000）、章纲 = 本章正文 1/5（≥500）。卷纲内含本卷简介 500–1000 字。容忍带只压比例（0.8–1.5），不压写死的下限。
+- **工作流路由**：<8 万字且不分卷 = 短篇，卷纲整段跳过、由细纲顶上；中/长/超长篇同一套九步（超长篇每卷写完必停卷审查）。
+- **上下文路由器**（`core/context-router.mjs`）：写正文只注入本章章纲 + 前后两章章纲 + 本卷简介 + 故事简介摘段 + 本章出场人物卡与关系边 + 场景卡 + 上一章末 1000 字；其余（世界书分模块/细纲/线索/其他卷/更早正文）只给指针由 AI 按需读。换章换卷显式重置，不累积旧上下文。读者模式只给正文，不给任何设定与技能。
+- **前置拆解**（`core/planning.mjs`）：写世界书前先做九项拆解，逐项标 explicit/inferred/missing，覆盖率 ≥95% 且 missing=0 才放行，否则先问人（≤4 问）。
+- **四类审查契约**（`core/review-contract.mjs`）：卷审查（写作专家 + 书梦 + 卷纲 + 故事简介 + 路由器）、全文审查（写作专家 + 书梦 + 细纲 + 路由器）、读者（不注入技能）、回归（只查改坏没改坏）。打回后改完必须重过该轮审查，读者挑不出毛病才收尾。
+- **两种模式**（`core/orchestration.mjs`）：半自动每步停下给用户看；全自动一路推进，只在审查打回与收尾停。`runbook` 命令出逐步清单，`nextAction()` 给确定性下一步。
+
+```
+node bin/shumeng.mjs pipeline --action stages|budget|workflow|check
+node bin/shumeng.mjs pack --task write-chapter --no 5 --root <书目录>
+node bin/shumeng.mjs tags --root <书目录>          # 场景/人物/线索 → 章号
+node bin/shumeng.mjs plan --idea "..." --write <项目计划书.md>
+node bin/shumeng.mjs review-contract --kind volume-review|full-review|reader|regression
+node bin/shumeng.mjs runbook --mode half|full --total <字数> --volumes <卷数>
+```
 
 ## 12. 出典（vendor/）
 

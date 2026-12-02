@@ -11,6 +11,8 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { scanClaims } from './claim-scan.mjs'
 import { checkSampleBundle, SAMPLE_FILES } from './sample-bundle-check.mjs'
+/* 命令清单从构建器导入真源，消除「构建器一份、验货器一份」的双写漂移 */
+import { KEEP_COMMANDS, DROP_COMMANDS } from './build-free-package.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HERE, '..')
@@ -20,8 +22,9 @@ const ZIP = path.join(DIST, 'shumeng-free-0.1.0.zip')
 const MANIFEST = path.join(DIST, 'BUILD-MANIFEST-free.json')
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex')
 
-const KEEP = ['doctor', 'stages', 'hitrate', 'opening', 'gates', 'version']
-const DROP = ['check', 'diagnose', 'tracks', 'measure', 'lint', 'trace', 'review', 'db', 'contracts', 'examples', 'knowledge']
+/* KEEP_COMMANDS 含 help（help 本身不出现在 help 列表里），验货时去掉 */
+const KEEP = KEEP_COMMANDS.filter((c) => c !== 'help')
+const DROP = DROP_COMMANDS
 const PAID_FILES = ['COMMERCIAL.md', 'PROVENANCE.md', 'references/monetization.md', 'references/ref-monetization.md']
 
 const checks = []
@@ -96,7 +99,7 @@ function main() {
     `${SAMPLE_FILES.filter((f) => names.includes(`shumeng-free/${f}`)).length}/${SAMPLE_FILES.length} 份在 zip 内`)
   add('付费交付物已从包内移除', PAID_FILES.every((f) => !names.includes(`shumeng-free/${f}`)),
     PAID_FILES.filter((f) => names.includes(`shumeng-free/${f}`)).join(','))
-  add('清单声明的裁剪命令数 = 11', (m.droppedCommands || []).length === 11, String((m.droppedCommands || []).length))
+  add(`清单声明的裁剪命令数 = ${DROP.length}`, (m.droppedCommands || []).length === DROP.length, String((m.droppedCommands || []).length))
 
   const cli = ['scripts/shumeng.mjs']
   const help = run([...cli, 'help'])
@@ -125,7 +128,7 @@ function main() {
       cutDetail.push(`${c}:exit${r.status}`)
     }
   }
-  add('11 个进阶命令真实移除（exit 2）', cutOk, cutDetail.join(',') || '全部未知命令')
+  add(`${DROP.length} 个进阶命令真实移除（exit 2）`, cutOk, cutDetail.join(',') || '全部未知命令')
 
   const selfcheck = run(['scripts/selfcheck.mjs'])
   let sc = null

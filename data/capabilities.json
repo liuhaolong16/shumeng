@@ -15,7 +15,12 @@
     "knowledge",
     "db",
     "contracts",
-    "check"
+    "check",
+    "pipeline9",
+    "context-router",
+    "planning",
+    "review-contract",
+    "orchestration"
   ],
   "pluginOnly": [
     "generate-chapter",

@@ -14,11 +14,12 @@ const ZIP = path.join(DIST, 'shumeng-free-0.1.0.zip')
 const MANIFEST = path.join(DIST, 'BUILD-MANIFEST-free.json')
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex')
 
-test('裁剪函数：11 个进阶命令从真实 CLI 源码中移除，7 个基础命令保留', () => {
+test(`裁剪函数：${DROP_COMMANDS.length} 个进阶命令从真实 CLI 源码中移除，7 个基础命令保留`, () => {
   const src = fs.readFileSync(path.join(REPO, 'bin', 'shumeng.mjs'), 'utf8')
   const out = stripCommands(src, DROP_COMMANDS)
+  const block = (n) => new RegExp(`^  async ['"]?${n}['"]?\\(\\) \\{`, 'm')
   for (const name of DROP_COMMANDS) {
-    assert.equal(new RegExp(`^  async ${name}\\(\\) \\{`, 'm').test(out), false, `${name} 未被移除`)
+    assert.equal(block(name).test(out), false, `${name} 未被移除`)
   }
   for (const name of KEEP_COMMANDS.filter((n) => n !== 'help')) {
     assert.match(out, new RegExp(`^  async ${name}\\(\\) \\{`, 'm'), `${name} 被误删`)
@@ -39,7 +40,7 @@ test('免费包清单与 zip 逐字节对拍', () => {
   assert.equal(m.version, '0.1.0')
   assert.equal(sha(fs.readFileSync(ZIP)), m.zip.sha256)
   assert.equal(m.files.length, m.fileCount)
-  assert.equal(m.droppedCommands.length, 11)
+  assert.equal(m.droppedCommands.length, DROP_COMMANDS.length)
   assert.equal(m.droppedFiles.length, 4)
   for (const e of m.files) {
     const p = path.join(STAGE, e.path)

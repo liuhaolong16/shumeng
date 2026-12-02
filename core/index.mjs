@@ -8,7 +8,7 @@
  * 命名冲突的地方显式别名（例如 platforms 与 prose-meter 都有 RULES）。
  */
 
-export const CORE_VERSION = '0.4.2'
+export const CORE_VERSION = '0.5.0'
 
 /* ── 阶段机 / 字段注册表 ── */
 export {
@@ -241,3 +241,26 @@ export { lintSkill, LINT_LIMITS, TEXTBOOK_WORDS } from './skill-lint.mjs'
 
 /* ── 2026-11-29 商店档位（只解析与显示，不联网不硬锁） ── */
 export { loadTiers, resolveTier, describeTier, TIERS_FILE, STORE_MARKER } from './license.mjs'
+
+/* ── 小说线 v2：九步引擎（建立在 v1 阶段机之上，不替换既有门/钩子/平台/诊断） ── */
+export {
+  FIVE_BASE, BUDGET_RATIO, BUDGET_FLOOR, VOLUME_SYNOPSIS_RANGE,
+  SHORT_STORY_LIMIT, EPIC_CHARS, EPIC_VOLUMES, TAG_FIELDS, STAGES9, NINE,
+  stageById, stageOrder, pickWorkflow, countText, budgetFor, budgetBoard,
+  readBookArtifacts, bookScale, checkPipelineBook, renderPipeline,
+} from './pipeline9.mjs'
+export { PACK_BUDGET, SLOT_RULES, buildPack, renderPack, buildTagIndex } from './context-router.mjs'
+export {
+  PLAN_ITEMS, PLAN_COVERAGE, PLAN_MAX_QUESTIONS,
+  extractPlan, mergePlan, renderProjectPlan, checkPlanGate,
+} from './planning.mjs'
+export {
+  REVIEW_KINDS as V2_REVIEW_KINDS,
+  REVIEW_INJECT as V2_REVIEW_INJECT,
+  REVIEW_FORBID as V2_REVIEW_FORBID,
+  REVIEW_QUESTIONS as V2_REVIEW_QUESTIONS,
+  buildReviewContract, renderReviewPrompt, reviewLoopState,
+} from './review-contract.mjs'
+export {
+  MODES, buildRunbook, nextAction, renderRunbook, dispatchHint,
+} from './orchestration.mjs'

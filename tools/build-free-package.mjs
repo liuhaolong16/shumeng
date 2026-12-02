@@ -41,7 +41,16 @@ const rel = (p) => path.relative(STAGE, p).replace(/\\/g, '/')
 
 /** 免费版保留的运行时命令；其余全部移除 */
 export const KEEP_COMMANDS = ['doctor', 'stages', 'hitrate', 'opening', 'gates', 'version', 'help']
-export const DROP_COMMANDS = ['check', 'diagnose', 'tracks', 'measure', 'lint', 'trace', 'review', 'db', 'contracts', 'examples', 'knowledge']
+/* 进阶命令全部真删：v1 的 11 条 + v2 九步引擎的 6 条（pipeline/pack/tags/plan/review-contract/runbook）。
+ * 免费版定位是「立项与开篇验收」基础版，九步引擎属进阶能力，不进免费包。 */
+export const DROP_COMMANDS = [
+  /* v1 进阶（原 11 条） */
+  'check', 'diagnose', 'tracks', 'measure', 'lint', 'trace', 'review', 'db', 'contracts', 'examples', 'knowledge',
+  /* v1 0.4.x 新增的进阶工具（此前漏裁剪，本次随 v2 一并补齐） */
+  'board', 'styles', 'progress', 'lineage',
+  /* v2 九步引擎（6 条） */
+  'pipeline', 'pack', 'tags', 'plan', 'review-contract', 'runbook',
+]
 
 /** 付费专属交付物，免费版不分发 */
 export const DROP_FILES = [
@@ -63,7 +72,8 @@ function listFiles(dir, base = '') {
 export function stripCommands(text, names) {
   const lines = text.split('\n')
   for (const name of names) {
-    const start = lines.findIndex((l) => l === `  async ${name}() {`)
+    /* 命令名可能是标识符（async doctor()）也可能是带引号的键（async 'review-contract'()） */
+    const start = lines.findIndex((l) => l === `  async ${name}() {` || l === `  async '${name}'() {` || l === `  async "${name}"() {`)
     if (start < 0) throw new Error(`[stripCommands] 找不到命令块：${name}`)
     let end = -1
     for (let i = start + 1; i < lines.length; i++) {
