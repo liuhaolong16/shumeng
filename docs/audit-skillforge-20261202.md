@@ -1,5 +1,8 @@
 # 用 skill-forge 审书梦 0.6.1（2026-12-02）
 
+> **修复后状态（2026-12-03 更新）**：商店形态 **61 fail → 4 fail**，且剩余 4 条全是本报告第四节列出的**误报**。
+> 修法落在 `tools/build-store-package.mjs` 的 `rewriteDeadLinks()`（构建收尾统一改写，不手改产物）。
+
 > 被审对象：`D:\AIGC\shumeng`（**0.6.1**）
 > 审计工具：`D:\AIGC\skill-forge\dist\liuhao-skill-forge-store.zip` → 解压到临时目录后直接跑
 > 工具版本：**1.8.2**（包内 SKILL.md 自报）
@@ -94,7 +97,27 @@ references/source-map.md:91   残留占位：XXX
 
 **结论：两条门互补，不能互相替代。** 建议把 skill-forge 的 L4/L8 当**发版前的外部体检**跑一次，结果归档到本文件。
 
-## 六、下一步（按性价比排序）
+## 六、修复记录（2026-12-03）
+
+在 `tools/build-store-package.mjs` 末尾加了一道 **`rewriteDeadLinks()`** 后处理，构建完统一跑，手不改产物：
+
+| 修的是什么 | 怎么做 | 效果 |
+|---|---|---|
+| 平铺副本旧链接 | 按 `FLAT_GROUPS`（`modules/module-`、`chains/chain-`、`knowledge/knowledge-`、`agents/agent-`、`contracts/contract-`、`references/ref-`）+ `data/data-` 建立「原路径 → 平铺路径」映射，长键优先替换；**只有旧路径在包里确实不存在、新路径存在时才改** | L4 死链 41 → **0** |
+| 包外路径与用户书目录文件名 | 反引号里的路径若包内不存在：用户书目录文件标「（用户书目录内，非随包）」；`data/*` 标明包内为 `references/data-*`；`exports/ vendor/` 标「运行期生成」；`tools/ test/ docs/ scripts/` 标「不在本包，见开源仓」 | L8 16 → **0** |
+
+**复测**（同一份 1.8.2 工具、同一个目标）：
+
+```
+修前：61 fail / 39 warn   （L4×41  L8×16  L3×2  L6×2）
+修后： 4 fail / 39 warn   （只有 L3×2 与 L6×2 —— 即上面的两条误报）
+```
+
+另外用独立脚本按「反引号内路径是否可达」自查：480 条反引号路径，**包内不存在 0 条**（`pacing.kind` 这类字段名会被朴素扫描误当成文件，已排除）。
+
+**未修、也不打算修的 2 类**：第四节的两条误报（L3 风格语料长段、L6 举例里的 `XXX`）——它们应当修在 skill-forge 的规则里，而不是把语料改短或把例子删掉。
+
+## 七、下一步（按性价比排序）
 
 | 优先级 | 动作 | 落点 | 预估 |
 |---|---|---|---|

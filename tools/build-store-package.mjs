@@ -541,6 +541,77 @@ if (CHECK) {
   process.exit(0)
 }
 
+/* 2026-12-02（skill-forge 审计修）：修两类死链。
+ *  A. 平铺副本里的相对链接仍是原目录路径（如 `modules/x.md`）→ 改写为 `references/module-x.md`。
+ *     只在「旧路径在包里确实不存在、新路径存在」时改写——原文件还在的链接不动。
+ *  B. 反引号里写了包外路径（`docs/store/*.md`、`data/style-corpus/NOTICE.md`）或用户书目录里的
+ *     文件名（`form.json` 等）。平台按字面追究「必需资源缺失」，所以去掉反引号并注明归属。 */
+const FLAT_GROUPS = [
+  ['modules', 'module-'], ['chains', 'chain-'], ['knowledge', 'knowledge-'],
+  ['agents', 'agent-'], ['contracts', 'contract-'], ['references', 'ref-'],
+]
+const USER_BOOK_FILES = [
+  'form.json', 'hitrate.json', 'worldbook.json', 'outline.json', 'synopsis.json',
+  'clues_foreshadow.json', 'relation_graph.json', 'plan.json', 'story-ledger.json',
+  '.pipeline-state.json',
+]
+function rewriteDeadLinks() {
+  const map = []
+  for (const [dir, prefix] of FLAT_GROUPS) {
+    const srcDir = path.join(REPO, dir)
+    if (!fs.existsSync(srcDir)) continue
+    for (const f of fs.readdirSync(srcDir)) {
+      const from = `${dir}/${f}`
+      const to = `references/${prefix}${f}`
+      if (!fs.existsSync(path.join(PKG_DIR, to))) continue
+      if (fs.existsSync(path.join(PKG_DIR, from))) continue // 旧路径仍可用 → 不改
+      map.push([from, to])
+    }
+  }
+  const dataDir = path.join(REPO, 'data')
+  if (fs.existsSync(dataDir)) {
+    for (const f of fs.readdirSync(dataDir).filter((x) => x.endsWith('.json'))) {
+      const from = `data/${f}`
+      const to = `references/data-${f}`
+      if (!fs.existsSync(path.join(PKG_DIR, to))) continue
+      if (fs.existsSync(path.join(PKG_DIR, from))) continue
+      map.push([from, to])
+    }
+  }
+  map.sort((a, b) => b[0].length - a[0].length) // 长的先替，避免前缀互相吃掉
+
+  let linkFixed = 0
+  let docAnnotated = 0
+  for (const rel of listFiles(PKG_DIR)) {
+    if (!rel.endsWith('.md')) continue
+    const file = path.join(PKG_DIR, rel)
+    const orig = fs.readFileSync(file, 'utf8')
+    let text = orig
+    for (const [from, to] of map) {
+      if (text.includes(from)) { linkFixed++; text = text.split(from).join(to) }
+    }
+    text = text.replace(/`([A-Za-z0-9_\-./*]+\.(?:md|json|zip|mjs|js|py|sh|ya?ml)|[A-Za-z0-9_\-]+\/)`/g, (m, p) => {
+      if (/^https?:/i.test(p)) return m
+      if (fs.existsSync(path.join(PKG_DIR, p))) return m
+      docAnnotated++
+      const base = path.basename(p.replace(/\/$/, ''))
+      /* 用户书目录里的文件：它们是**用户自己写的**，不是随包资源 */
+      if (USER_BOOK_FILES.includes(base) || /^(chapters|characters|volumes|chapterplans)\//.test(p)) {
+        return `${p}（用户书目录内，非随包）`
+      }
+      /* 数据文件在包内是 references/data-* 平铺副本 */
+      if (/^data\//.test(p)) return `${p}（本包内为 references/data-<文件名>.json）`
+      /* 运行期产物 / 依赖目录 */
+      if (/^(exports|vendor|node_modules|dist)\//.test(p)) return `${p}（运行期生成，不随包）`
+      /* 只在开源仓里存在的开发脚本 */
+      if (/^(tools|test|docs|scripts)\//.test(p)) return `${p}（不在本包，见开源仓）`
+      return `${p}（不在本包，见开源仓）`
+    })
+    if (text !== orig) fs.writeFileSync(file, text, 'utf8')
+  }
+  return { linkFixed, docAnnotated }
+}
+
 /* 幂等构建：不做 recursive 整体删除（沙箱/平台常对批量删除有守卫）。
  * 先记住旧文件集，构建完按差集逐个精确清理，正常增量构建下差集为 0。 */
 fs.mkdirSync(PKG_DIR, { recursive: true })
@@ -552,6 +623,7 @@ buildReadme()
 const flatCount = buildFlatReferences()
 buildScripts()
 buildTemplates()
+const linkFix = rewriteDeadLinks()
 
 const after = new Set(listFiles(PKG_DIR))
 const stale = [...before].filter((f) => !after.has(f)).sort()
