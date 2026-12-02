@@ -13,7 +13,7 @@ examples_en:
   - "Score this urban-fantasy premise with the 15-dimension hit-rate model"
   - "Audit my first three chapters with the four-window opening scorecard"
   - "Board chapter 12's four-act beats and give me three ending hooks"
-version: 0.6.2
+version: 0.6.3
 author: "liuhaolong16"
 allowed-tools: Bash,Read,Write,Glob,Grep
 disable-model-invocation: false
@@ -182,7 +182,7 @@ v1 的六步阶段机（§4）回答「有没有写、过没过门」；v2 在�
 - **工作流路由**：<8 万字且不分卷 = 短篇，卷纲整段跳过、由细纲顶上；中/长/超长篇同一套九步（超长篇每卷写完必停卷审查）。
 - **上下文路由器**（`core/context-router.mjs`）：写正文只注入本章章纲 + 前后两章章纲 + 本卷简介 + 故事简介摘段 + 本章出场人物卡与关系边 + 场景卡 + 上一章末 1000 字；其余（世界书分模块/细纲/线索/其他卷/更早正文）只给指针由 AI 按需读。换章换卷显式重置，不累积旧上下文。读者模式只给正文，不给任何设定与技能。
 - **前置拆解**（`core/planning.mjs`）：写世界书前先做九项拆解，逐项标 explicit/inferred/missing，覆盖率 ≥95% 且 missing=0 才放行，否则先问人（≤4 问）。
-- **四类审查契约**（`core/review-contract.mjs`）：卷审查（写作专家 + 书梦 + 卷纲 + 故事简介 + 路由器）、全文审查（写作专家 + 书梦 + 细纲 + 路由器）、读者（不注入技能）、回归（只查改坏没改坏）。打回后改完必须重过该轮审查，读者挑不出毛病才收尾。
+- **四类审查契约**（`core/review-contract.mjs`）：卷审查（`agents/writer.md` 写作专家 + 书梦 + 卷纲 + 故事简介 + 路由器）、全文审查（`agents/writer.md` 写作专家 + 书梦 + 细纲 + 路由器）、读者（`agents/reader.md`，不注入技能）、回归（只查改坏没改坏）。打回后改完必须重过该轮审查，读者挑不出毛病才收尾。
 - **两种模式**（`core/orchestration.mjs`）：半自动每步停下给用户看；全自动一路推进，只在审查打回与收尾停。`runbook` 命令出逐步清单，`nextAction()` 给确定性下一步。
 
 ```
@@ -193,6 +193,31 @@ node bin/shumeng.mjs plan --idea "..." --write <项目计划书.md>
 node bin/shumeng.mjs review-contract --kind volume-review|full-review|reader|regression
 node bin/shumeng.mjs runbook --mode half|full --total <字数> --volumes <卷数>
 ```
+
+## 11.2 团队与随包资产（文中叫法 → 包内文件）
+
+> 上架平台按 SKILL.md 字面核对「必需资源」，所以文中出现的每个角色名、目录名、文件路径，这里都给唯一答案。**下面这张表就是口径**：表里没有的东西，SKILL.md 也不许提。
+
+### 七个角色（都在 `agents/`，都是随包文件）
+
+| 文中叫法 | 随包文件 | 它负责什么 |
+|---|---|---|
+| 写作专家 | `agents/writer.md` | 把细纲兑现成正文：一章一文件、接住上一章、章末留钩子 |
+| 读者 | `agents/reader.md` | **只读正文**、不给设定；说「哪儿想往下看、哪儿想合上」 |
+| 改稿 | `agents/editor.md` | 只改被判红的点，每处能说出改的是哪一项 |
+| 审核 | `agents/reviewer.md` | 按门逐条审核，出可复核报告供人签字 |
+| 挑刺（红队） | `agents/critic.md` | 专找「判据说绿但其实不该绿」的地方 |
+| 裁决 | `agents/arbiter.md` | 门与门打架、角色结论冲突时，整理清楚上呈给人 |
+| 立项 | `agents/planner.md` | 动笔前把「值不值得写」算清楚 |
+
+### 四份随包资产目录
+
+| 文中叫法 | 随包目录 | 装什么 |
+|---|---|---|
+| 六套写作法则包 | `styles/` | 6 个按口吻定必做/禁做的法则包 JSON |
+| 判据与代码 | `core/` | 纯函数判据、路由器、审查执行器 |
+| 机读契约 | `contracts/` | 各产物的 JSON Schema |
+| 方法论与知识层 | `references/`、`modules/`、`knowledge/` | 平铺副本 + 原目录 |
 
 ## 12. 出典（vendor/）
 

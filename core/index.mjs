@@ -8,7 +8,7 @@
  * 命名冲突的地方显式别名（例如 platforms 与 prose-meter 都有 RULES）。
  */
 
-export const CORE_VERSION = '0.6.2'
+export const CORE_VERSION = '0.6.3'
 
 /* ── 阶段机 / 字段注册表 ── */
 export {
