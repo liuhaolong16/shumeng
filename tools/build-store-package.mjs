@@ -80,7 +80,9 @@ function sourceInputs() {
 /** 顶层文件白名单：合规材料随包（对齐绘卷），商店营销文案不进包（AI 不需要读） */
 const ROOT_FILES = ['LICENSE', 'NOTICE.md', 'CHANGELOG.md', 'SECURITY.md', 'PROVENANCE.md', 'COMMERCIAL.md']
 /** 保留的一级目录：全部是两级结构，CLI 与文档引用原封不动 */
-const DIRS = ['core', 'data', 'bin', 'adapters', 'modules', 'chains', 'knowledge', 'agents', 'contracts', 'references', 'examples']
+/* 2026-12-03（上架驳回修）：`styles/` 必须随包。平台按 SKILL.md 字面找「六套写作法则包（styles/）」，
+ * 少了就判「内置文件缺失」。这 6 个 JSON 是产品资产（按口吻写的那一层），不是开发材料。 */
+const DIRS = ['core', 'data', 'bin', 'adapters', 'modules', 'chains', 'knowledge', 'agents', 'contracts', 'references', 'styles', 'examples']
 /** 样例目录只取根级平铺文件：开源仓的 examples/good/ 等深层子目录不进上架包（保持两级） */
 const FLAT_DIRS = new Set(['examples'])
 /** 明确不进包的内容 */
