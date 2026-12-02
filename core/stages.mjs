@@ -189,11 +189,21 @@ export const NOVEL_STAGES = [
   { id: 'characters', name: '角色卡', order: 3, gate: ['novel-charcard-fit'], skill: null, artifact: 'characters/*.json' },
   { id: 'relations', name: '关系图', order: 4, gate: ['novel-relation-graph-complete', 'novel-relation-conflict'], skill: null, artifact: 'relation_graph.json' },
   { id: 'foreshadow', name: '伏笔', order: 5, gate: ['novel-foreshadow-recycle'], skill: null, artifact: 'clues_foreshadow.json' },
+  /* 2026-12-02（九步 v3）：线索链之后、大纲之前的**故事简介**。
+   * 它由前四件（世界书/角色卡/关系图/线索链）推出，又是大纲唯一的全书坐标；
+   * 口径：正文总字数 1/100 且 ≥500 字（净字数）。判据在 p9（shumeng budget），这里不重复注册。 */
+  { id: 'synopsis', name: '故事简介', order: 5.5, gate: [], skill: 'novel-craft', artifact: 'synopsis.json' },
   { id: 'outline', name: '大纲', order: 6, gate: ['novel-outline-ratio', 'novel-acts-structure', 'novel-outline-fields', 'novel-hook-rotation'], skill: 'novel-craft', artifact: 'outline.json' },
   /* 2026-11-19（N-1044）：大纲之后、正文之前的**细纲**一层。
    * 它不产新文件 —— 细纲就是 outline.json 里 chapters[] 的强度/字数/时空/钩子/边界…用满
    * （再开第二个文件就是两份真相）。这一层的产物是**正文生成器的直接输入**，不是给人读的文档。 */
   { id: 'detail', name: '细纲', order: 6.5, gate: ['novel-outline-detail'], skill: 'novel-craft', artifact: 'outline.json（chapters[] 的强度/字数/时空/钩子/边界…）' },
+  /* 2026-12-02（九步 v3）：细纲之后的**卷纲**与**章纲**。
+   * 卷纲 = 本卷大纲（本卷正文 1/10，≥3000 字）+ 卷简介 500–1000 字 + 场景/人物/线索三标签；
+   * 章纲 = 本章大纲（本章正文 1/5，≥500 字）+ 三标签。
+   * 短篇（<8 万字且不分卷）跳过卷纲，由「细纲·本段」顶上 —— 记 skipped，不记 pass。 */
+  { id: 'volume', name: '卷纲', order: 6.6, gate: [], skill: 'novel-craft', artifact: 'volumes/*.json' },
+  { id: 'chapterplan', name: '章纲', order: 6.7, gate: [], skill: 'novel-craft', artifact: 'chapterplans/*.json' },
   { id: 'chapter', name: '写正文', order: 7, gate: ['novel-text-anchor', 'novel-text-relation-anchor', 'novel-timeline-anchor', 'novel-knowledge-fill', 'novel-state-ledger', 'novel-seam-bridge', 'novel-chapter-integrity', 'novel-chapter-duplicate', 'novel-prose-quality', 'novel-opening-score'], skill: 'novel-writing-skill', artifact: 'chapters/*.md' },
   { id: 'deliver', name: '交付', order: 8, gate: ['novel-deliverables'], skill: 'pagekin-novel-gates', artifact: 'exports/' },
 ]
@@ -217,9 +227,12 @@ export const STAGE_PIPELINE = {
   characters: { step: 2, key: 'characters', presentKey: 'characters', kind: 'count', pause: true, pauseId: 'characters', pauseLabel: '角色卡' },
   relations: { step: 3, key: 'relation', presentKey: 'relationGraph', kind: 'boolean', pause: true, pauseId: 'relations', pauseLabel: '角色关系图' },
   foreshadow: { step: 4, key: 'foreshadow', presentKey: 'cluesStructured', kind: 'boolean', pause: true, pauseId: 'foreshadow', pauseLabel: '线索链 + 伏笔' },
-  outline: { step: 5, key: 'outline', presentKey: 'outlineStructured', kind: 'boolean', pause: true, pauseId: 'outline', pauseLabel: '大纲' },
+  synopsis: { step: 5, key: 'synopsis', presentKey: 'synopsisStructured', kind: 'boolean', pause: true, pauseId: 'synopsis', pauseLabel: '故事简介' },
+  outline: { step: 6, key: 'outline', presentKey: 'outlineStructured', kind: 'boolean', pause: true, pauseId: 'outline', pauseLabel: '大纲' },
   detail: { step: null, key: 'detail', presentKey: 'outlineStructured', kind: 'boolean' },
-  chapter: { step: 6, key: 'chapters', presentKey: 'chapters', kind: 'count', pause: true, pauseId: 'chapter1', pauseLabel: '正文首章' },
+  volume: { step: 7, key: 'volume', presentKey: 'volumesStructured', kind: 'count', pause: true, pauseId: 'volume', pauseLabel: '卷纲' },
+  chapterplan: { step: 8, key: 'chapterplan', presentKey: 'chapterplansStructured', kind: 'count', pause: true, pauseId: 'chapterplan', pauseLabel: '章纲' },
+  chapter: { step: 9, key: 'chapters', presentKey: 'chapters', kind: 'count', pause: true, pauseId: 'chapter1', pauseLabel: '正文首章' },
   deliver: { step: null, key: 'deliver', presentKey: 'exportFiles', kind: 'count' },
 }
 
