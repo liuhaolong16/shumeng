@@ -1,6 +1,6 @@
 # 上架与变现手册（WorkBuddy 开放平台）
 
-> 结论先行：**本地交付已经完成，可直接上传的 zip 在 `dist/shumeng-0.5.0.zip`**。
+> 结论先行：**本地交付已经完成，可直接上传的 zip 在 `dist/shumeng-0.6.5.zip`**。
 > 但「注册认证 / 上传 / 实名 / 微信签约 / 收款」都发生在你的真实账号上，**必须由你本人操作**，我不会代登录或代提交。
 > 本文流程基于 2026-11-29 的公开信息整理，**以开放平台 `open.workbuddy.cn` 最新政策为准**。
 
@@ -11,7 +11,7 @@
 ```
 本地 release:check → 拿两个 zip → 开放平台「收入变现」入驻（实名资料 → 资料审核 → 微信签约）
 → **先上传免费先行版** `shumeng-free-0.1.0.zip` → 过审（拿到「账号下已有过审资产」资格）
-→ 再上传完整版 `shumeng-0.5.0.zip`，发布时选「是否付费」= 付费 → 一次性付费填 ¥6 → 提交审核
+→ 再上传完整版 `shumeng-0.6.5.zip`，发布时选「是否付费」= 付费 → 一次性付费填 ¥6 → 提交审核
 → 过审即可售卖 → 收入管理 / 提现
 ```
 
@@ -44,8 +44,8 @@
 
 | 项 | 免费先行版 | 完整版（付费） |
 |---|---|---|
-| zip | `dist/shumeng-free-0.1.0.zip` | `dist/shumeng-0.5.0.zip` |
-| name / version | `shumeng-free` / `0.1.0` | `shumeng` / `0.5.0` |
+| zip | `dist/shumeng-free-0.1.0.zip` | `dist/shumeng-0.6.5.zip` |
+| name / version | `shumeng-free` / `0.1.0` | `shumeng` / `0.6.5` |
 | 展示名 | 书梦 · 免费先行版 | 书梦 · 中文长篇网文全流程引擎 |
 | 命令 | 7 个（doctor / stages / hitrate / opening / gates / version / help） | 18 个 |
 | 进阶能力 | **CLI 内真删 11 个**，调用返回「未知命令」：check / diagnose / tracks / measure / lint / trace / review / db / contracts / examples / knowledge | 全部保留 |
@@ -81,7 +81,7 @@ npm run validate:free   # 平台视角验货门（结构 / frontmatter / 真裁�
 ```bash
 cd <你的 clone 目录>/shumeng
 npm test                    # 全量负控测试（条数见 verify-handoff.mjs --full），含打包面与商业合规检查
-npm run build:store         # 生成 dist/shumeng/ 与 dist/shumeng-0.5.0.zip
+npm run build:store         # 生成 dist/shumeng/ 与 dist/shumeng-0.6.5.zip
 npm run release:check       # 字段级校验：PASS 才能上传
 ```
 
@@ -92,7 +92,7 @@ npm run release:check       # 字段级校验：PASS 才能上传
 
 | 文件 | 用途 |
 |---|---|
-| `dist/shumeng-0.5.0.zip` | **要上传的就是它**（文件数与哈希以 `dist/BUILD-MANIFEST.json` 为准，两级目录；含 `COMMERCIAL.md` / `PROVENANCE.md`） |
+| `dist/shumeng-0.6.5.zip` | **要上传的就是它**（文件数与哈希以 `dist/BUILD-MANIFEST.json` 为准，两级目录；含 `COMMERCIAL.md` / `PROVENANCE.md`） |
 | `dist/store/shumeng/` | zip 的解包形态，便于人工抽查 |
 | `dist/BUILD-MANIFEST.json` | 每个文件的 sha256 + zip sha256，可复算 |
 | `dist/VALIDATION-REPORT.json` | 校验明细，含每条检查的结论 |
@@ -126,7 +126,7 @@ npm run release:check       # 字段级校验：PASS 才能上传
 
 ## 4. 上传与审核
 
-1. 进入开放平台 → **技能发布管理** → 上传 `dist/shumeng-0.5.0.zip`。
+1. 进入开放平台 → **技能发布管理** → 上传 `dist/shumeng-0.6.5.zip`。
 2. 填写商品信息（**直接抄 `docs/store/01-listing.md`**，根目录 `listing.md` 是等价快速入口）：适合谁 / 交什么材料 / 拿到什么结果 / 有哪些限制。
    - 建议配一张「`check` 输出四态 JSON」的结果图，比堆「全能 / 专业 / 高效」管用。
    - 展示描述用 `SKILL.md` 的 `description_zh` / `description_en`；「试试这样用」用 `examples_zh` / `examples_en`。

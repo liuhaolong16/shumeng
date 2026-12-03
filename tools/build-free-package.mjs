@@ -41,8 +41,8 @@ const rel = (p) => path.relative(STAGE, p).replace(/\\/g, '/')
 
 /** 免费版保留的运行时命令；其余全部移除 */
 export const KEEP_COMMANDS = ['doctor', 'stages', 'hitrate', 'opening', 'gates', 'version', 'help']
-/* 进阶命令全部真删：v1 的 11 条 + v2 九步引擎的 6 条（pipeline/pack/tags/plan/review-contract/runbook）。
- * 免费版定位是「立项与开篇验收」基础版，九步引擎属进阶能力，不进免费包。 */
+/* 进阶命令全部真删：v1 的 11 条 + v2 九步引擎 6 条 + v3 进阶 3 条。
+ * 免费版定位是「立项与开篇验收」基础版，九步引擎与 v3 执行器属进阶能力，不进免费包。 */
 export const DROP_COMMANDS = [
   /* v1 进阶（原 11 条） */
   'check', 'diagnose', 'tracks', 'measure', 'lint', 'trace', 'review', 'db', 'contracts', 'examples', 'knowledge',
@@ -50,6 +50,8 @@ export const DROP_COMMANDS = [
   'board', 'styles', 'progress', 'lineage',
   /* v2 九步引擎（6 条） */
   'pipeline', 'pack', 'tags', 'plan', 'review-contract', 'runbook',
+  /* v3 进阶（0.6.0 引入但漏裁剪；旧免费包未重建掩盖了缺口，本次补齐） */
+  'state', 'reviewloop', 'events',
 ]
 
 /** 付费专属交付物，免费版不分发 */

@@ -21,6 +21,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import zlib from 'node:zlib'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -649,6 +650,21 @@ for (const f of stale) {
     d = path.dirname(d)
   }
 }
+/* 上架资产门禁（2026-12-03 两次拒审后接入，case-014/015）：
+ * 打包必须在 preflight 全绿后才允许落 zip——判据根对准平台字面（具名资产/角色映射），
+ * 不再靠人工记得补。preflight 失败 → 包留在 dist/store/ 供排查，但不产出新 zip。 */
+const preflight = path.join(HERE, 'preflight-store-assets.mjs')
+let assetGateOk = true
+try {
+  execFileSync(process.execPath, [preflight, '--pkg', PKG_DIR], { stdio: 'inherit' })
+} catch {
+  assetGateOk = false
+}
+if (!assetGateOk) {
+  console.error('✗ 上架资产预检未通过：已停止打包。按上面 problems 逐条修完再跑。')
+  process.exit(1)
+}
+
 const m = pack()
 
 console.log(JSON.stringify({

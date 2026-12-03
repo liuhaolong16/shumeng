@@ -105,6 +105,39 @@ for (const [role, file] of Object.entries(ROLE_FILES)) {
   if (!exists(file)) problems.push({ gate: 'C-团队成员', missing: `${role} → ${file}`, fix: `新建 ${file}（含「这个角色管什么 / 能判什么 / 回执」三段），或把 SKILL.md 里的「${role}」改成不带角色名的动作描述` })
 }
 
+/* G. 通用具名角色映射（与 skill-forge L11 C3 同判据根，case-015）
+ * 平台追究的是「SKILL.md 是否把具名角色映射到随包文件」，不是包里恰好有同名字符串。
+ * 实证：0.6.2 的 core/*.mjs 反复出现「写作专家」字面，平台仍判缺；
+ *       0.6.3 在 SKILL.md 补了 `| 写作专家 | agents/writer.md |` 才放行。
+ * 不硬编码角色名与文件名——角色后缀是中文命名惯例，不是某个技能的私有词表。 */
+const ROLE_SUFFIX_RE = /(?:专家|读者|编辑|审核|评审|审稿|校对|规划|裁判|作者|助手|顾问|写手|设计师|分析师|研究员|总监)$/
+const ROLE_CONTEXT_RE = /审查|审核|契约|团队成员|角色|负责|代理|协作|审稿/
+const LIST_ITEM_RE = /[（(＋+]\s*([\u4e00-\u9fa5]{2,8})\s*(?=[＋+）)])/g
+const PATH_AFTER_RE = /[a-zA-Z][\w-]*(?:\/[a-zA-Z0-9_.-]+)+|[\w-]+\.(?:md|mjs|js|json|ya?ml)/i
+const skillLines = skill.split(/\r?\n/)
+const bareRoles = new Map()
+for (const line of skillLines) {
+  if (!ROLE_CONTEXT_RE.test(line)) continue
+  for (const m of line.matchAll(LIST_ITEM_RE)) {
+    const name = m[1]
+    if (!ROLE_SUFFIX_RE.test(name)) continue
+    if (!bareRoles.has(name)) bareRoles.set(name, [])
+    bareRoles.get(name).push(line)
+  }
+}
+for (const [role, where] of bareRoles) {
+  const re = new RegExp(`${role}[^\\n]{0,60}?(${PATH_AFTER_RE.source})`, 'ig')
+  const mapped = skillLines.some((line) => [...line.matchAll(re)].some((m) => exists(m[1].replace(/`/g, ''))))
+  if (!mapped) {
+    problems.push({
+      gate: 'G-具名角色无映射',
+      missing: role,
+      evidence: where[0].slice(0, 100),
+      fix: `在 SKILL.md 加一行「| ${role} | <随包角色文件路径> |」指向真实文件；代码里出现同名字符串不算`,
+    })
+  }
+}
+
 /* D. 顺带：agents/ 里每个文件都得被 SKILL.md 或 review-contract 提到，否则白随包 */
 for (const f of listDir('agents')) {
   const rel = `agents/${f}`

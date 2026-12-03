@@ -3,6 +3,24 @@
 > **路径说明**：本记录里的 `tools/` `test/` `docs/` `dist/` 及顶层营销文件均指**开源仓**，**不在上架包内**；本文件是开发者变更记录，不供买家按路径找文件。
 > **时效**：下方各条里的定价、测试条数、哈希都是当时的历史快照，勿引用为当前值；当前定价以 `data/license-tiers.json` 的 `pricing` 为准，当前上架包以 `dist/HANDOFF-FACTS.json` 的 `facts.zip.sha256` 为准。
 
+## 0.6.5 · 2026-12-03（版本门递增 + 对外物料版本口径统一）
+
+**起因**：账号下已有 `0.6.4` 包，平台版本门要求包内版本严格大于当前最新版；同号包即使重建也无法提交。本轮只递增版本号并重建双包，判据、阈值、CLI、能力、定价（¥6 一次性买断）与目录结构均未改。
+
+- **版本真源**：六处（SKILL.md / SKILL.en.md / package.json / manifest.yaml / CORE_VERSION / 构建产物）统一 `0.6.4 → 0.6.5`；顶层物料（COMMERCIAL / listing / NOTICE / PROVENANCE）同步。
+- **补并行会话遗漏**：0.6.1–0.6.4 迭代时未同步的对外物料版本口径本轮一并统一到 0.6.5——`docs/store/01-listing.md`、`02-provenance.md`、`03-license-commercial.md`、`license-commercial.md`、`README.md`、`PUBLISHING.md` 的**当前态引用**；历史快照（旧版本条目、审核反馈回填）保留不篡改。
+- **CHANGELOG 补账**：下方 0.6.1–0.6.4 为并行会话已提交但漏记的变更，本轮据提交 `9fe222e`/`03f1cb0`/`a1d927c`/`f900b77`/`fa2fdc6` 补记，未改任何代码。
+- **验收**：以命令输出为准（`npm test` / `release:check --all` / `validate:free` / `verify-handoff --full`）。交接复算的跨仓防漂移门红灯来自插件副本（停在 0.6.1），按既有边界不触碰插件仓。
+- **上传口径**：完整版用 `dist/shumeng-0.6.5.zip`，哈希以 `dist/BUILD-MANIFEST.json` 与 `dist/HANDOFF-FACTS.json` 为准；免费先行版独立资产 `shumeng-free` / `0.1.0` 按序重建。
+
+## 0.6.1–0.6.4 · 2026-12-02 ~ 12-03（并行会话变更补记，据 git 提交实录）
+
+- **0.6.1**（`9fe222e`）：新增 `docs/audit-skillforge-20261202.md`，skill-forge 1.8.2 审计书梦，61 fail 全在打包/文案层，无功能缺陷。
+- **0.6.1**（`03f1cb0`）：修审计抓到的三类死链（61 fail → 4 fail，剩余为误报），`tools/build-store-package.mjs` 补链。
+- **0.6.2**（`a1d927c`）：`styles/` 随包（修复平台驳回「内置文件缺失」），六真源升 0.6.2。
+- **0.6.3**（`f900b77`）：团队成员「写作专家」显形为随包文件、补 `agents/reader.md`、新增 `tools/preflight-store-assets.mjs` 上架资产预检；六真源升 0.6.3。
+- **0.6.4**（`fa2fdc6`）：上架预检扩到六口径、清空壳目录，`tools/build-store-package.mjs` 同步；六真源升 0.6.4。
+
 ## 0.6.0 · 2026-12-02（v3：自由度预算 / 常驻进度 / 审查循环可执行 / 短篇显形）
 
 九步链路解决「按顺序把该有的都有」；这一版补的是剩下四个真缺口（先核实现状再动手，不重写已落地的部分）：
